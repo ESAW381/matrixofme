@@ -49,3 +49,8 @@ a{color:var(--accent);text-underline-offset:4px}nav a,.brand{text-decoration:non
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 .jump a:target{outline:2px solid var(--hot)}
+
+.insight{background:var(--paper);padding:clamp(16px,4vw,26px);border-left:3px solid var(--hot);border-radius:0 16px 16px 0;margin:26px 0}
+.story .insight h2{margin-top:0}
+.insight p:last-child{margin-bottom:0}
+#symbols{scroll-margin-top:20px}
