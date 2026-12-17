@@ -260,3 +260,19 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 .story .arcList a:hover,.story .arcList a:focus-visible{background:var(--tint);color:var(--hot);border-color:var(--accent)}
 .story .arcStats{width:100%;table-layout:fixed;font-size:clamp(13px,3vw,16px)}
 .story .arcStats :is(th,td){padding:9px 5px;overflow-wrap:anywhere}
+
+.yearTarget{display:block;margin:14px 0;font-size:14px}
+.yearTarget input{display:block;width:100%;margin-top:6px}
+#yearResult{margin:24px 0;scroll-margin-top:85px}
+.yearNav,#yearBands,#yearTiles{display:grid;align-items:center;gap:8px}
+.yearNav{grid-template-columns:48px 1fr 48px;text-align:center;font-weight:bold;color:var(--hot)}
+#yearBands{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}
+#yearTiles{grid-template-columns:repeat(5,minmax(0,1fr))}
+#yearResult button{font-size:14px;padding:8px 2px;min-height:44px;min-width:0;font-variant-numeric:tabular-nums;display:block}
+#yearResult button:disabled{opacity:.48;cursor:default}
+#yearResult button[aria-pressed=true]{border-color:var(--hot);background:var(--tint);color:var(--hot);box-shadow:inset 0 -3px var(--hot)}
+#yearTiles button{border-radius:14px;font-size:13px;line-height:1.6}
+#yearTiles b{display:block;font:26px/1.4 Georgia,serif;color:var(--hot)}
+#ageSlider{width:100%;height:38px;accent-color:var(--hot);background:transparent;padding:0;cursor:pointer}
+#yearRead h2{color:var(--hot);margin:8px 0}
+@media(max-width:480px){#yearTiles,#yearBands{gap:4px}#yearTiles button,#yearBands button{font-size:12px}}
