@@ -56,3 +56,7 @@ $('demo').onclick=()=>{document.querySelector('form').reset();$('code').value='1
 
 document.querySelector('form').oninput=()=>{$('result').innerHTML='';$('code').value=''}
 $('bycode').oninput=()=>{$('result').innerHTML='';document.querySelector('form').reset()}
+
+$('clearData').onclick=()=>{
+ document.querySelector('form').reset();$('bycode').reset();$('result').textContent='';$('mm').focus()
+}

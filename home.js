@@ -46,3 +46,8 @@ document.querySelector('form').oninput=()=>{
  $('err').textContent=''
  if(!sample){sample=true;data=chart('1994-07-29');draw()}
 }
+
+$('clearData').onclick=()=>{
+ document.querySelector('form').reset()
+ sample=true;data=chart('1994-07-29');$('err').textContent='';draw();$('mm').focus()
+}
