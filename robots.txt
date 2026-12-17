@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://matrixofme.com/sitemap.xml
