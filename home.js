@@ -11,6 +11,8 @@ function drawExtras(){
  return '<section class="box"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p><details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
  }
  $('lines').innerHTML=line('Money',money,['Start','Money','Balance'],'Think of one recent choice about time or resources.')+line('Love',love,['Start','Love','Balance'],'Think of a conversation with someone close to you.')
+ const talents=[p.B,p.B1,p.B2].join('–'),purposes=[p.Personal,p.Social,p.Spiritual,p.Planetary].join('–')
+ $('pathSummary').innerHTML='<section class="box"><small>Talent line</small><h3>'+talents+'</h3><p>Top · Middle · Inner</p><a href="/talent-line/">Explore your talent line →</a></section><section class="box"><small>Life purpose</small><h3>'+purposes+'</h3><p>Personal · Social · Spiritual · Planetary</p><a href="/life-purpose/">Explore four purposes →</a></section>'
  $('scope').textContent=sample?'Sample chart · July 29, 1994':'Your chart'
  $('ageGrid').innerHTML=ages.map((n,i)=>'<button type="button" data-age="'+i+'" aria-pressed="false">Age '+i*5+'<strong>'+n+'</strong></button>').join('')
  function pick(i){
@@ -21,7 +23,7 @@ function drawExtras(){
  $('ageGrid').onclick=e=>{const b=e.target.closest('[data-age]');if(b)pick(Number(b.dataset.age))}
  pick(0)
  const [title,copy]=readings[data.tail.join('-')]
- $('paper').innerHTML='<small>Matrix of Me · '+(sample?'Sample':'Personal')+' reading</small><div class="printTitle">Destiny Matrix</div><h2>Center · '+symbol(p.E)+'</h2><p>'+meanings[p.E-1].join(' ')+'</p><h2>Karmic tail · '+data.tail.join(' – ')+'</h2><strong>'+title+'</strong><p>'+copy+'</p>'+[money,love].map((seq,i)=>'<h2>'+(i?'Love':'Money')+' line · '+seq.join(' – ')+'</h2><p>'+symbol(seq[1])+' · '+lineQuestions[seq[1]-1][i]+'</p>').join('')+'<h2>Age milestones</h2><p>'+ages.map((n,i)=>i*5+' yrs → '+n).join('  /  ')+'</p><p>Digit-sum method 1.0 · Symbolic prompts for reflection only. These numbers cannot predict outcomes.</p>'
+ $('paper').innerHTML='<small>Matrix of Me · '+(sample?'Sample':'Personal')+' reading</small><div class="printTitle">Destiny Matrix</div><h2>Center · '+symbol(p.E)+'</h2><p>'+meanings[p.E-1].join(' ')+'</p><h2>Karmic tail · '+data.tail.join(' – ')+'</h2><strong>'+title+'</strong><p>'+copy+'</p>'+[money,love].map((seq,i)=>'<h2>'+(i?'Love':'Money')+' line · '+seq.join(' – ')+'</h2><p>'+symbol(seq[1])+' · '+lineQuestions[seq[1]-1][i]+'</p>').join('')+'<h2>Talent line · '+talents+'</h2><p>Life purpose · '+purposes+'</p><h2>Age milestones</h2><p>'+ages.map((n,i)=>i*5+' yrs → '+n).join('  /  ')+'</p><p>Digit-sum method 1.0 · Symbolic prompts for reflection only. These numbers cannot predict outcomes.</p>'
 }
 $('saveReport').onclick=()=>window.print()
 let data=chart('1994-07-29'),selected='E',sample=true
