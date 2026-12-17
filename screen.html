@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=robots content=noindex><title>Matrix layout check</title><h1>Viewport checks</h1><p id=state>Starting</p><pre id=errors></pre><div id=area></div><script>
+const paths=['','love-line/','money-line/','compatibility/','karmic-tail-calculator/','yearly-energy/','talent-line/','life-purpose/','why-charts-differ/','how-to-read/','chart-frequencies/','arcana-12/','arcana-4/','karmic-tail/18-9-9/','method/','karmic-tail-meanings/','privacy/']
+let count=0
+async function run(w){
+const box=document.createElement('iframe');box.width=w;box.height=800;box.title=w+'px';document.getElementById('area').append(box)
+for(const path of paths){
+ await new Promise(resolve=>{box.onload=resolve;box.src='/'+path})
+ const d=box.contentDocument
+ try{
+ const demo=d.getElementById('demo')
+ if(demo)demo.click()
+ const view=d.documentElement
+ if(view.scrollWidth>view.clientWidth+1){
+ const bad=[...d.querySelectorAll('main *')].filter(e=>e.getBoundingClientRect().right>view.clientWidth+1).slice(0,4).map(e=>e.tagName+'.'+e.className)
+ document.getElementById('errors').textContent+=path+' '+w+' overflow '+view.scrollWidth+' '+bad.join(',')+'\n'
+ }
+ if(demo&&!d.querySelector('#answer h2,#duo h2,#yearRead h2,#result h2,#comparison h3,#art g'))document.getElementById('errors').textContent+=path+' '+w+' missing result\n'
+ }catch(e){document.getElementById('errors').textContent+=String(e)+'\n'}
+ document.getElementById('state').textContent=++count+' / '+paths.length*5
+}
+box.remove()
+}
+Promise.all([320,390,768,1024,1440].map(run)).then(()=>document.getElementById('state').textContent+=' complete')
+</script></html>
