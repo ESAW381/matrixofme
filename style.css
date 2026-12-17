@@ -238,3 +238,19 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 }
 
 #cap{min-height:1.45em}#art{aspect-ratio:1/1}#fig .dial{aspect-ratio:1/1}
+
+/* Two-chart comparison */
+.pairGrid{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:18px 0 32px;background:var(--paper);text-align:left}
+.pairGrid .pairHead,.pairGrid .pairRow summary{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,clamp(32px,12vw,82px)) minmax(78px,24%);align-items:center;text-align:center;padding:12px clamp(6px,2vw,20px);gap:3px;font-size:clamp(13px,3.6vw,16px)}
+.pairHead{color:var(--soft);background:var(--tint)}
+.pairGrid .pairRow{margin:0;padding:0;border:0;border-top:1px solid var(--line);border-radius:0}
+.pairGrid span:first-child{text-align:left}
+.pairRow summary::-webkit-details-marker{display:none}
+.pairRow summary b{background:var(--tint);color:var(--ink);border-radius:50%;width:32px;line-height:32px;justify-self:center}
+.pairRow summary span:last-child{font-size:.88em}
+.pairRow summary span:last-child:after{content:' +'}
+.pairRow[open] summary span:last-child:after{content:' −'}
+.pairRow[open] summary{color:var(--hot)}
+.pairRow summary:focus-visible{outline-offset:-4px}
+.pairRow>div{padding:4px 6% 22px;overflow-wrap:anywhere}
+.pairRow>div p{margin:10px 0}
