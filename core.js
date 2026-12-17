@@ -73,7 +73,7 @@ Sun|openness|What would you be glad to share?
 Judgement|review|What have you learned since your last attempt?
 World|completion|What would a satisfying finish look like?
 Fool|curiosity|What is a small, reversible experiment?`.split('\n').map(s=>s.split('|'))
-const roles={E:'Your usual way of responding',Love:'How you connect with someone',Money:'How you handle resources',D2:'A pattern to notice',D1:'How the pattern repeats',D:'A possible response',Male:'A family example you remember',Female:'A family example you remember',shared:'A conversation for both people'}
+const roles={A:'A first step to consider',B:'A priority worth revisiting',C:'A skill you could practice',F:'How a first step fits a goal',G:'A skill that could support a goal',H:'A resource for a difficult moment',I:'A different way to begin again',E:'A response you might recognize',Love:'A question about connection',Money:'A choice about time or resources',D2:'A pattern to notice',D1:'How the pattern repeats',D:'A possible response',Male:'A family example you remember',Female:'A family example you remember',shared:'A conversation for both people'}
 function reading(id,n,swap=false){
  if(!Number.isInteger(n)||n<1||n>22)throw RangeError()
  const [name,theme,question]=entries[(swap&&[8,11].includes(n)?19-n:n)-1]
