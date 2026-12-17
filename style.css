@@ -232,3 +232,7 @@ body:before{top:0;left:0;right:0}
 @media(max-width:430px){.fields select{padding-right:0;padding-left:5px}.primary .ico{margin-left:7px}}
 @media(max-width:389px){.tools .ico{margin:0 0 6px}.brand svg{margin-right:6px}}
 }
+@media screen and (max-width:999px){
+header details.mobileNav,header details.mobileNav[open]{position:static}
+header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(100vh - 90px))}
+}
