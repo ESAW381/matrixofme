@@ -290,3 +290,7 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 .reportActions .primary{margin:0;width:auto;min-height:48px;padding:12px 22px}
 .reportActions #reportStatus{margin:0;font-size:14px;color:var(--soft);text-align:center}
 @media print{.reportActions{display:none!important}}
+
+.story .trail{font-size:14px;color:var(--soft);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.story .trail a{display:inline-block;padding:6px 0}
+.story .trail [aria-current]{color:var(--ink)}
