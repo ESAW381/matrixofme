@@ -132,14 +132,3 @@ function matrixReport(c,isSample){
  pdf+='xref\n0 '+(objs.length+1)+'\n0000000000 65535 f \n'+offsets+'trailer\n<< /Root 1 0 R /Size '+(objs.length+1)+' >>\nstartxref\n'+xref+'\n%%EOF\n'
  return pdf
 }
-$('downloadReading').onclick=()=>{
- const status=$('reportStatus')
- try{
-  const blob=new Blob([matrixReport(data,sample)],{type:'application/pdf'})
-  const url=URL.createObjectURL(blob),a=document.createElement('a')
-  a.href=url;a.download=sample?'MatrixOfMe_Sample.pdf':'MatrixOfMe_Reading.pdf'
-  document.body.appendChild(a);a.click();a.remove()
-  setTimeout(()=>URL.revokeObjectURL(url),60000)
-  status.textContent=(sample?'Sample':'Personal')+' PDF prepared. Check your downloads or the PDF preview.'
- }catch{status.textContent='PDF could not be prepared. Choose Print and select Save as PDF if available.'}
-}

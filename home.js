@@ -44,6 +44,7 @@ function draw(k='E'){
  svg+='<g data-id="'+id+'" transform="translate('+x+' '+y+')">'+(active?'<circle r="'+(r+7)+'" stroke="'+color+'" fill="none" stroke-width="3"/>':'')+'<circle r="'+r+'" fill="'+(active||main&&!tail?color:'var(--paper)')+'" stroke="'+color+'" stroke-width="3"/><text text-anchor="middle" dy=".34em" font-size="'+(id==='E'?68:main&&!tail?48:39)+'" fill="'+(active||main&&!tail?'var(--bg)':color)+'">'+p[id]+'</text></g>'
  }
  $('art').innerHTML=svg
+ $('art').setAttribute('aria-label','Destiny Matrix. Center '+p.E+'. Clockwise from the left, '+ring.map(id=>p[id]).join(', ')+'. Karmic tail '+data.tail.join(', ')+'. Use the position buttons to explore.')
  $('cap').textContent='Center  '+p.E+'　 /　 Karmic tail  '+data.tail.join(' – ')
  $('label').textContent=sample?'Explore the example':'Explore your result'
  $('badge').textContent=sample?'Example · 29 July 1994':'Your Destiny Matrix'
@@ -79,4 +80,36 @@ document.querySelector('form').oninput=()=>{
 $('clearData').onclick=()=>{
  document.querySelector('form').reset()
  sample=true;data=chart('1994-07-29');$('err').textContent='';draw();$('mm').focus()
+}
+
+let pdfReady
+function loadReport(){
+ if(!pdfReady)pdfReady=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='/report.js'
+  script.onload=()=>typeof matrixReport==='function'?resolve():reject()
+  script.onerror=reject
+  document.head.appendChild(script)
+ })
+ return pdfReady
+}
+$('downloadReading').onclick=async()=>{
+ const btn=$('downloadReading'),status=$('reportStatus'),chartAtClick=data
+ btn.disabled=true
+ status.textContent='Preparing your PDF…'
+ try{
+  await loadReport()
+  if(data!==chartAtClick)return
+
+  const blob=new Blob([matrixReport(data,sample)],{type:'application/pdf'})
+  const url=URL.createObjectURL(blob),a=document.createElement('a')
+  a.href=url;a.download=sample?'MatrixOfMe_Sample.pdf':'MatrixOfMe_Reading.pdf'
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),60000)
+  status.textContent=(sample?'Sample':'Personal')+' PDF prepared. Check your downloads or the PDF preview.'
+
+ }catch{
+  pdfReady=null
+  if(data===chartAtClick)status.textContent='PDF could not be prepared. Choose Print and select Save as PDF if available.'
+ }finally{btn.disabled=false}
 }

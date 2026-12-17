@@ -294,3 +294,26 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 .story .trail{font-size:14px;color:var(--soft);display:flex;gap:6px 10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
 .story .trail a{display:inline-block;padding:6px 0}
 .story .trail [aria-current]{color:var(--ink)}
+
+@media screen{
+ .row button{min-height:44px}
+ .primaryNav details>div{max-height:calc(100dvh - 104px);overflow-y:auto}
+ .story table th,.story table td{overflow-wrap:anywhere}
+ .story table{max-width:100%}
+ .story .frequency th,.story .frequency td{white-space:normal}
+ input::placeholder{color:#bfb9d6;opacity:1}
+ input,select,.story input{border-color:#8883a4;font-size:16px}
+ :is(button,summary,a,input,select):focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+ .primaryNav details a:focus-visible,.drawer a:focus-visible,.contents a:focus-visible,.pairRow summary:focus-visible{outline-offset:-3px}
+ button[aria-pressed=true]:focus-visible,.primary:focus-visible{outline:3px double white;outline-offset:3px}
+ .reportActions button:disabled{opacity:.8;cursor:progress}
+}
+@media screen and (max-width:540px){
+ .story table{table-layout:fixed}
+ .story .frequency meter{display:none}
+ .story .frequency td,.story .frequency th{padding:10px 3px;font-size:13px}
+ .row{flex-wrap:wrap}
+ .row span{white-space:normal}
+ .reportActions .primary{width:100%}
+ .story h1,.story h2,.story h3,.box h2,.box h3{overflow-wrap:anywhere}
+}
