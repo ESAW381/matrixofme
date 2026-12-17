@@ -33,7 +33,7 @@ function show(html){
 function check(text){
  const {key,matched,alternative}=lookup(text,catalog)
  if(!matched)return show('This code does not occur under our digit-sum rule. '+(alternative?'Check the direction. The reverse code '+alternative+' matches.':'Check the three positions and the calculation method.'))
- show('<h2>'+key+'</h2><h3>'+readings[key][0]+'</h3><p>'+readings[key][1]+'</p>'+key.split('-').map((n,i)=>{
+ show('<h2>'+key+'</h2><h3>'+readings[key][0]+'</h3><p>' +readings[key][1]+'</p><p><a href="/karmic-tail-meanings/#tail-'+key+'">Explore this sequence →</a></p>' +key.split('-').map((n,i)=>{
  const r=reading(['D2','D1','D'][i],Number(n))
  return '<h3>'+n+' · '+r.name+'</h3><p>'+r.context+'. '+r.question+'</p>'
  }).join('')+(alternative?'<p>The reverse also matches. Check your reading direction.</p>':''))

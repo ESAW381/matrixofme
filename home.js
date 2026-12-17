@@ -30,7 +30,7 @@ function draw(k='E'){
  selected=k
  if(k==="E")drawExtras()
  const [headline,copy]=readings[data.tail.join('-')]
- $('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>'+copy+'</p>'
+ $('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail-meanings/#tail-'+data.tail.join('-')+'">Explore this sequence →</a>'
  let p=data.p,svg=''
  for(let r of [388,448,468])svg+='<circle cx="500" cy="500" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="2"/>'
  for(let i=0;i<120;i++)svg+='<path transform="rotate('+i*3+' 500 500)" d="M500 32v'+(i%5?9:21)+'" stroke="var(--soft)" stroke-width="2"/>'
@@ -51,7 +51,7 @@ function draw(k='E'){
  let t=data.trace[k],r=reading(k,p[k]),work=t.inputs.map(x=>typeof x==='string'?p[x]:x).join(' + '),n=t.total
  if(t.inputs.length>1)work+=' = '+n
  while(n>22){work+=' → '+String(n).split('').join(' + ');n=digits(n);work+=' = '+n}
- $('explain').innerHTML='<small>'+(names[k]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[k])+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. '+r.question+'</p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
+ $('explain').innerHTML='<small>'+(names[k]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[k])+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="'+([4,6].includes(p[k])?'/arcana-'+p[k]+'/':'/how-to-read/#arcana-'+p[k])+'">Read the guide for '+p[k]+'</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
 }
 function focusEl(id){$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'start'})}
 document.addEventListener('click',e=>{
