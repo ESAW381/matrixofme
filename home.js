@@ -1,7 +1,56 @@
+const lineQuestions=`Which skill could save you time this week?|What small gesture could you initiate?
+Which assumption about cost deserves a second look?|What did you sense but never ask about?
+What would benefit from a little regular care?|What kind of support would feel welcome?
+What boundary would protect your time?|Which expectation needs to be spoken aloud?
+Who taught you how to think about spending?|Which relationship rule did you inherit?
+Which priority did your last purchase reflect?|What choice could you make together?
+What does enough look like for this project?|Where do you want to go together?
+Who else carries part of the workload?|How do you share the unseen work?
+What matters when you ignore other people’s purchases?|How much time alone feels restorative?
+Which expense or commitment keeps returning?|What conversation keeps repeating?
+When has patience helped you avoid rushing a choice?|What limit could you express gently?
+How would you value this task from the other side?|How might the other person describe the same moment?
+Which old commitment has served its purpose?|What tradition are you both ready to retire?
+What mix of work and rest feels sustainable?|What compromise leaves room for both people?
+What reward keeps pulling your attention back?|When does reassurance turn into a habit?
+Which plan rests on an assumption you could check?|What would you rebuild after a disagreement?
+Which small step would make a long project feel possible?|What shared hope deserves a little attention?
+Which estimate would be easier to check than to guess?|What could you ask instead of guessing how they feel?
+Whose contribution should be more visible?|What appreciation have you left unspoken?
+What did you learn from the last time you made this choice?|Which old decision deserves a fresh conversation?
+What would let you call this task complete?|What do you want to celebrate together?
+Which idea could you try on a small scale?|What new activity would you both enjoy trying?`.split('\n').map(x=>x.split('|'))
+function equation(a,b){
+ const n=a+b
+ return a+' + '+b+' = '+n+(n>22?' → '+reduce(n):'')
+}
+function symbol(n){return n+' · '+entries[n-1][0]}
+function drawExtras(){
+ const {p,love,money}=data,ages=milestones(data)
+ const value=(id,n)=>'<span class="bead"><b>'+n+'</b>'+id+'</span>'
+ const line=(kind,seq,labels,context)=>{
+ const m=kind==='Money',first=m?p.C:p.D
+ return '<section class="box"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p><details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
+ }
+ $('lines').innerHTML=line('Money',money,['Start','Money','Balance'],'Think of one recent choice about time or resources.')+line('Love',love,['Start','Love','Balance'],'Think of a conversation with someone close to you.')
+ $('scope').textContent=sample?'Sample chart · July 29, 1994':'Your chart'
+ $('ageGrid').innerHTML=ages.map((n,i)=>'<button type="button" data-age="'+i+'" aria-pressed="false">Age '+i*5+'<strong>'+n+'</strong></button>').join('')
+ function pick(i){
+ const j=Math.floor(i/2),points=['day','upper left','month','upper right','year','lower right','bottom','lower left']
+ $('ageRead').innerHTML='<h3>Age '+i*5+' · '+symbol(ages[i])+'</h3><p>'+(i%2?'Midpoint between '+points[j]+' and '+points[(j+1)%8]+' · '+equation(ages[i-1],ages[(i+1)%16]):'Outer point · '+points[j])+'</p><p>'+entries[ages[i]-1][2]+'</p>'
+ document.querySelectorAll('[data-age]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.age)===i))
+ }
+ $('ageGrid').onclick=e=>{const b=e.target.closest('[data-age]');if(b)pick(Number(b.dataset.age))}
+ pick(0)
+ const [title,copy]=readings[data.tail.join('-')]
+ $('paper').innerHTML='<small>Matrix of Me · '+(sample?'Sample':'Personal')+' reading</small><h1>Destiny Matrix</h1><h2>Center · '+symbol(p.E)+'</h2><p>'+meanings[p.E-1].join(' ')+'</p><h2>Karmic tail · '+data.tail.join(' – ')+'</h2><strong>'+title+'</strong><p>'+copy+'</p>'+[money,love].map((seq,i)=>'<h2>'+(i?'Love':'Money')+' line · '+seq.join(' – ')+'</h2><p>'+symbol(seq[1])+' · '+lineQuestions[seq[1]-1][i]+'</p>').join('')+'<h2>Age milestones</h2><p>'+ages.map((n,i)=>i*5+' yrs → '+n).join('  /  ')+'</p><p>Digit-sum method 1.0 · Symbolic prompts for reflection only. These numbers cannot predict outcomes.</p>'
+}
+$('saveReport').onclick=()=>window.print()
 let data=chart('1994-07-29'),selected='E',sample=true
 const pos=layout(),keys=[...'ABCDE','D2','D1']
 function draw(k='E'){
  selected=k
+ if(k==="E")drawExtras()
  const [headline,copy]=readings[data.tail.join('-')]
  $('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>'+copy+'</p>'
  let p=data.p,svg=''
