@@ -1,0 +1,47 @@
+(() => {
+ const menus=[...document.querySelectorAll('header details')]
+ const toc=document.querySelector('.contents')
+ const wide=matchMedia('(min-width: 1000px)')
+ const links=toc?[...toc.querySelectorAll('a')]:[]
+ const headings=links.map(a=>document.getElementById(a.hash.slice(1)))
+ const back=document.querySelector('.backtop'),bar=document.getElementById('progress')
+ function sync(){if(toc)toc.open=wide.matches}
+ sync()
+ wide.addListener(sync)
+ for (const m of menus) m.addEventListener('toggle',()=>{if(m.open)menus.forEach(n=>{if(n!==m)n.open=false})})
+ document.addEventListener('click',e=>{
+  for(const m of menus)if(!m.contains(e.target)||e.target.closest('a'))m.open=false
+  if(toc&&!wide.matches&&(!toc.contains(e.target)||e.target.closest('a')))toc.open=false
+ })
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return
+  const m=menus.find(n=>n.open)||(toc&&toc.open&&!wide.matches?toc:null)
+  if(m){m.open=false;m.querySelector('summary').focus()}
+ })
+ document.addEventListener('focusin',e=>{for(const m of menus)if(!m.contains(e.target))m.open=false})
+ let current=-1,waiting=false
+ function update(){
+  waiting=false
+  const top=window.scrollY
+  back.hidden=top<650
+  bar.style.transform='scaleX('+Math.min(1,top/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'
+  if(!toc)return
+  let next=-1
+  headings.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<130)next=i})
+  if(next===current)return
+  if(links[current])links[current].removeAttribute('aria-current')
+  current=next
+  if(current<0)return
+  const item=links[current]
+  item.setAttribute('aria-current','location')
+  if(wide.matches&&toc.open&&!toc.matches(':hover')){
+   const list=item.parentElement
+   if(item.offsetTop<list.scrollTop||item.offsetTop+item.offsetHeight>list.scrollTop+list.clientHeight)list.scrollTop=item.offsetTop-80
+  }
+ }
+ function schedule(){if(!waiting){waiting=true;requestAnimationFrame(update)}}
+ addEventListener('scroll',schedule,{passive:true})
+ addEventListener('resize',schedule)
+ addEventListener('load',schedule)
+ update()
+})()
