@@ -44,6 +44,7 @@ function layout(){
  return {...xy,Love:[556,668],X:[612,612],Money:[668,556]}
 }
 function lookup(text,catalog){
+ if(typeof text==='string')text=text.replace(/[‐‑‒–—−]/g,'-')
  if(typeof text!=='string'||!/^\d{1,2}(?:(?:\s*-\s*|\s+)\d{1,2}){2}$/.test(text.trim()))throw RangeError('Expected three numbers')
  const parts=text.trim().match(/\d+/g).map(Number)
  if(parts.some(n=>n<1||n>22))throw RangeError('Use numbers from 1 to 22')
