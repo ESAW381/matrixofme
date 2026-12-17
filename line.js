@@ -10,7 +10,7 @@ function renderLine(date,sample){
  const labels=['Start',moneyMode?'Money':'Heart','Balance']
  const beads=line.map((n,i)=>'<span class="bead"><b>'+n+'</b>'+labels[i]+'</span>').join('')
  const mid=line[1],symbol=entries[mid-1]
- $('answer').innerHTML='<section class="box"><small>'+(sample?'Worked example':'Your result')+'</small><div class="beads">'+beads+'</div><h2>'+mid+' · '+symbol[0]+'</h2><p>'+lineQuestions[mid-1][moneyMode?0:1]+'</p><details><summary>Check my numbers</summary><p>Center · '+p.E+' / Year · '+p.C+' / Bottom · '+p.D+'</p><p>Money start · '+sum(p.C,p.E)+'</p><p>Love start · '+sum(p.D,p.E)+'</p><p>Balance · '+sum(p.C2,p.D2)+'</p><p>'+labels[1]+' · '+sum(line[0],p.X)+'</p></details><p><a href="/how-to-read/#arcana-'+mid+'">Explore '+symbol[0]+'</a></p></section>'
+ $('answer').innerHTML='<section class="box"><small>'+(sample?'Worked example':'Your result')+'</small><div class="beads">'+beads+'</div><h2>'+mid+' · '+symbol[0]+'</h2><p>'+lineQuestions[mid-1][moneyMode?0:1]+'</p><details><summary>Check my numbers</summary><p>Center · '+p.E+' / Year · '+p.C+' / Bottom · '+p.D+'</p><p>Money start · '+sum(p.C,p.E)+'</p><p>Love start · '+sum(p.D,p.E)+'</p><p>Balance · '+sum(p.C2,p.D2)+'</p><p>'+labels[1]+' · '+sum(line[0],p.X)+'</p></details><p><a href="/arcana-'+mid+'/">Explore '+symbol[0]+'</a></p></section>'
  $('answer').focus()
 }
 lineForm.oninput=resetLine

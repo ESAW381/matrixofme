@@ -24,7 +24,7 @@ function renderPair(a,b,sample){
   const n=c.p[k],t=c.trace[k]
   const values=t.inputs.map(i=>typeof i==='string'?c.p[i]:i)
   const math=values.length===1?values[0]+(values[0]>22?' → '+n:''):equationFor(...values)
-  return '<a href="/how-to-read/#arcana-'+n+'">'+n+' · '+entries[n-1][0]+'</a> ('+entries[n-1][1]+') · '+math
+  return '<a href="/arcana-'+n+'/">'+n+' · '+entries[n-1][0]+'</a> ('+entries[n-1][1]+') · '+math
  }
  const rows=pairRows.map(([k,label,where,ask])=>{
   const m=a.p[k],n=b.p[k],same=m===n

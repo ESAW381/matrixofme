@@ -254,3 +254,9 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 .pairRow summary:focus-visible{outline-offset:-4px}
 .pairRow>div{padding:4px 6% 22px;overflow-wrap:anywhere}
 .pairRow>div p{margin:10px 0}
+
+.arcList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:8px;margin:18px 0 32px}
+.story .arcList a{display:flex;align-items:center;padding:11px 14px;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);text-decoration:none}
+.story .arcList a:hover,.story .arcList a:focus-visible{background:var(--tint);color:var(--hot);border-color:var(--accent)}
+.story .arcStats{width:100%;table-layout:fixed;font-size:clamp(13px,3vw,16px)}
+.story .arcStats :is(th,td){padding:9px 5px;overflow-wrap:anywhere}

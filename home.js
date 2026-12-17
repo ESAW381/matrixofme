@@ -49,7 +49,7 @@ function draw(k='E'){
  let t=data.trace[k],r=reading(k,p[k]),work=t.inputs.map(x=>typeof x==='string'?p[x]:x).join(' + '),n=t.total
  if(t.inputs.length>1)work+=' = '+n
  while(n>22){work+=' → '+String(n).split('').join(' + ');n=digits(n);work+=' = '+n}
- $('explain').innerHTML='<small>'+(names[k]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[k])+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="'+([4,6].includes(p[k])?'/arcana-'+p[k]+'/':'/how-to-read/#arcana-'+p[k])+'">Read the guide for '+p[k]+'</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
+ $('explain').innerHTML='<small>'+(names[k]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[k])+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="'+'/arcana-'+p[k]+'/'+'">Read the guide for '+p[k]+'</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
 }
 function focusEl(id){$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'start'})}
 document.addEventListener('click',e=>{
