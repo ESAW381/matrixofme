@@ -285,3 +285,8 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 #pathReading{margin:22px 0}
 #pathSummary h3{overflow-wrap:anywhere}
 @media(max-width:530px){.pathTiles.triple{grid-template-columns:1fr}.pathTiles.triple button{display:grid;grid-template-columns:1fr 48px 1.7fr;align-items:center;text-align:left;padding:6px 12px}.pathTiles button{font-size:13px}}
+
+.reportActions{display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap;margin:12px 0 24px}
+.reportActions .primary{margin:0;width:auto;min-height:48px;padding:12px 22px}
+.reportActions #reportStatus{margin:0;font-size:14px;color:var(--soft);text-align:center}
+@media print{.reportActions{display:none!important}}

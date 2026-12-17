@@ -4,6 +4,8 @@ function equation(a,b){
 }
 function symbol(n){return n+' · '+entries[n-1][0]}
 function drawExtras(){
+ $('downloadReading').textContent=sample?'Download sample PDF':'Download my PDF'
+ $('reportStatus').textContent='5 pages · Created on this device'
  const {p,love,money}=data,ages=milestones(data)
  const value=(id,n)=>'<span class="bead"><b>'+n+'</b>'+id+'</span>'
  const line=(kind,seq,labels,context)=>{
