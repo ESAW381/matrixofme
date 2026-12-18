@@ -53,4 +53,77 @@ function connectedReading(c){
 function renderReading(c,sample){
  const host=$('connected42')
  host.innerHTML='<small>'+(sample?'Sample reading':'Your reading')+' · Digit-sum method</small><h2>How your numbers work together</h2><p>Use these prompts to reflect on a real situation. The chart cannot determine your personality or predict an outcome.</p><div class="readingGrid">'+connectedReading(c).map(x=>'<section><small>'+x.label+'</small><h3>'+x.title+'</h3><p>'+x.body+'</p><p><strong>'+x.action+'</strong></p></section>').join('')+'</div><details><summary>How was this reading put together?</summary><p>We compare the center, heart, money point, middle and inner talent points and three tail positions. Each distinct point counts once. The heart supplies a conversation prompt, the middle talent suggests a task, and the money point suggests what to measure. The final exercise uses the inner talent point.</p><p>Each number has a fixed set of writing prompts. The same chart gives the same result. Some positions share inputs, so repetition does not imply a stronger trait. <a href="/method/">Check the formulas</a> or <a href="/editorial-policy/#writing">read how we write the prompts</a>.</p></details>'
+ mount44(host,c)
+}
+
+// The situation selects a chart position. No user text or storage is needed.
+const work44=`Offer one small example before agreeing to deliver the whole change.
+Ask which part of the first version left the requester unsure.
+Offer to walk them through one edit they can repeat themselves.
+Write down what the original handover included and mark the new request separately.
+Check the last project brief. Does the same revision rule make sense here?
+Offer two options and ask which matters more before committing to either.
+Ask which existing deadline can move to make room for the change.
+List the extra hours and agree who will take each part.
+Take ten minutes alone to estimate the work, then give a time for your reply.
+Ask what changed since approval and update only the affected part.
+Pause before answering. Check whether this is the third exception this week.
+Ask to see the problem from the end user’s side before editing.
+Name the old version that will be retired if this change goes ahead.
+Suggest a smaller revision that covers the most important use case.
+Ask yourself whether the promise of future work is changing your answer.
+Test the assumption behind the request with a rough mockup.
+Turn the ideal result into one thing the requester can check tomorrow.
+Ask for one example of what “better” would look like.
+Show a before-and-after example and credit the person who made the original.
+Reopen the approval notes and highlight the new information.
+Agree on one acceptance check that will close the task.
+Try the change on a copy so you can undo it easily.`.split('\n')
+const heart44=`Would you like to suggest the next time we meet?
+Is there a reason these plans have been hard to keep that I missed?
+Would it help if I took care of the arrangements this time?
+Can we agree on a time to confirm before either of us sets out?
+What worked when we used to meet more often?
+Would you prefer a short call or another day together?
+Are we trying to fit too much into one visit?
+Could we take turns travelling so the trip feels fair?
+Would you like a week to yourself before we plan anything else?
+Is there a different day that fits your new routine?
+How long should we leave the invitation open?
+How has planning these visits felt from your side?
+Is it time to drop our standing plan and start fresh?
+Would meeting halfway make the trip easier?
+Do you feel obliged to say yes when I suggest a date?
+Have I been assuming evenings are still free for you?
+What would make our next visit something to look forward to?
+Can I check what happened before I jump to conclusions?
+Did I miss how much effort it takes you to get here?
+What did we learn from the last two cancellations?
+Should we close this plan for now so neither of us is waiting?
+Could we try a spontaneous walk instead of booking ahead?`.split('\n')
+function situation44(c,mode){
+ const p=c.p,work=mode==='work',heart=mode==='heart'
+ const [start,mid,end]=work?c.money:heart?c.love:c.tail
+ const name=work?'Money line':heart?'Love line':'Karmic tail'
+ const role=work?'money point':heart?'heart point':'middle tail point'
+ const theme=n=>entries[n-1][1]
+ const [strength,risk]=lenses42[p.E-1]
+ const title=work?'A finished project gets one more request':heart?'A friend cancels plans for the second time':'You keep saying yes to a task you meant to hand over'
+ const action=work?work44[mid-1]:heart?'Ask your friend, “'+heart44[mid-1]+'” Give them time to answer before suggesting a new plan.':'Before agreeing again, look for a sign of '+lenses42[mid-1][1]+'. Write down one part someone else could own.'
+ const link=work?'/money-line/':heart?'/love-line/':'/karmic-tail/'+c.tail.join('-')+'/'
+ const bridge=p.E===mid?'The same theme appears at the center and the '+role+'. Notice whether your first instinct helps here or gets in the way.':mid===end?'The middle and end share a theme. Ask the same question again after the conversation.':start===end?'The line returns to its starting theme. Compare what you wanted at the start with what you agreed to.':'The '+role+' adds '+theme(mid)+'. How could that change your first response?'
+ return '<small>Center '+p.E+' · '+name+' '+[start,mid,end].join('–')+'</small><h3>'+title+'</h3>'+
+ '<p><strong>First reaction.</strong> Center '+p.E+' suggests '+strength+'. With '+theme(start)+' at the start of the '+name.toLowerCase()+', watch for '+risk+'.</p>'+
+ '<p><strong>'+entries[mid-1][0]+' · '+mid+'</strong> '+bridge+'</p><p class="practice44">'+action+'</p>'+
+ '<p><strong>Check back · '+end+' ('+theme(end)+')</strong> '+entries[end-1][2]+'</p><a href="'+link+'">Explore the '+name.toLowerCase()+' →</a>'
+}
+function mount44(host,c){
+ const box=document.createElement('div')
+ box.className='case44'
+ box.innerHTML='<label for="choice44">Choose a situation</label><select id="choice44"><option value="work">Work · an extra request</option><option value="heart">Love · a change of plans</option><option value="tail">Patterns · setting a boundary</option></select><div id="response44" aria-live="polite" aria-atomic="true"></div><details><summary>Why these numbers?</summary><p>The center suggests a first reaction. The first number sets the theme, the middle gives you a response to try and the last supplies a question. Work and love share the same endpoint by design. The tail runs from the center outward. These examples are writing prompts, not predictions.</p></details>'
+ const pick=box.querySelector('select')
+ const refresh=()=>box.querySelector('#response44').innerHTML=situation44(c,pick.value)
+ pick.onchange=refresh
+ refresh()
+ host.querySelector('.readingGrid').before(box)
 }

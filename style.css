@@ -449,3 +449,12 @@ body:has(#chartTour[open]){overflow:hidden}
  #fig .hint{font-size:14px}
  .contents a{min-height:44px;display:flex;align-items:center}
 }
+
+.case44{border:1px solid var(--line);background:linear-gradient(130deg,#272143,var(--bg));padding:clamp(14px,3vw,28px);border-radius:16px;min-width:0}
+.case44 label{display:block;font-weight:600}
+.case44 select{display:block;width:100%;max-width:32rem;margin:8px 0 22px}
+.case44 h3{margin:10px 0;font:normal clamp(23px,3vw,32px)/1.2 var(--font);text-wrap:balance}
+.case44 p{max-width:68ch;line-height:1.6}
+.case44 .practice44{border-left:2px solid var(--hot);padding-left:16px;color:var(--hot)}
+.case44 details{margin-top:14px}
+@media print{.case44 select,.case44 label,.case44 details{display:none}}
