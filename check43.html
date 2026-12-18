@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf-8><h1>Walkthrough checks</h1><pre id="out"></pre><script>
+(async()=>{
+const f=document.createElement('iframe');f.src='/';f.width=375;f.height=800;let ready=new Promise(r=>f.onload=r);document.body.append(f);await ready
+const d=f.contentDocument,q=s=>d.querySelector(s),step=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),check=(v,m)=>{if(!v)throw Error(m)}
+const dialog=q('#chartTour')
+q('#tourStart').click()
+check(dialog.open&&q('#tourTitle').innerText.includes('Sample'),'sample')
+q('#tourClose').click();await step()
+for(const [m,day,y,center] of [[2,29,2000,3],[3,14,1992,13],[7,29,1994,10]]){
+ q('#mm').value=m;q('#dd').value=day;q('#yy').value=y;q('#mm').form.requestSubmit()
+ q('#tourStart').click();check(q('#tourReading h2').innerText.startsWith(center+' ·'),'center')
+ for(const w of [320,375,768,1280]){
+ f.width=w;await step()
+ const pick=q('#tourPick')
+ for(let i=0;i<11;i++){
+ pick.selectedIndex=i;pick.dispatchEvent(new Event('change'))
+ const g=q('#tourArt g[style*="opacity: 1"]')
+ check(g&&q('#tourReading h2').innerText.startsWith(g.textContent+' ·'),'active '+i)
+ check(q('#tourFormula').textContent.includes(g.textContent),'math')
+ q('#tourMath').open=true
+ check(dialog.scrollWidth<=dialog.clientWidth+1,'width '+w+' '+i)
+ }
+ }
+ q('#tourBack').click();check(q('#tourPick').selectedIndex===9,'back')
+ q('#tourNext').click();q('#tourNext').click();await step()
+ check(!dialog.open&&d.activeElement.id==='connected42','finish')
+ check(!q('#tourFormula').textContent,'reset')
+ out.textContent+=y+' OK\n'
+}
+f.width=375;await step();q('#tourStart').click();out.textContent+='PASS'
+})().catch(e=>out.textContent+='FAIL '+e.message)</script>
