@@ -1,0 +1,11 @@
+<pre>Testing</pre><script>
+(async()=>{const out=document.querySelector('pre'),errors=[];let count=0;
+for(const w of [320,390,1000,1440])await Promise.all(Object.entries({"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/"}).flatMap(([a,b])=>[a,b].map(async path=>{
+const frame=document.createElement('iframe');frame.width=w;frame.height=800;frame.src=path+'?date=test#result';const ready=new Promise(r=>frame.onload=r);document.body.append(frame);await ready;
+const d=frame.contentDocument;for(let i=0;i<50&&!d.querySelector('.siteLanguages');i++)await new Promise(r=>setTimeout(r,100));
+const nav=d.querySelector('.siteLanguages'),link=nav?.querySelector('a'),head=d.querySelector('header');
+if(!nav||link?.getAttribute('href')!==(path===a?b:a)||nav.scrollWidth>nav.clientWidth||head.scrollWidth>head.clientWidth||path===b&&(!head.textContent.includes('Calculadora')||head.querySelector('.drawer a').getAttribute('href')!=='/pt-br/'))errors.push([w,path,nav?.innerText,head.scrollWidth,head.clientWidth]);
+if(w<1000){let menu=head.querySelector('.mobileNav');menu.querySelector('summary').click();d.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));if(menu.open||d.activeElement!==menu.querySelector('summary'))errors.push('Escape '+path)}
+frame.remove();out.textContent=++count+' checked'
+})));out.textContent=JSON.stringify({count,errors})})().catch(e=>document.querySelector('pre').textContent=e.message)
+</script>
