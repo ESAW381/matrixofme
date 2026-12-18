@@ -1,0 +1,27 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}iframe{border:0;display:block}</style><body><pre></pre><script>
+const out=document.querySelector('pre');
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{
+let rows=[];
+for(let round=0;round<2;round++)for(let path of ['/','/pt-br/','/how-to-read/','/pt-br/como-ler/','/compatibility/','/pt-br/compatibilidade/']){
+const frame=document.createElement('iframe');frame.width=390;frame.height=780;frame.src=path;
+const ready=new Promise(r=>frame.onload=r);document.body.prepend(frame);await ready;
+const w=frame.contentWindow,d=frame.contentDocument,p=w.performance;
+let lcp=null,cls=0,long=0,el='',shift='';
+for(const type of ['largest-contentful-paint','layout-shift','longtask']){
+new w.PerformanceObserver(list=>{for(const e of list.getEntries()){
+if(type==='largest-contentful-paint'){lcp=Math.round(e.startTime);el=e.element?.tagName}
+if(type==='layout-shift'&&!e.hadRecentInput){cls+=e.value;shift=e.sources.map(x=>x.node?.tagName).join(',')}
+if(type==='longtask')long=Math.max(long,Math.round(e.duration))
+}}).observe({type,buffered:true})}
+await pause(550);
+const res=p.getEntriesByType('resource').filter(r=>r.name.startsWith(location.origin));
+const bytes=res.reduce((n,r)=>n+r.encodedBodySize,0);
+const t=p.now();const btn=d.querySelector('[data-demo],#demo,.arcList summary,#library summary');btn?.click();
+const delay=Math.round(p.now()-t);
+rows.push([Math.round(p.getEntriesByName('first-contentful-paint')[0]?.startTime||0),lcp,Number(cls.toFixed(4)),res.length,bytes,long,delay,el,shift]);
+frame.remove();out.textContent=rows.length+' runs';
+}
+out.textContent=JSON.stringify(rows)
+})().catch(e=>out.textContent=e.stack)
+</script>

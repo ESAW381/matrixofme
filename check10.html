@@ -1,0 +1,56 @@
+<pre>Testing</pre><script>
+(async()=>{const out=document.querySelector('pre'),errors=[];let count=0;
+for(const w of [320,390,768,1024,1440])await Promise.all(['','compatibilidade/','como-ler/'].map(async path=>{
+const frame=document.createElement('iframe');frame.width=w;frame.height=800;frame.src='/pt-br/'+path;const ready=new Promise(r=>frame.onload=r);document.body.append(frame);await ready;
+const d=frame.contentDocument,win=frame.contentWindow,$=s=>d.querySelector(s),check=(v,k)=>{if(!v)errors.push([w,path,k])};
+check(d.documentElement.scrollWidth<=w,'initial width '+d.documentElement.scrollWidth);
+check($('h1')&&$('.siteLanguages a').hreflang==='en','lang');
+check(d.querySelectorAll('head link[hreflang]').length===3,'alternate');
+check(d.querySelectorAll('header nav a').length===3,'nav');
+if(path==='como-ler/')check(d.querySelectorAll('.arcList details').length===22,'arcana');
+check(win.getComputedStyle($('.siteLanguages')).display==='flex'&&$('.siteLanguages [aria-current]').offsetHeight<=46,'language wrap');let blob,name;win.URL.createObjectURL=b=>{blob=b;return 'blob:test'};win.HTMLAnchorElement.prototype.click=function(){name=this.download};
+if(path!=='como-ler/'){
+const form=$('form'),fields=[...d.querySelectorAll('input')];
+for(const [v,expect] of [['2001-01-01','01/01/2001'],['1/2/2000','01/02/2000'],['29022000','29/02/2000']]){
+ fields[0].value=v;fields[0].dispatchEvent(new win.Event('input',{bubbles:true}));check(fields[0].value===expect,'paste '+v)
+}
+fields[0].value='01/01/2099';form.requestSubmit();check(d.activeElement===fields[0]&&$('#ptError').textContent.includes('futuro'),'future');
+
+fields[0].value='31/02/2000';form.requestSubmit();check($('#ptError').textContent.includes('não existe'),'date');
+$('[data-demo]').click();check(!$('[data-result]').hidden,'sample');
+for(const [i,f] of fields.entries()){f.value=i?'29022000':'29071994';f.dispatchEvent(new win.Event('input',{bubbles:true}))}
+form.requestSubmit();check(!$('[data-result]').hidden,'submit');check(fields[0].value==='29/07/1994','format');
+check($('[data-result] details').textContent.includes(path?'Centro · 13':'Centro · 10'),'center');
+if(!path){const pts=d.querySelectorAll('[data-point]');check(pts.length===11,'points');for(const b of pts){b.focus();b.click();check(b.getAttribute('aria-pressed')==='true'&&d.activeElement===b,'select')}}
+$('[data-pdf]').click()
+}else $('button').click();
+check(d.documentElement.scrollWidth<=w,'width '+d.documentElement.scrollWidth);
+if(path!=='como-ler/'){
+const values=[...d.querySelectorAll('[data-result] details:first-of-type strong')].map(el=>Number(el.textContent.split(' · ')[1]));
+check(values.join(',')===(path?'13,5,10,8,6,8,20,22':'10,15,20,5,11,7,5,18,12,10,16'),'values '+values)
+}
+for(let i=0;i<100&&!blob;i++)await new Promise(r=>setTimeout(r,100));check(blob?.type==='application/pdf'&&name.endsWith('.pdf'),'download');
+if(blob)check((await blob.text()).includes('/Count '+(!path?6:path==='como-ler/'?7:3)+' '),'pages');
+if($('form')){$('form').reset();check($('[data-result]').hidden&&!$('input').value,'reset')}
+frame.remove();out.textContent=++count+' cases';
+}));for(const w of [320,390,768,1024,1440])await Promise.all(['','compatibility/','how-to-read/'].map(async path=>{
+const frame=document.createElement('iframe');frame.width=w;frame.height=800;frame.src='/'+path;const ready=new Promise(r=>frame.onload=r);document.body.append(frame);await ready;
+const d=frame.contentDocument,win=frame.contentWindow,$=s=>d.querySelector(s),check=(v,k)=>{if(!v)errors.push([w,'en/'+path,k])};
+check(d.querySelectorAll('.siteLanguages').length===1&&$('.siteLanguages a').getAttribute('href')==='/pt-br/'+({'':'','how-to-read/':'como-ler/','compatibility/':'compatibilidade/'})[path],'switch');
+check(d.documentElement.scrollWidth<=w,'layout');
+if(path==='how-to-read/'){
+const a=$('a[download][href$=".pdf"]');const response=await fetch(a.href);check(response.ok&&response.headers.get('content-type').includes('pdf'),'workbook')
+}else{
+let blob,name;win.URL.createObjectURL=b=>{if(b.type==='application/pdf')blob=b;return 'blob:test'};win.HTMLAnchorElement.prototype.click=function(){name=this.download};
+if(!path){$('#mm').value='7';$('#dd').value='29';$('#yy').value='1994'}else{$('#first').value='1994-07-29';$('#second').value='2000-02-29'}
+$('form').requestSubmit();
+const nums=path?[...d.querySelectorAll('[data-spoke] b')].map(n=>n.textContent):[...d.querySelectorAll('button[data-pt]')].map(n=>n.textContent.split(' ').pop());
+check(nums.join(',')===(path?'13,5,10,8,6,8,20,22':'10,15,20,5,11,7,5,18,12,10,16'),'chart '+nums);
+$(path?'#savePair':'#downloadReading').click();
+for(let i=0;i<100&&!blob;i++)await new Promise(r=>setTimeout(r,100));
+check(blob&&name.endsWith('.pdf')&&(await blob.text()).includes('/Count '+(path?3:6)+' '),'pdf');
+check(d.documentElement.scrollWidth<=w,'result width');
+}
+frame.remove();out.textContent=++count+' cases'}));
+out.textContent=JSON.stringify({count,errors})})().catch(e=>document.querySelector('pre').textContent=e.stack)
+</script>
