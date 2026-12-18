@@ -1,3 +1,14 @@
+let reportReady
+function loadComparisonReport(){
+ if(!reportReady)reportReady=new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src='/report.js'
+  script.onload=()=>typeof matrixReport==='function'?resolve():reject()
+  script.onerror=reject
+  document.head.appendChild(script)
+ })
+ return reportReady
+}
 const form=document.querySelector('form')
 const pairRows=[
  ['E','Center','The central symbol of each chart','If a shared plan changed tomorrow, what would each of you want to keep?'],
@@ -68,15 +79,21 @@ function renderPair(a,b,sample){
  buttons.forEach((el,i)=>el.onclick=()=>select(i))
  select(1)
  if(typeof mountCards==="function")mountCards($('sharePair42'),shared.slice(0,4).map(row=>row.value),true,sample)
- $('savePair').onclick=()=>{
+ const save=$('savePair'),status=$('pairStatus')
+ save.onclick=async()=>{
+  save.disabled=true
+  status.textContent='Preparing your PDF…'
   try{
+   await loadComparisonReport()
+   if(!save.isConnected)return
    const blob=new Blob([matrixReport(a,sample,shared)],{type:'application/pdf'})
    const link=document.createElement('a'),url=URL.createObjectURL(blob)
    link.href=url;link.download=sample?'MatrixOfMe_Example_Comparison.pdf':'MatrixOfMe_Compatibility.pdf'
    document.body.appendChild(link);link.click();link.remove()
    setTimeout(()=>URL.revokeObjectURL(url),60000)
    $('pairStatus').textContent='PDF prepared. Check your downloads or PDF preview.'
-  }catch{$('pairStatus').textContent='PDF unavailable. Please reload and try again.'}
+  }catch{reportReady=null;status.textContent='PDF unavailable. Please try again.'}
+  finally{save.disabled=false}
  }
  $('duo').focus()
 }

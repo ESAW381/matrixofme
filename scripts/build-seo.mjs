@@ -1,3 +1,4 @@
+import {controls} from './pt-form.mjs';
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {languages} from '../i18n/navigation.mjs';
 import {generate} from '../i18n/seo.mjs';
@@ -25,6 +26,7 @@ for (const [path,html] of pages) {
     const options=languages(path);
     output=html.replace(/<!-- switch:start -->[\s\S]*?<!-- switch:end -->/g,'');
     if (options.length) {
+      output=output.replace('<script type="module" src="/i18n/navigation.mjs"></script>','');
       const menu=options.map(({current,locale,href,label})=>current
         ? '<span lang="'+locale+'" aria-current="page">'+label+'</span>'
         : '<a href="'+href+'" lang="'+locale+'" hreflang="'+locale+'">'+label+'</a>').join('');
@@ -40,6 +42,10 @@ for (const [path,html] of pages) {
       if (html.includes('core.js') || html.includes('/i18n/pt-tools.mjs')) throw Error('Duplicate calculator scripts on '+path);
       output=html.replace('</head>',bundle+'</head>');
     }
+    const marker='<div data-pt-tool="'+tools[key]+'">';
+    output=output.replace(/<!-- form:start -->[\s\S]*?<!-- form:end -->/g,'');
+    if (!output.includes(marker)) throw Error('Missing calculator container on '+path);
+    output=output.replace(marker,marker+'<!-- form:start -->'+controls(tools[key])+'<!-- form:end -->');
   }
   if (output!==read(path)) writeFileSync(file(path),output);
 }

@@ -1,6 +1,6 @@
 import {symbols,points,contexts} from './pt-symbols.mjs';
 import {formatDateInput,parseDate,personal,comparison,title,equation} from './pt-results.mjs';
-import {pdf,workbook} from './pt-pdf.mjs';
+
 
 // core.js is the same classic script used by the English calculators.
 const math=window;
@@ -21,8 +21,14 @@ function chartArtwork(p,k){
 }
 
 
-function download(model,name,sample,status){
+async function download(model,name,sample,status){
+ if(status.getAttribute('aria-busy')==='true')return;
+ status.setAttribute('aria-busy','true');
+ status.textContent='Preparando o PDF…';
  try {
+  const {pdf,workbook}=await import('./pt-pdf.mjs');
+  if(!status.isConnected)return;
+  if(!model)model=workbook(math);
   const file=new Blob([pdf(model,sample)],{type:'application/pdf'});
   const url=URL.createObjectURL(file);
   const link=document.createElement('a');
@@ -35,7 +41,7 @@ function download(model,name,sample,status){
   status.textContent='PDF pronto. Confira os downloads ou a prévia do navegador.';
  } catch {
   status.textContent='Não foi possível gerar o PDF. Tente novamente ou use a opção de impressão do navegador.';
- }
+ } finally {status.removeAttribute('aria-busy')}
 }
 function draw(root,c){
  const svg=root.querySelector('svg'),note=root.querySelector('[data-note]');
@@ -54,16 +60,12 @@ function draw(root,c){
 function mount(root){
  const mode=root.dataset.ptTool;
  if(mode==='guide'){
-  root.innerHTML='<button class="primary" type="button">Baixar o caderno de exercícios (PDF)</button><p role="status"></p>';
-  root.querySelector('button').onclick=()=>download(workbook(math),'guia-matriz-do-destino',false,root.querySelector('p'));
+  root.querySelector('button').disabled=false;
+  root.querySelector('button').onclick=()=>download(null,'guia-matriz-do-destino',false,root.querySelector('p'));
   return;
  }
  const pairMode=mode==='pair';
  const labels=pairMode?['Data de nascimento da pessoa 1','Data de nascimento da pessoa 2']:['Sua data de nascimento'];
- root.innerHTML='<form novalidate autocomplete="off" aria-label="'+(pairMode?'Compatibilidade':'Matriz do Destino')+'">'+
- labels.map((label,i)=>'<label>'+label+'<input type="text" maxlength="32" inputmode="numeric" placeholder="DD/MM/AAAA" required aria-describedby="ptHint ptError"></label>').join('')+
- '<p id="ptHint">Digite dia, mês e ano (DD/MM/AAAA). As datas ficam neste dispositivo.</p><p id="ptError" role="alert"></p>'+
- '<button class="primary" type="submit">'+(pairMode?'Calcular compatibilidade':'Calcular minha matriz')+'</button> <button type="button" data-demo>Ver exemplo</button> <button type="reset">Limpar</button></form><section hidden data-result></section>';
  const form=root.querySelector('form'),fields=[...form.querySelectorAll('input')],error=root.querySelector('[role=alert]'),result=root.querySelector('[data-result]');
  function clear(){
   error.textContent='';
@@ -71,6 +73,7 @@ function mount(root){
   result.hidden=true;
   result.replaceChildren();
  }
+ for(const btn of form.querySelectorAll("button"))btn.disabled=false;
  form.onreset=()=>{clear();fields[0].focus()};
  form.oninput=e=>{
   clear();
