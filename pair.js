@@ -49,7 +49,7 @@ function renderPair(a,b,sample){
 <div class="orbit40"><svg aria-hidden="true" viewBox="0 0 360 360" fill="none" stroke="currentColor"><circle cx="180" cy="180" r="130"/><path d="M180 50L310 180 180 310 50 180Z M88 88H272V272H88Z M180 50V310M50 180H310M88 88L272 272M272 88L88 272"/></svg>${spokes}<div id="orbitLabel"></div></div>
 <div class="box" id="sharedDetail" aria-live="polite"></div>
 <button class="primary" id="savePair" type="button">Download ${sample?'example ':''}PDF</button><p id="pairStatus" role="status">Three pages · Made on this device. Ask before sharing either person’s results.</p>
-<h2>Compare eight positions</h2><p>${intro}</p><p>Open any row for the arithmetic and a question. Matching numbers do not measure relationship quality.</p>
+<div id="sharePair42"></div><h2>Compare eight positions</h2><p>${intro}</p><p>Open any row for the arithmetic and a question. Matching numbers do not measure relationship quality.</p>
  <div class="pairGrid"><div class="pairHead"><span>Position</span><span>A</span><span>B</span><span>Shared</span></div>${rows}</div>`
  const buttons=[...$('duo').querySelectorAll('[data-spoke]')]
  function select(i){
@@ -60,6 +60,7 @@ function renderPair(a,b,sample){
  }
  buttons.forEach((el,i)=>el.onclick=()=>select(i))
  select(1)
+ if(typeof mountCards==="function")mountCards($('sharePair42'),shared.slice(0,4).map(row=>row.value),true,sample)
  $('savePair').onclick=()=>{
   try{
    const blob=new Blob([matrixReport(a,sample,shared)],{type:'application/pdf'})

@@ -4,6 +4,10 @@ function equation(a,b){
 }
 function symbol(n){return n+' · '+entries[n-1][0]}
 function drawExtras(){
+ if(typeof mountCards==="function"&&previousCard42!==data){
+  previousCard42=data
+  mountCards($('share42'),[data.p.E,...data.tail],false,sample)
+ }
  $('downloadReading').textContent=sample?'Download sample PDF':'Download my PDF'
  $('reportStatus').textContent='5 pages · Created on this device'
  const {p,love,money}=data,ages=milestones(data)
@@ -28,6 +32,7 @@ function drawExtras(){
  $('paper').innerHTML='<small>Matrix of Me · '+(sample?'Sample':'Personal')+' reading</small><div class="printTitle">Destiny Matrix</div><h2>Center · '+symbol(p.E)+'</h2><p>'+meanings[p.E-1].join(' ')+'</p><h2>Karmic tail · '+data.tail.join(' – ')+'</h2><strong>'+title+'</strong><p>'+copy+'</p>'+[money,love].map((seq,i)=>'<h2>'+(i?'Love':'Money')+' line · '+seq.join(' – ')+'</h2><p>'+symbol(seq[1])+' · '+lineQuestions[seq[1]-1][i]+'</p>').join('')+'<h2>Talent line · '+talents+'</h2><p>Life purpose · '+purposes+'</p><h2>Age milestones</h2><p>'+ages.map((n,i)=>i*5+' yrs → '+n).join('  /  ')+'</p><p>Digit-sum method 1.0 · Symbolic prompts for reflection only. These numbers cannot predict outcomes.</p>'
 }
 $('saveReport').onclick=()=>window.print()
+let previousCard42
 let data=chart('1994-07-29'),selected='E',sample=true
 const pos=layout(),keys=[...'ABCDE','D2','D1']
 function draw(k='E'){
@@ -113,3 +118,5 @@ $('downloadReading').onclick=async()=>{
   if(data===chartAtClick)status.textContent='PDF could not be prepared. Choose Print and select Save as PDF if available.'
  }finally{btn.disabled=false}
 }
+
+if(typeof embedSetup==="function")embedSetup()
