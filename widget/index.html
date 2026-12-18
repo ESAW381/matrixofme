@@ -1,7 +1,62 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Destiny Matrix Mini Calculator</title><style>
 *{box-sizing:border-box}body{color-scheme:dark;margin:0;background:#15152b;color:#faf6ff;font:16px/1.45 system-ui;text-align:center}main{padding:20px 12px;max-width:510px;margin:auto}h1{font:28px Georgia;margin:0 0 12px}input,button{font:inherit;display:block;margin:8px auto;min-height:44px;padding:8px;border-radius:12px;border:1px solid #9487ba;background:#282440;color:inherit;width:min(100%,320px);min-width:0}button{cursor:pointer}#compute{background:#ffcd92;color:#19142b;font-weight:650}strong{font:24px Georgia;color:#ffcd92}p{margin:6px 0}small{color:#d4c9ff}a{color:#ffcd92}#answer{margin:14px auto;overflow-wrap:anywhere}</style></head>
 <body><main><h1>Destiny Matrix</h1><label>Birth date<input type="date" id="dob" autocomplete="off" required></label><button type="button" id="compute">Find my center</button><button type="button" id="clear">Clear</button><div id="answer" role="status"></div><small>Calculated in this frame. For reflection only.</small><p><a href="/" target="_blank" rel="noopener noreferrer">Full chart at Matrix of Me ↗</a></p></main>
-<script src="/core.js"></script><script>
+<script>
+// Standalone copy of core.js digit-1.0 for sandboxed frames.
+
+const version='digit-1.0'
+const digits=n=>[...String(n)].map(Number).reduce((a,b)=>a+b,0)
+function reduce(n,rule='digits'){
+ if(!Number.isSafeInteger(n)||n<1||!['digits','subtract'].includes(rule))throw RangeError('Invalid reduction')
+ if(rule==='subtract')return 1+(n-1)%22
+ while(n>22)n=digits(n)
+ return n
+}
+const ring=['A','F','B','G','C','H','D','I']
+function chart(date,{rule='digits',today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)}={}){
+ if(typeof date!=='string'||!/^\d{4}-\d\d-\d\d$/.test(date)||date<'0001-01-01'||date>today)throw RangeError('Invalid date')
+ const utc=new Date(date+'T00:00:00Z')
+ if(!Number.isFinite(+utc)||utc.toISOString().slice(0,10)!==date)throw RangeError('Invalid date')
+ const [y,m,d]=date.split('-').map(Number),p={},trace={}
+ function set(id,...inputs){
+  const total=inputs.reduce((s,i)=>s+(typeof i==='string'?p[i]:i),0)
+  p[id]=reduce(total,rule);trace[id]={inputs,total,value:p[id]}
+ }
+ set('A',d);set('B',m);set('C',...[...String(y)].map(Number))
+ set('D','A','B','C');set('E','A','B','C','D')
+ for(const [i,c] of [...'FGHI'].entries())set(c,'ABCD'[i],'BCDA'[i])
+ set('U',...'FGHI')
+ for(const c of ring){set(c+'2',c,'ABCD'.includes(c)?'E':'U');set(c+'1',c,c+'2')}
+ for(const c of 'AB')set(c+'3',c+'2','E')
+ set('X','C2','D2');set('Love','D2','X');set('Money','C2','X')
+ for(const [id,a,b] of [['Sky','B','D'],['Earth','A','C'],['Personal','Sky','Earth'],['Male','F','H'],['Female','G','I'],['Social','Male','Female'],['Spiritual','Personal','Social'],['Planetary','Social','Spiritual']])set(id,a,b)
+ return {version,rule,p,trace,tail:[p.D2,p.D1,p.D],love:[p.D2,p.Love,p.X],money:[p.C2,p.Money,p.X]}
+}
+const entries=`Magician|initiative|What skill could you put to use today?
+High Priestess|intuition|What deserves a second look before you act?
+Empress|care|What are you helping to grow?
+Emperor|structure|Which boundary would make your week easier?
+Hierophant|learning|Which inherited rule would you reconsider?
+Lovers|choice|Which choice best fits your values?
+Chariot|direction|Where would a clear destination help?
+Justice|fairness|Whose perspective have you missed?
+Hermit|solitude|What becomes clearer when you step away?
+Wheel of Fortune|change|What pattern would you like to interrupt?
+Strength|patience|Where could gentleness help you persist?
+Hanged Man|perspective|What would you see from the other side?
+Death|transition|What has run its course?
+Temperance|balance|What two needs could you reconcile?
+Devil|attachment|What habit is claiming too much attention?
+Tower|disruption|Which assumption needs another look?
+Star|hope|What small step would restore confidence?
+Moon|uncertainty|Which facts would help you check a fear?
+Sun|openness|What would you be glad to share?
+Judgement|review|What have you learned since your last attempt?
+World|completion|What would a satisfying finish look like?
+Fool|curiosity|What is a small, reversible experiment?`.split('\n').map(s=>s.split('|'))
+
+const $=id=>document.getElementById(id)
+
 const answer=$('answer')
 $('dob').oninput=()=>answer.replaceChildren()
 $('dob').onkeydown=e=>{if(e.key==='Enter')$('compute').click()}
