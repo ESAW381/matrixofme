@@ -46,3 +46,10 @@
 }
 @media(max-width:540px){.br header{justify-content:center;gap:0}.br header nav{justify-content:center;gap:0 12px}.br .opening .primary{width:100%;margin:4px 0}}
 @media print{.br .opening{display:block}.br [data-pt-tool=guide]{display:none}}
+
+.br .sums{border-collapse:collapse;width:100%;font-size:clamp(14px,2vw,17px);margin:24px 0}
+.br .sums caption{text-align:left;color:var(--soft);padding-bottom:10px}
+.br .sums th,.br .sums td{padding:10px 4px;border-bottom:1px solid var(--line);text-align:center}
+.br .sums th:first-child{text-align:left}
+.br .sums tbody td:last-child{color:var(--hot);font-weight:700}
+.br .arcList{align-items:start}

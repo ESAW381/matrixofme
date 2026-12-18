@@ -35,13 +35,13 @@ export default Object.freeze({
   "shared.embed": "Incorporar a calculadora",
   "shared.top": "Voltar ao topo ↑",
   "shared.corrections": "Ajuda e correções",
-  "home.title": "Calculadora gratuita da Matriz do Destino por data de nascimento | Matrix of Me",
+  "home.title": "Matriz do Destino grátis por data de nascimento | Matrix of Me",
   "home.heading": "Calculadora da Matriz do Destino",
   "home.description": "Calcule sua Matriz do Destino pela data de nascimento. Explore 11 posições, confira os cálculos e baixe um PDF grátis de seis páginas sem cadastro.",
-  "guide.title": "Como ler a Matriz do Destino passo a passo + PDF grátis | Matrix of Me",
+  "guide.title": "Como ler a Matriz do Destino e os 22 arcanos | Matrix of Me",
   "guide.heading": "Como ler a Matriz do Destino",
-  "guide.description": "Aprenda a ler a Matriz do Destino passo a passo. Baixe o guia gratuito em PDF com os 22 arcanos, uma matriz em branco, exercícios com datas e gabarito.",
-  "pair.title": "Compatibilidade na Matriz do Destino com duas datas | Matrix of Me",
+  "guide.description": "Aprenda a ler o centro, a cauda cármica e as linhas do amor e do dinheiro. Consulte os 22 arcanos e baixe o PDF grátis com exercícios e gabarito.",
+  "pair.title": "Matriz do Destino do casal | Compatibilidade grátis",
   "pair.heading": "Calculadora de compatibilidade da Matriz do Destino",
-  "pair.description": "Use duas datas de nascimento para criar uma matriz de oito posições. Compare os pontos do amor e do dinheiro, confira as somas e baixe o PDF grátis."
+  "pair.description": "Calcule a compatibilidade do casal com duas datas de nascimento. Confira as oito somas, veja um exemplo e baixe o PDF grátis com perguntas para conversar."
 });
