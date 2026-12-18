@@ -30,10 +30,10 @@ function show(html){
  $('result').innerHTML='<div class=box>'+html+'</div>'
  $('result').focus()
 }
-function check(text){
+function check(text,center){
  const {key,matched,alternative}=lookup(text,catalog)
  if(!matched)return show('This code does not occur under our digit-sum rule. '+(alternative?'Check the direction. The reverse code '+alternative+' matches.':'Check the three positions and the calculation method.'))
- show('<h2>'+key+'</h2><h3>'+readings[key][0]+'</h3><p>' +readings[key][1]+'</p><p><a href="/karmic-tail/'+key+'/">Explore this sequence →</a></p>' +key.split('-').map((n,i)=>{
+ show('<h2>'+key+'</h2><h3>'+readings[key][0]+'</h3><p>' +readings[key][1]+'</p><p><a href="/karmic-tail/'+key+'/">Explore this sequence →</a></p>' +frequencyPanel(key,center)+key.split('-').map((n,i)=>{
  const r=reading(['D2','D1','D'][i],Number(n))
  return '<h3>'+n+' · '+r.name+'</h3><p>'+r.context+'. '+r.question+'</p>'
  }).join('')+(alternative?'<p>The reverse also matches. Check your reading direction.</p>':''))
@@ -49,7 +49,7 @@ document.querySelector('form').onsubmit=e=>{
  const d=$('dd').value,y=$('yy').value,m=$('mm').value
  try{
  if(!/^\d{1,2}$/.test(d)||!m||!/^\d{4}$/.test(y))throw Error()
- check(chart([y,m.padStart(2,'0'),d.padStart(2,'0')].join('-')).tail.join('-'))
+ const c=chart([y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'));check(c.tail.join('-'),c.p.E)
  }catch{show('Enter a valid birth date on or before today.')}
 }
 $('demo').onclick=()=>{document.querySelector('form').reset();$('code').value='15-20-5';check('15-20-5')}
