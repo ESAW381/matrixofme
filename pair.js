@@ -26,10 +26,18 @@ function renderPair(a,b,sample){
   const math=values.length===1?values[0]+(values[0]>22?' → '+n:''):equationFor(...values)
   return '<a href="/arcana-'+n+'/">'+n+' · '+entries[n-1][0]+'</a> ('+entries[n-1][1]+') · '+math
  }
- const rows=pairRows.map(([k,label,where,ask])=>{
+ const shared=pairRows.map(([k,label,where,ask])=>{
+  const left=a.p[k],right=b.p[k],value=reduce(left+right)
+  return {label,left,right,value,ask,formula:equationFor(left,right),action:meanings[value-1][1]}
+ })
+ const spokes=shared.map(({label,value},i)=>{
+  const angle=i*Math.PI/4-Math.PI/2
+  return '<button type="button" data-spoke="'+i+'" style="left:'+(50+36*Math.cos(angle))+'%;top:'+(50+36*Math.sin(angle))+'%"><b>'+value+'</b>'+label+'</button>'
+ }).join('')
+ const rows=pairRows.map(([k,label,where,ask],i)=>{
   const m=a.p[k],n=b.p[k],same=m===n
-  return `<details class="pairRow" ${k==='Love'?'open':''}><summary><span>${label}</span><b aria-label="Person A, ${m}">${m}</b><b aria-label="Person B, ${n}">${n}</b><span>${same?'Same':'Different'}</span></summary>
-  <div><small>${where}</small><p>A · ${point(a,k)}<br>B · ${point(b,k)}</p>
+  return `<details class="pairRow" ${k==='Love'?'open':''}><summary><span>${label}</span><b aria-label="Person A, ${m}">${m}</b><b aria-label="Person B, ${n}">${n}</b><span aria-label="Shared value ${shared[i].value}">${shared[i].value}</span></summary>
+  <div><small>${where}</small><p><strong>Shared ${label.toLowerCase()} · <a href="/arcana-${shared[i].value}/">${entries[shared[i].value-1][0]}</a></strong><br>${shared[i].formula}</p><p>${shared[i].action}</p><p>A · ${point(a,k)}<br>B · ${point(b,k)}</p>
   <p>${same?'You both have the theme of '+entries[m-1][1]+'. Give one example each before assuming it means the same thing to you.':'Try answering from two angles, '+entries[m-1][1]+' and '+entries[n-1][1]+'. Swap perspectives for a second round.'}</p><strong>${ask}</strong></div></details>`
  }).join('')
  $('duo').innerHTML=`<div class="box"><small>${sample?'Example · July 29, 1994 and February 29, 2000':'Your comparison'} · Combined center</small>
@@ -37,8 +45,31 @@ function renderPair(a,b,sample){
  <p>${meanings[joined-1][0]}</p><strong>Discuss together · ${entries[joined-1][2]}</strong>
  <details><summary>Show calculation</summary>${[a,b].map((c,i)=>'<p>Person '+(i?'B':'A')+' · '+equationFor(c.p.A,c.p.B,c.p.C,c.p.D)+'</p>').join('')}<p>Centers · ${equationFor(x,y)}</p></details></div>
  <div class="twins">${tile('Person A · Center',x)}${tile('Person B · Center',y)}</div>
- <h2>Compare eight positions</h2><p>${intro}</p><p>Open any row for the arithmetic and a question. Matching numbers do not measure relationship quality.</p>
- <div class="pairGrid"><div class="pairHead"><span>Position</span><span>A</span><span>B</span><span>Values</span></div>${rows}</div>`
+ <h2>Shared chart</h2><p>Choose a point to explore its theme. Each number combines the two values at that position.</p>
+<div class="orbit40"><svg aria-hidden="true" viewBox="0 0 360 360" fill="none" stroke="currentColor"><circle cx="180" cy="180" r="130"/><path d="M180 50L310 180 180 310 50 180Z M88 88H272V272H88Z M180 50V310M50 180H310M88 88L272 272M272 88L88 272"/></svg>${spokes}<div id="orbitLabel"></div></div>
+<div class="box" id="sharedDetail" aria-live="polite"></div>
+<button class="primary" id="savePair" type="button">Download ${sample?'example ':''}PDF</button><p id="pairStatus" role="status">Three pages · Made on this device. Ask before sharing either person’s results.</p>
+<h2>Compare eight positions</h2><p>${intro}</p><p>Open any row for the arithmetic and a question. Matching numbers do not measure relationship quality.</p>
+ <div class="pairGrid"><div class="pairHead"><span>Position</span><span>A</span><span>B</span><span>Shared</span></div>${rows}</div>`
+ const buttons=[...$('duo').querySelectorAll('[data-spoke]')]
+ function select(i){
+  const {value,label,ask,formula,action}=shared[i],entry=entries[value-1]
+  buttons.forEach((el,j)=>el.setAttribute('aria-pressed',String(i===j)))
+  $('orbitLabel').innerHTML='<strong>'+value+'</strong>'+entry[0]
+  $('sharedDetail').innerHTML='<small>'+label+' · '+formula+'</small><h3>'+entry[0]+' · '+entry[1]+'</h3><p>'+ask+'</p><p>'+action+'</p><a href="/arcana-'+value+'/">Explore Arcana '+value+' →</a>'
+ }
+ buttons.forEach((el,i)=>el.onclick=()=>select(i))
+ select(1)
+ $('savePair').onclick=()=>{
+  try{
+   const blob=new Blob([matrixReport(a,sample,shared)],{type:'application/pdf'})
+   const link=document.createElement('a'),url=URL.createObjectURL(blob)
+   link.href=url;link.download=sample?'MatrixOfMe_Example_Comparison.pdf':'MatrixOfMe_Compatibility.pdf'
+   document.body.appendChild(link);link.click();link.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),60000)
+   $('pairStatus').textContent='PDF prepared. Check your downloads or PDF preview.'
+  }catch{$('pairStatus').textContent='PDF unavailable. Please reload and try again.'}
+ }
  $('duo').focus()
 }
 function clearPair(){ $('duo').textContent='';$('err').textContent='' }

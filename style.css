@@ -317,3 +317,16 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
  .reportActions .primary{width:100%}
  .story h1,.story h2,.story h3,.box h2,.box h3{overflow-wrap:anywhere}
 }
+
+.orbit40{position:relative;width:min(100%,440px);aspect-ratio:1;margin:1.6rem auto;background:radial-gradient(circle,var(--tint),transparent 69%)}
+.orbit40 svg{width:100%;height:100%;color:var(--accent);opacity:.45}
+.orbit40 button,.orbit40 #orbitLabel{position:absolute;transform:translate(-50%,-50%);width:24%;font:500 clamp(11px,3vw,14px)/1.25 system-ui;color:var(--ink);text-align:center;display:grid;place-content:center;gap:2px}
+.orbit40 button{border-radius:18px;min-height:48px;padding:6px 0;background:var(--paper);border:1px solid var(--line);cursor:pointer}
+.orbit40 b{font-size:1.35em;color:var(--hot)}
+.orbit40 button[aria-pressed=true]{background:var(--hot);color:#15152b}
+.orbit40 button[aria-pressed=true] b{color:inherit}
+.orbit40 button:focus-visible,.orbit40 button:hover{outline:2px solid var(--accent);outline-offset:2px}
+.orbit40 #orbitLabel{top:50%;left:50%;width:35%;aspect-ratio:1;border-radius:50%;background:var(--tint);border:1px solid var(--accent);padding:4px;overflow-wrap:anywhere}
+.orbit40 #orbitLabel strong{color:var(--hot);font-size:1.65em}
+#savePair{margin-top:18px}
+.pairGrid .pairRow summary span:last-child{font-weight:700;color:var(--hot);font-size:1em}

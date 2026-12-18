@@ -34,7 +34,7 @@ function draw(k='E'){
  selected=k
  if(k==="E")drawExtras()
  const [headline,copy]=readings[data.tail.join('-')]
- $('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail/'+data.tail.join('-')+'/">Explore this sequence →</a>'
+ $('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail/'+data.tail.join('-')+'/">Explore this sequence →</a>'+frequencyPanel(data.tail.join('-'),data.p.E,sample)
  let p=data.p,svg=''
  for(let l of ['ABCDA','FGHIF','AC','BD','FH','GI'])svg+='<polyline points="'+[...l].map(x=>pos[x].join(',')).join(' ')+'" stroke="#a29acb" stroke-width="2.5" fill="none"/>'
  svg+='<path d="M500 500V900" stroke="var(--hot)" stroke-width="6"/>'
