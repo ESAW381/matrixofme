@@ -1,0 +1,15 @@
+[data-pt-tool]{margin:2rem auto;max-width:960px;overflow-wrap:anywhere}
+[data-pt-tool] form,[data-pt-tool] details{display:block;padding:clamp(14px,3vw,28px);background:var(--paper);border:1px solid var(--line);border-radius:18px;margin:12px 0}
+[data-pt-tool] label{display:block;color:var(--ink);margin:0 0 16px}
+[data-pt-tool] input{display:block;width:100%;font:inherit;letter-spacing:.08em;margin-top:8px;min-height:48px;background:var(--bg);border:1px solid var(--soft);border-radius:10px;color:var(--ink);padding:10px}
+[data-pt-tool] button,[data-pt-tool] summary{min-height:44px;cursor:pointer;white-space:normal}
+[data-pt-tool] button{margin:3px;padding:10px 14px;max-width:100%;border-radius:24px}
+[data-pt-tool] button:not(.primary){background:var(--bg);border:1px solid var(--accent);color:var(--ink)}
+[data-pt-tool] button[aria-pressed=true]{background:var(--hot);color:var(--bg)}
+[data-pt-tool] [role=alert]{color:var(--hot)}
+[data-pt-tool] [hidden]{display:none!important}
+[data-pt-tool] summary{font-size:1.15rem;color:var(--accent);font-weight:bold}
+.ptChart{display:grid;gap:20px;align-items:center;grid-template-columns:1fr 1fr;margin-bottom:22px}
+.ptChart svg{width:100%;height:auto}.ptChart [data-id]{cursor:pointer}
+@media(max-width:760px){.ptChart{grid-template-columns:1fr}}
+@media print{[data-pt-tool] form,[data-pt-tool] button{display:none!important}}

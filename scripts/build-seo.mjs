@@ -1,6 +1,6 @@
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {generate} from '../i18n/seo.mjs';
-import {prefixes} from '../i18n/routes.mjs';
+import {routes,prefixes} from '../i18n/routes.mjs';
 
 const file = path => path.slice(1) + 'index.html';
 const read = path => readFileSync(file(path),'utf8');
@@ -14,6 +14,21 @@ for (const [locale,prefix] of Object.entries(prefixes)) {
 }
 if (!readFileSync('robots.txt','utf8').includes('Sitemap: https://matrixofme.com/sitemap.xml'))
   throw Error('Unexpected sitemap URL in robots.txt');
-for (const [path,html] of pages) if (html !== read(path)) writeFileSync(file(path),html);
+// M7 publishes the page copy and the matching empty tool slot. Load only its localized engine.
+const tools = {'/':'home','/compatibility/':'pair','/how-to-read/':'guide'};
+for (const [path,html] of pages) {
+  const {locale,key} = routes.resolve(path);
+  let output=html;
+  if (locale==='pt-BR' && tools[key]) {
+    if (!html.includes('data-pt-tool="'+tools[key]+'"') || /<script[^>]*\/(?:home|pair|report)\.js/.test(html))
+      throw Error('Check localized calculator markup on '+path);
+    const bundle='<link rel="stylesheet" href="/i18n/pt-tools.css"><script src="/core.js" defer></script><script type="module" src="/i18n/pt-tools.mjs"></script>';
+    if (!html.includes(bundle)) {
+      if (html.includes('core.js') || html.includes('/i18n/pt-tools.mjs')) throw Error('Duplicate calculator scripts on '+path);
+      output=html.replace('</head>',bundle+'</head>');
+    }
+  }
+  if (output!==read(path)) writeFileSync(file(path),output);
+}
 writeFileSync('sitemap.xml',sitemap);
 console.log('Validated canonical URLs and generated sitemap for', pages.size, 'pages');
