@@ -1,8 +1,8 @@
 function ageMap(c){
  const markers=milestones(c)
  return markers.flatMap((start,i)=>{
-  const end=markers[(i+1)%16],mid=reduce(start+end)
-  return [start,reduce(start+mid),mid,reduce(mid+end)]
+  const end=markers[(i+1)%16],mid=reduce(start+end,c.rule)
+  return [start,reduce(start+mid,c.rule),mid,reduce(mid+end,c.rule)]
  })
 }
 function birthday(y,m,d){
@@ -25,7 +25,7 @@ function yearlyApp(){
   let age=target===''?today:target-y
   if(age<0||age>79){$('err').textContent='Choose a birthday year from '+y+' through '+(y+79)+' (ages 0–79).';$('target').focus();return}
   const num=a=>map[Math.floor(a*4/5)]
-  const sum=(a,b)=>a+' + '+b+' = '+(a+b)+(a+b>22?' → '+reduce(a+b):'')
+  const sum=(a,b)=>a+' + '+b+' = '+(a+b)+(a+b>22?' → '+reduce(a+b,c.rule):'')
   const bands=$('yearBands'),tiles=$('yearTiles')
   bands.innerHTML=Array.from({length:8},(_,i)=>'<button type="button" data-go="'+i*10+'">'+i*10+'–'+(i*10+9)+'</button>').join('')
   function pick(a){
