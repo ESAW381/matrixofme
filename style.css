@@ -343,3 +343,18 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 .actions42 [hidden]{display:none}
 .card42 p{font-size:15px;color:var(--soft)}
 @media print{.card42{display:none!important}}
+
+.fields [aria-invalid=true]{border-color:var(--hot);outline:2px solid var(--hot);outline-offset:2px}
+#overview43{margin:20px auto;max-width:930px;padding:clamp(16px,3vw,32px);background:linear-gradient(115deg,var(--paper),var(--tint));border:1px solid var(--line);border-radius:22px}
+#overview43 h2{margin:6px 0;font:clamp(24px,4vw,36px) Georgia,serif}
+#overview43 p{margin:8px 0 20px;color:var(--soft)}
+#overview43 small{color:var(--hot);text-transform:uppercase;letter-spacing:.08em}
+.shortcuts43{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.shortcuts43 a{display:grid;gap:5px;align-content:start;padding:13px;border-radius:14px;background:var(--bg);border:1px solid var(--line);text-decoration:none;overflow-wrap:anywhere;color:var(--ink)}
+.shortcuts43 span{font-size:14px;color:var(--soft)}
+.shortcuts43 a:hover,.shortcuts43 a:focus-visible{border-color:var(--hot);color:var(--hot)}
+#overview43 button{background:none;color:var(--accent);min-height:44px;padding:8px 0;border:none;cursor:pointer;text-decoration:underline;margin-top:8px}
+#combined,#pathSummary,#lines,#panel{scroll-margin-top:86px}
+@media(max-width:610px){.shortcuts43{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.shortcuts43 a{padding:10px;font-size:15px}}
+@media(max-width:370px){.shortcuts43{grid-template-columns:1fr}}
+@media print{#overview43{display:none!important}}

@@ -14,11 +14,11 @@ function drawExtras(){
  const value=(id,n)=>'<span class="bead"><b>'+n+'</b>'+id+'</span>'
  const line=(kind,seq,labels,context)=>{
  const m=kind==='Money',first=m?p.C:p.D
- return '<section class="box"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p><details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
+ return '<section class="box" tabindex="-1" id="'+kind+'Line43"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p><details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
  }
  $('lines').innerHTML=line('Money',money,['Start','Money','Balance'],'Think of one recent choice about time or resources.')+line('Love',love,['Start','Love','Balance'],'Think of a conversation with someone close to you.')
  const talents=[p.B,p.B1,p.B2].join('–'),purposes=[p.Personal,p.Social,p.Spiritual,p.Planetary].join('–')
- $('pathSummary').innerHTML='<section class="box"><small>Talent line</small><h3>'+talents+'</h3><p>Top · Middle · Inner</p><a href="/talent-line/">Explore your talent line →</a></section><section class="box"><small>Life purpose</small><h3>'+purposes+'</h3><p>Personal · Social · Spiritual · Planetary</p><a href="/life-purpose/">Explore four purposes →</a></section>'
+ $('pathSummary').innerHTML='<section class="box" tabindex="-1" id="talent43"><small>Talent line</small><h3>'+talents+'</h3><p>Top · Middle · Inner</p><a href="/talent-line/">Explore your talent line →</a></section><section class="box" tabindex="-1" id="purpose43"><small>Life purpose</small><h3>'+purposes+'</h3><p>Personal · Social · Spiritual · Planetary</p><a href="/life-purpose/">Explore four purposes →</a></section>'
  $('scope').textContent=sample?'Sample chart · July 29, 1994':'Your chart'
  $('ageGrid').innerHTML=ages.map((n,i)=>'<button type="button" data-age="'+i+'" aria-pressed="false">Age '+i*5+'<strong>'+n+'</strong></button>').join('')
  function pick(i){
@@ -32,14 +32,33 @@ function drawExtras(){
  $('paper').innerHTML='<small>Matrix of Me · '+(sample?'Sample':'Personal')+' reading</small><div class="printTitle">Destiny Matrix</div><h2>Center · '+symbol(p.E)+'</h2><p>'+meanings[p.E-1].join(' ')+'</p><h2>Karmic tail · '+data.tail.join(' – ')+'</h2><strong>'+title+'</strong><p>'+copy+'</p>'+[money,love].map((seq,i)=>'<h2>'+(i?'Love':'Money')+' line · '+seq.join(' – ')+'</h2><p>'+symbol(seq[1])+' · '+lineQuestions[seq[1]-1][i]+'</p>').join('')+'<h2>Talent line · '+talents+'</h2><p>Life purpose · '+purposes+'</p><h2>Age milestones</h2><p>'+ages.map((n,i)=>i*5+' yrs → '+n).join('  /  ')+'</p><p>Digit-sum method 1.0 · Symbolic prompts for reflection only. These numbers cannot predict outcomes.</p>'
 }
 $('saveReport').onclick=()=>window.print()
-let previousCard42
+let lastTail43,lastOverview,previousCard42
 let data=chart('1994-07-29'),selected='E',sample=true
 const pos=layout(),keys=[...'ABCDE','D2','D1']
 function draw(k='E'){
  selected=k
- if(k==="E")drawExtras()
+ if(k==="E"&&lastOverview!==data){
+  drawExtras()
+  const overview=$('overview43')
+  overview.hidden=sample
+  overview.replaceChildren()
+  if(!sample){
+   const center=entries[data.p.E-1]
+   const item=(label,value,target)=>'<a href="#'+target+'"><span>'+label+' ↓</span><strong>'+value+'</strong></a>'
+   overview.innerHTML='<div><small>Your center · '+center[1]+'</small><h2>'+data.p.E+' · '+center[0]+'</h2><p>'+center[2]+'</p></div><div class="shortcuts43">'+
+    item('Center reading',center[0],'panel')+item('Karmic tail',data.tail.join('–'),'combined')+
+    item('Love line',data.love.join('–'),'LoveLine43')+item('Money line',data.money.join('–'),'MoneyLine43')+
+    item('Talent line',[data.p.B,data.p.B1,data.p.B2].join('–'),'talent43')+
+    item('Life purpose',[data.p.Personal,data.p.Social,data.p.Spiritual,data.p.Planetary].join('–'),'purpose43')+
+    '</div><button type="button">Clear my chart</button>'
+   overview.querySelector('button').onclick=()=>$('clearData').click()
+   overview.querySelector('a').onclick=()=>draw('E')
+  }
+  lastOverview=data
+ }
  const [headline,copy]=readings[data.tail.join('-')]
- $('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail/'+data.tail.join('-')+'/">Explore this sequence →</a>'+frequencyPanel(data.tail.join('-'),data.p.E,sample)
+ if(!lastTail43||lastTail43!==data)$('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail/'+data.tail.join('-')+'/">Explore this sequence →</a>'+frequencyPanel(data.tail.join('-'),data.p.E,sample)
+ lastTail43=data
  let p=data.p,svg=''
  for(let l of ['ABCDA','FGHIF','AC','BD','FH','GI'])svg+='<polyline points="'+[...l].map(x=>pos[x].join(',')).join(' ')+'" stroke="#a29acb" stroke-width="2.5" fill="none"/>'
  svg+='<path d="M500 500V900" stroke="var(--hot)" stroke-width="6"/>'

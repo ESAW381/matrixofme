@@ -45,3 +45,39 @@
  addEventListener('load',schedule)
  update()
 })()
+
+;(()=>{
+ const get=id=>document.getElementById(id)
+ const month=get('mm'),day=get('dd'),year=get('yy'),err=get('err')
+ if(!month||!day||!year||!err)return
+ const form=month.form
+ let invalid
+ function reset(){
+  if(!invalid)return
+  invalid.removeAttribute('aria-invalid')
+  invalid=null
+  err.textContent=''
+ }
+ form.addEventListener('input',reset,true)
+ form.addEventListener('reset',reset,true)
+ form.addEventListener('submit',event=>{
+  reset()
+  const fail=(field,message)=>{
+   event.preventDefault()
+   event.stopImmediatePropagation()
+   invalid=field
+   field.setAttribute('aria-invalid','true')
+   err.textContent=message
+   field.focus()
+  }
+  const m=Number(month.value),d=Number(day.value),y=Number(year.value)
+  if(!m)return fail(month,'Choose your birth month.')
+  if(!/^\d{1,2}$/.test(day.value)||d<1||d>31)return fail(day,'Enter a day from 1 to 31.')
+  if(!/^\d{4}$/.test(year.value)||y===0)return fail(year,'Enter a four-digit birth year, for example 1994.')
+  const last=[31,y%4===0&&(y%100!==0||y%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][m-1]
+  if(d>last)return fail(day,month.selectedOptions[0].text+' has '+last+' days in '+y+'. Check the day or year.')
+  const now=new Date()
+  if(y>now.getFullYear()||y===now.getFullYear()&&(m>now.getMonth()+1||m===now.getMonth()+1&&d>now.getDate()))
+   return fail(y>now.getFullYear()?year:m>now.getMonth()+1?month:day,'Your birth date must be today or earlier.')
+ },true)
+})()
