@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><h1>Reading checks</h1><pre id="out"></pre><script>
+(async()=>{for(const path of ['/']){
+let f=document.createElement('iframe');f.height=820;f.width=375;f.src=path
+const ready=new Promise(r=>f.onload=r);document.body.append(f);await ready
+const d=f.contentDocument,q=s=>d.querySelector(s),check=(x,msg)=>{if(!x)throw Error(path+' '+msg)},send=(m,day,y)=>{q('#mm').value=m;q('#dd').value=day;q('#yy').value=y;q('#mm').form.requestSubmit()}
+for(const [m,day,y,id] of [['',1,1990,'mm'],[2,29,1900,'dd'],[4,31,1994,'dd'],[7,1,9999,'yy'],[1,1,99,'yy']]){
+ send(m,day,y);check(q('#'+id).getAttribute('aria-invalid')==='true'&&q('#err').textContent,'invalid '+id)
+}
+send(2,29,2000);check(!q('[aria-invalid=true]')&&!q('#err').textContent,'leap')
+if(path==='/'){
+ send(7,29,1994)
+ check(q('#connected42').innerText.includes('heart and money'),'heart money')
+ check(q('#connected42').querySelectorAll('section').length===4,'cards')
+ const sample=q('#connected42').innerText
+ send(3,14,1992);check(q('#connected42').innerText!==sample,'change')
+ send(7,29,1994)
+ check(q('#overview43').innerText.includes('15–20–5'),'tail')
+ for(const link of d.querySelectorAll('.shortcuts43 a'))check(q(link.hash),'missing '+link.hash)
+ q('[data-age="7"]').click();q('[data-pt="D"]').click();q('[data-pt="E"]').click()
+ check(q('[data-age="7"]').getAttribute('aria-pressed')==='true','age reset')
+}
+for(const w of [320,375,768,1280]){f.width=w;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));check(d.documentElement.scrollWidth<=w,'width '+w)}
+if(path==='/'){q('#overview43 button').click();check(q('#connected42 small').textContent.startsWith('Sample'),'reset');check(q('#overview43').hidden&&!q('#overview43').textContent&&!q('#yy').value,'clear')}
+q('#clearData').click();out.textContent+=path+' OK\n';
+}out.textContent+='PASS'})().catch(e=>out.textContent+='FAIL '+e.message)</script>
