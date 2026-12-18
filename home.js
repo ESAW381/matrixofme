@@ -61,14 +61,8 @@ function draw(k='E'){
  const [headline,copy]=readings[data.tail.join('-')]
  if(!lastTail43||lastTail43!==data)$('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail/'+data.tail.join('-')+'/">Explore this sequence →</a>'+frequencyPanel(data.tail.join('-'),data.p.E,sample)
  lastTail43=data
- let p=data.p,svg=''
- for(let l of ['ABCDA','FGHIF','AC','BD','FH','GI'])svg+='<polyline points="'+[...l].map(x=>pos[x].join(',')).join(' ')+'" stroke="#a29acb" stroke-width="2.5" fill="none"/>'
- svg+='<path d="M500 500V900" stroke="var(--hot)" stroke-width="6"/>'
- for(let id of [...ring,'E','D1','D2']){
- let [x,y]=pos[id],active=k===id,tail=['D','D1','D2'].includes(id),main='ABCDE'.includes(id),r=id==='E'?72:tail?40:main?56:43
- let color=active||tail?'var(--hot)':'var(--accent)'
- svg+='<g data-id="'+id+'" transform="translate('+x+' '+y+')">'+(active?'<circle r="'+(r+7)+'" stroke="'+color+'" fill="none" stroke-width="3"/>':'')+'<circle r="'+r+'" fill="'+(active||main&&!tail?color:'var(--paper)')+'" stroke="'+color+'" stroke-width="3"/><text text-anchor="middle" dy=".34em" font-size="'+(id==='E'?68:main&&!tail?48:39)+'" fill="'+(active||main&&!tail?'var(--bg)':color)+'">'+p[id]+'</text></g>'
- }
+ const p=data.p,svg=chartArtwork(p,k)
+ $('tourStart').textContent=sample?'Walk through the sample chart →':'Walk through my chart →'
  $('art').innerHTML=svg
  $('art').setAttribute('aria-label','Destiny Matrix. Center '+p.E+'. Clockwise from the left, '+ring.map(id=>p[id]).join(', ')+'. Karmic tail '+data.tail.join(', ')+'. Use the position buttons to explore.')
  $('cap').textContent='Center  '+p.E+'　 /　 Karmic tail  '+data.tail.join(' – ')
@@ -141,3 +135,15 @@ $('downloadReading').onclick=async()=>{
 }
 
 if(typeof embedSetup==="function")embedSetup()
+
+function chartArtwork(p,k){
+ let svg=''
+ for(let l of ['ABCDA','FGHIF','AC','BD','FH','GI'])svg+='<polyline points="'+[...l].map(x=>pos[x].join(',')).join(' ')+'" stroke="#a29acb" stroke-width="2.5" fill="none"/>'
+ svg+='<path d="M500 500V900" stroke="var(--hot)" stroke-width="6"/>'
+ for(let id of [...ring,'E','D1','D2']){
+ let [x,y]=pos[id],active=k===id,tail=['D','D1','D2'].includes(id),main='ABCDE'.includes(id),r=id==='E'?72:tail?40:main?56:43
+ let color=active||tail?'var(--hot)':'var(--accent)'
+ svg+='<g data-id="'+id+'" transform="translate('+x+' '+y+')">'+(active?'<circle r="'+(r+7)+'" stroke="'+color+'" fill="none" stroke-width="3"/>':'')+'<circle r="'+r+'" fill="'+(active||main&&!tail?color:'var(--paper)')+'" stroke="'+color+'" stroke-width="3"/><text text-anchor="middle" dy=".34em" font-size="'+(id==='E'?68:main&&!tail?48:39)+'" fill="'+(active||main&&!tail?'var(--bg)':color)+'">'+p[id]+'</text></g>'
+ }
+ return svg
+}
