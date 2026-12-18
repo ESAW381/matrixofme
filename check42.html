@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf-8><h1>Card checks</h1><pre id="out"></pre><div id="samples"></div><script>
+(async()=>{const tick=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+let embed
+for(let path of ['/','/compatibility/','/widget/']){
+ const f=document.createElement('iframe');f.height=850;f.src=path;let ready=new Promise(r=>f.onload=r);document.body.append(f);await ready
+ const d=f.contentDocument,q=s=>d.querySelector(s),check=(x,m)=>{if(!x)throw Error(path+' '+m)}
+ if(path==='/widget/'){
+ q('input').value='1994-07-29';q('#compute').click()
+ check(q('#answer').innerText.includes('15 – 20 – 5'),'widget result')
+ q('#clear').click();check(!q('#answer').textContent,'widget clear')
+ }else{
+ if(path==='/'){embed=q('#embed42 textarea').value;check(embed.includes('/widget/')&&!embed.includes('1994'),'embed')
+ q('#mm').value='7';q('#dd').value='29';q('#yy').value='1994';q('form').requestSubmit()
+ }else{q('#first').value='1994-07-29';q('#second').value='2000-02-29';q('form').requestSubmit()}
+ const panel=q('details.card42'),c=panel.querySelector('canvas')
+ panel.open=true;await tick()
+ check(c.width===1080&&c.height===1080,'square')
+ check(!c.getAttribute('aria-label').includes('Sample'),'own result')
+ check(decodeURIComponent(panel.querySelector('a').href).endsWith(location.origin+path),'clean link')
+ for(let i=0;i<2;i++){
+ if(i){panel.querySelector('select').selectedIndex=1;panel.querySelector('input').click();await tick()}
+ check(!i||c.width===1000&&c.height===1500,'portrait')
+ const data=c.toDataURL();check(data.length>20000,'png')
+ if((!i)===(path==='/')){let img=new Image();img.width=255;img.src=data;samples.append(img)}
+ }
+ }
+ for(let w of [320,375,768,1280]){f.width=w;await tick();check(d.documentElement.scrollWidth<=w,'overflow '+w+' '+d.documentElement.scrollWidth)}
+ if(path!='/widget/'){q('#clearData').click();check(!q('details.card42[open]'),'clear')}
+ f.remove();out.textContent+=path+' OK\n'
+}
+let box=document.createElement('div');box.innerHTML=embed;document.body.append(box);out.textContent+='PASS'
+})().catch(e=>out.textContent+='FAIL '+e.message)</script>
