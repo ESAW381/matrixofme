@@ -51,7 +51,7 @@ function draw(k='E'){
   if(!sample){
    const center=entries[data.p.E-1]
    const item=(label,value,target)=>'<a href="#'+target+'"><span>'+label+' ↓</span><strong>'+value+'</strong></a>'
-   overview.innerHTML='<div><small>Your center · '+center[1]+'</small><h2>'+data.p.E+' · '+center[0]+'</h2><p>'+center[2]+'</p></div><div class="shortcuts43">'+
+   overview.innerHTML='<div><small>Your center · '+center[1]+'</small><h2>'+data.p.E+' · '+center[0]+'</h2><p>'+center[2]+'</p><a href="/arcana-'+data.p.E+'/" target="_blank" rel="noopener">Explore center '+data.p.E+' (new tab) ↗</a></div><div class="shortcuts43">'+
     item('Center reading',center[0],'panel')+item('Karmic tail',data.tail.join('–'),'combined')+
     item('Love line',data.love.join('–'),'LoveLine43')+item('Money line',data.money.join('–'),'MoneyLine43')+
     item('Talent line',[data.p.B,data.p.B1,data.p.B2].join('–'),'talent43')+
@@ -86,7 +86,14 @@ function draw(k='E'){
  let t=data.trace[k],r=reading(k,p[k]),work=t.inputs.map(x=>typeof x==='string'?p[x]:x).join(' + '),n=t.total
  if(t.inputs.length>1)work+=' = '+n
  while(n>22){work+=' → '+String(n).split('').join(' + ');n=digits(n);work+=' = '+n}
- $('explain').innerHTML='<small>'+(names[k]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[k])+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="'+'/arcana-'+p[k]+'/'+'">Read the guide for '+p[k]+'</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
+ const positionLabel=names[k]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[k]
+ const link=$('pointGuide')
+ if(link){
+  link.href='/arcana-'+p[k]+'/'
+  link.textContent=positionLabel+' · '+p[k]+' · '+r.name+' ↗'
+  link.setAttribute('aria-label',positionLabel+' '+p[k]+' · '+r.name+' guide, opens in a new tab')
+ }
+ $('explain').innerHTML='<small>'+positionLabel+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="/arcana-'+p[k]+'/" target="_blank" rel="noopener">Read Arcana '+p[k]+' · '+r.name+' (new tab) ↗</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
 }
 function focusEl(id){$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'start'})}
 document.addEventListener('click',e=>{
