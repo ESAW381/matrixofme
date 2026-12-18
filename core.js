@@ -28,7 +28,7 @@ function chart(date,{rule='digits',today=new Date(Date.now()-new Date().getTimez
  return {version,rule,p,trace,tail:[p.D2,p.D1,p.D],love:[p.D2,p.Love,p.X],money:[p.C2,p.Money,p.X]}
 }
 function milestones(c){
- return ring.flatMap((k,i)=>[c.p[k],reduce(c.p[k]+c.p[ring[(i+1)%8]])])
+ return ring.flatMap((k,i)=>[c.p[k],reduce(c.p[k]+c.p[ring[(i+1)%8]],c.rule)])
 }
 function pair(a,b){
  if(a.rule!==b.rule||a.version!==b.version)throw RangeError('Different methods')
