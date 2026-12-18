@@ -1,0 +1,6 @@
+<pre id="log"></pre><iframe src="/chart-frequencies/" height=750></iframe><script>
+const f=document.querySelector('iframe')
+f.onload=async()=>{try{const d=f.contentDocument,q=id=>d.getElementById(id),set=(id,v)=>{q(id).value=v;q(id).dispatchEvent(new Event('change'))},read=()=>log.textContent+=q('comparison').innerText.replace(/\s+/g,' ')+'\n'
+read();set('endYear',109);set('startYear',100);read();set('startYear',126);read();set('feature',Array.from(q('feature').options).find(o=>o.text==='Love 5').value);set('startYear',0);read();log.textContent+=(await(await fetch(q('annual').href)).text()).split('\n').length+' rows\n';q('resetRange').click();read()
+for(let w of [320,375,768,1024,1280]){f.width=w;await new Promise(r=>requestAnimationFrame(r));log.textContent+=w+' '+d.documentElement.scrollWidth+' | '}
+f.width=375;q('explorer').scrollIntoView();window.scrollTo(0,0);log.textContent+='done'}catch(e){log.textContent+=e}}</script>
