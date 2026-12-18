@@ -330,3 +330,16 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 .orbit40 #orbitLabel strong{color:var(--hot);font-size:1.65em}
 #savePair{margin-top:18px}
 .pairGrid .pairRow summary span:last-child{font-weight:700;color:var(--hot);font-size:1em}
+
+.card42{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 clamp(12px,3vw,22px);margin:16px auto;max-width:660px;overflow-wrap:anywhere;text-align:left}
+.card42 summary{padding:16px 0;cursor:pointer;color:var(--hot);font-weight:650}
+.card42 canvas{display:block;width:min(100%,340px);height:auto;margin:18px auto;border-radius:14px}
+.card42 label{display:block;margin:12px 0;font-size:15px;color:var(--ink)}
+.card42 input[type=checkbox]{display:inline-block;width:19px;height:19px;min-height:0;accent-color:var(--hot);vertical-align:middle}
+.card42 select,.card42 textarea{display:block;width:100%;max-width:100%;min-width:0;margin:6px 0;padding:10px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;font:inherit}
+.actions42{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.actions42 button,.actions42 a{border:1px solid var(--line);border-radius:12px;background:var(--tint);color:var(--ink);font:600 15px system-ui;cursor:pointer;padding:12px 15px;min-height:46px}
+.actions42 button:first-child{background:var(--hot);color:#161329}
+.actions42 [hidden]{display:none}
+.card42 p{font-size:15px;color:var(--soft)}
+@media print{.card42{display:none!important}}
