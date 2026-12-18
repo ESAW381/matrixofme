@@ -10,6 +10,7 @@ const pairRows=[
  ['A','Day','Left point, calculated from the day of birth','When you start something together, who likes to plan and who likes to try a first step?']
 ]
 function renderPair(a,b,sample){
+ $('pairPreview').open=false
  const joined=pair(a,b).shared,x=a.p.E,y=b.p.E
  const equationFor=(...values)=>{
   const sum=values.reduce((s,v)=>s+v,0)
@@ -45,6 +46,12 @@ function renderPair(a,b,sample){
  <p>${meanings[joined-1][0]}</p><strong>Discuss together · ${entries[joined-1][2]}</strong>
  <details><summary>Show calculation</summary>${[a,b].map((c,i)=>'<p>Person '+(i?'B':'A')+' · '+equationFor(c.p.A,c.p.B,c.p.C,c.p.D)+'</p>').join('')}<p>Centers · ${equationFor(x,y)}</p></details></div>
  <div class="twins">${tile('Person A · Center',x)}${tile('Person B · Center',y)}</div>
+ <section class="box" id="heartConversation"><small>Heart points · A ${a.p.Love} and B ${b.p.Love}</small>
+ <h3>What would you actually ask?</h3>
+ <p>Shared heart · ${shared[1].formula} · ${entries[shared[1].value-1][0]}. This sum uses the two heart points. The shared center uses the centers.</p>
+ <p><strong>${a.p.Love===b.p.Love?'Both hearts':'A · '+entries[a.p.Love-1][1]}</strong> “${heartRequest[a.p.Love-1]}”</p>
+ ${a.p.Love===b.p.Love?'<p>Answer separately, then compare. Where did you picture different situations?</p>':'<p><strong>B · '+entries[b.p.Love-1][1]+'</strong> “'+heartRequest[b.p.Love-1]+'”</p><p>Take turns. Each person can change the wording or suggest a different question.</p>'}
+ <a href="/love-line/">Find my own heart number →</a></section>
  <h2>Shared chart</h2><p>Choose a point to explore its theme. Each number combines the two values at that position.</p>
 <div class="orbit40"><svg aria-hidden="true" viewBox="0 0 360 360" fill="none" stroke="currentColor"><circle cx="180" cy="180" r="130"/><path d="M180 50L310 180 180 310 50 180Z M88 88H272V272H88Z M180 50V310M50 180H310M88 88L272 272M272 88L88 272"/></svg>${spokes}<div id="orbitLabel"></div></div>
 <div class="box" id="sharedDetail" aria-live="polite"></div>
