@@ -1,0 +1,23 @@
+<!DOCTYPE html><meta charset=utf-8><pre id="log"></pre><script>
+(async()=>{let errors=[],checks=0;const check=(v,msg)=>{checks++;if(!v)errors.push(msg)}
+for(const path of ['/','/love-line/','/arcana-19/','/money-line/']){
+ const f=document.createElement('iframe');f.width=375;f.height=900;const ready=new Promise(r=>f.onload=r);f.src=path;document.body.append(f);await ready
+ const d=f.contentDocument,q=s=>d.querySelector(s),money=path==='/money-line/'
+ if(path==='/arcana-19/')check(q('main a[href="/money-line/#read-1"]'),'arcana link')
+ else{
+ for(let [m,day,y,role,expected] of [[1,1,1994,'start','19,5,4'],[1,3,1990,'middle','11,19,8'],[6,23,1992,'balance','4,5,19'],[7,29,1994,'','15,18,3']]){
+ for(let [id,v] of [['mm',m],['dd',day],['yy',y]]){q('#'+id).value=v;q('#'+id).dispatchEvent(new Event('input',{bubbles:true}))}
+ q('form').requestSubmit()
+ const result=q(path==='/'?'#MoneyLine43':'#answer'),link=result.querySelector('a[href*="#sun-"]')
+ if(path==='/love-line/'){check(!link&&result.querySelector('.beads'),'love');continue}
+ check([...result.querySelectorAll('.bead b')].map(el=>el.textContent).join(',')===expected,path+expected)
+ check(role?link?.hash==='#sun-'+role:!link,'link '+role+path)
+ if(money&&role){link.click();check(d.activeElement===q('#sun-'+role),'focus '+role)}
+ for(let w of [320,375,768,1024,1280]){f.width=w;check(d.documentElement.scrollWidth<=w,'overflow '+path+w)}
+ }
+ if(money){q('#demo').click();check(q('#answer a[href="#sun-middle"]'),'demo');q('#clearData').click();check(!q('#answer').textContent,'clear');for(let link of d.querySelectorAll('.sunRow'))check(q(link.hash),'diagram')}
+ }
+ if(!money)f.remove();else{f.width=375;q('.sunMap').scrollIntoView();window.scrollTo(0,0)}
+}
+log.textContent=checks+' checks '+JSON.stringify(errors)
+})().catch(e=>log.textContent=e.message)</script>
