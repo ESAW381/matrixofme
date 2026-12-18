@@ -1,0 +1,8 @@
+<pre id="log"></pre><iframe src="/" height=800 width=375></iframe><script>
+const f=document.querySelector('iframe')
+f.onload=()=>{try{const d=f.contentDocument,q=id=>d.getElementById(id)
+for(let [m,day,y] of [[1,3,1990],[7,29,1994],[2,29,2000]]){
+q('mm').value=m;q('dd').value=day;q('yy').value=y;d.querySelector('form').requestSubmit()
+for(let mode of ['work','heart','tail']){let pick=q('choice44');pick.value=mode;pick.dispatchEvent(new Event('change'));log.textContent+=q('response44').querySelector('small').textContent+' | '
+for(let w of [320,375,768,1280]){f.width=w;if(d.documentElement.scrollWidth>w)log.textContent+='OVERFLOW '+w}}
+}q('clearData').click();log.textContent+=q('connected42').innerText.slice(0,25)+' done';f.width=375;q('choice44').parentElement.scrollIntoView();window.scrollTo(0,0)}catch(e){log.textContent+=e.message}}</script>
