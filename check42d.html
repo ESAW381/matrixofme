@@ -1,0 +1,18 @@
+<!doctype html><meta charset=utf-8><pre id="log"></pre><script>
+(async()=>{let errors=[],n=0;const ok=(x,m)=>{n++;if(!x)errors.push(m)}
+const f=document.createElement('iframe');f.height=890;f.width=375;document.body.append(f)
+for(let path of ['/arcana-6/','/karmic-tail-meanings/','/karmic-tail-calculator/','/karmic-tail/18-6-6/']){
+ await new Promise(r=>{f.onload=r;f.src=path})
+ const d=f.contentDocument,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)]
+ ok(all('h1').length===1,path)
+ if(path.includes('calculator')){
+ for(let [m,day,y,k] of [[12,5,1951,'18-6-6'],[3,21,1953,'18-6-6'],[1,3,2000,'18-6-6'],[2,29,2000,'18-6-15']]){
+ q('#mm').value=m;q('#dd').value=day;q('#yy').value=y;q('form').requestSubmit();ok(q('#result a[href="/karmic-tail/'+k+'/"]'),k+y)}
+ q('#code').value='6-6-18';q('#bycode').requestSubmit();ok(q('.switchTail')?.dataset.code==='18-6-6','reverse')
+ }
+ if(q('#love-magic')){ok(q('main a[href="/karmic-tail/18-6-15/"]'),'related');for(let a of all('.contents a'))ok(d.getElementById(a.hash.slice(1)),a.hash);for(let el of all('article details.lookup')){el.open=true;ok(el.open,'open')}}
+ else ok(q('main a[href^="/karmic-tail/18-6-6/#"]'),path+' contextual')
+ for(let w of [320,375,768,1024,1280]){f.width=w;ok(d.documentElement.scrollWidth<=w,'width '+path+w)}
+}
+f.width=375;f.contentDocument.getElementById('love-magic').scrollIntoView();window.scrollTo(0,0);log.textContent=n+' checks '+JSON.stringify(errors)})().catch(e=>log.textContent=e.message)
+</script>
