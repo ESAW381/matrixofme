@@ -1,0 +1,40 @@
+<!doctype html><meta charset=utf-8><pre id="out"></pre><script>
+const paths=["/","/karmic-tail-calculator/","/how-to-read/","/method/","/why-charts-differ/","/about/","/editorial-policy/","/privacy/","/contact/","/compatibility/","/money-line/","/love-line/","/chart-frequencies/","/karmic-tail-meanings/","/arcana-4/","/arcana-6/","/arcana-1/","/arcana-2/","/arcana-3/","/arcana-5/","/arcana-7/","/arcana-8/","/arcana-9/","/arcana-10/","/arcana-11/","/arcana-12/","/arcana-13/","/arcana-14/","/arcana-15/","/arcana-16/","/arcana-17/","/arcana-18/","/arcana-19/","/arcana-20/","/arcana-21/","/arcana-22/","/yearly-energy/","/talent-line/","/life-purpose/","/karmic-tail/3-13-10/","/karmic-tail/3-22-19/","/karmic-tail/3-7-22/","/karmic-tail/6-14-8/","/karmic-tail/6-17-11/","/karmic-tail/6-20-14/","/karmic-tail/6-5-17/","/karmic-tail/6-8-20/","/karmic-tail/9-12-3/","/karmic-tail/9-15-6/","/karmic-tail/9-18-9/","/karmic-tail/9-3-21/","/karmic-tail/9-9-18/","/karmic-tail/12-16-4/","/karmic-tail/12-19-7/","/karmic-tail/15-20-5/","/karmic-tail/15-5-8/","/karmic-tail/15-8-11/","/karmic-tail/18-3-12/","/karmic-tail/18-6-15/","/karmic-tail/18-6-6/","/karmic-tail/18-9-9/","/karmic-tail/21-10-16/","/karmic-tail/21-10-7/","/karmic-tail/21-4-10/","/karmic-tail/21-7-13/"],issues=new Set,ids={},links=[],timings=[],out=document.querySelector('pre')
+let done=0
+async function run(p){
+ const f=document.createElement('iframe');f.height=790;f.width=375;f.src=p;const ready=new Promise(r=>f.onload=r);document.body.append(f);await ready
+ const d=f.contentDocument,all=s=>[...d.querySelectorAll(s)],bad=x=>issues.add(x)
+ if(all('h1').length!==1||!d.querySelector('main')||!d.title)bad('structure '+p)
+ ids[p]=new Set(all('[id]').map(e=>e.id))
+ if(ids[p].size!==all('[id]').length)bad('duplicate id '+p)
+ for(let e of all('input:not([type=hidden]),select,textarea,button,a[href],summary'))if(!e.labels?.length&&!e.getAttribute('aria-label')&&!e.getAttribute('aria-labelledby')&&!e.textContent.trim()&&!e.title&&!e.querySelector('img[alt]'))bad('unnamed '+e.outerHTML.slice(0,90))
+ for(let e of all('[aria-labelledby],[aria-describedby],[aria-controls]'))for(let a of ['aria-labelledby','aria-describedby','aria-controls'])for(let id of (e.getAttribute(a)||'').split(' '))if(id&&!ids[p].has(id))bad('missing id '+id+' '+p)
+ for(let e of all('a[href]'))if(e.origin===location.origin)links.push([p,e.pathname,e.hash])
+ for(let w of [320,375,768,1024,1280]){f.width=w;if(d.documentElement.scrollWidth>w)bad('overflow '+p+w)}
+ const perf=f.contentWindow.performance,rs=perf.getEntriesByType('resource')
+ timings.push([p,Math.round(perf.getEntriesByType('navigation')[0].domContentLoadedEventEnd),Math.round(rs.reduce((a,b)=>a+b.decodedBodySize,0)/1024)])
+ for(let r of rs)if(r.responseStatus>=400)bad('resource '+r.name)
+ if(p==='/how-to-read/'){
+const q=id=>d.getElementById(id),list=()=>all('#library details:not([hidden])'),filter=(pos,term)=>{q('positionFilter').value=pos;q('filter').value=term;q('filter').dispatchEvent(new Event('input',{bubbles:true}))}
+for(let [pos,count] of [['center',16],['money',20],['heart',20],['all',22]]){
+ filter(pos,'');if(list().length!==count)bad('count '+pos)
+ for(let i=1;i<=22;i++){filter(pos,String(i));let expected=pos==='all'||(pos==='center'?![1,2,15,17,19,21].includes(i):i>2)
+ if(expected?(list().length!==1||!list()[0].open||!list()[0].querySelector('a[href="/arcana-'+i+'/"]')):list().length!==0)bad('lookup '+pos+i)}
+}
+for(let [term,id] of [['The Moon',18],['Arcana 19',19],['judgment',20],['patience',11]]){filter('all',term);if(list()[0]?.id!=='arcana-'+id)bad(term)}
+filter('center','Sun');q('clearFilter').click();if(list().length!==22||d.activeElement!==q('filter'))bad('reset')
+filter('heart','12');f.contentWindow.location.hash='arcana-19';await new Promise(r=>f.contentWindow.addEventListener('hashchange',r,{once:true}));if(!q('arcana-19').open||q('arcana-19').hidden)bad('bookmark')
+}
+if(p==='/'){const q=id=>d.getElementById(id);for(let y of [1900,2000]){q('mm').value=2;q('dd').value=29;q('yy').value=y;d.querySelector('form').requestSubmit();if(Boolean(q('err').textContent)!==(y===1900))bad('leap '+y)}if(q('pointGuide').pathname!='/arcana-3/'||!q('overview43').querySelector('a[href="/arcana-3/"]'))bad('personal link')
+q('demo').click();if(q('pointGuide').pathname!='/arcana-10/')bad('sample link')
+if(all('#symbols + p + .arcList a').length!==22)bad('directory')
+const buttons=all('#panel [data-pt]');if(buttons.length!==11)bad('buttons')
+for(let btn of buttons){btn.closest('details')?.setAttribute('open','');btn.focus();btn.click();if(q("pointGuide").pathname!==q("explain").querySelector("a").pathname||q("pointGuide").pathname!=="/arcana-"+q("explain").querySelector("h3").innerText.split(" ")[0]+"/")bad("wrong guide "+btn.dataset.pt);if(!btn.isConnected||btn!==d.activeElement||btn.getAttribute('aria-pressed')!=='true'||all('#panel [aria-pressed=true]').length!==1)bad('point '+btn.dataset.pt)}
+const toc=d.querySelector('.contents');toc.open=true;const first=toc.querySelector('a[href^="#"]');first.click();if(d.activeElement!==q(first.hash.slice(1)))bad('toc focus');d.querySelector('a[href="#embed42"]').click();await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));if(!q('embed42').open||d.activeElement!==q('embed42').querySelector('summary'))bad('disclosure focus '+q('embed42').open+d.activeElement.tagName+f.contentWindow.location.hash)
+if(q('dd').hasAttribute('aria-invalid'))bad('stale error')}
+ f.remove();out.textContent=++done+' checked'
+}
+;(async()=>{for(let i=0;i<paths.length;i+=4)await Promise.all(paths.slice(i,i+4).map(run))
+for(let [p,t,h] of links)if(t!='/widget/'&&t.endsWith('/')&&(!ids[t]||h&&!ids[t].has(h.slice(1))))issues.add('broken '+t+h+' from '+p)
+out.textContent=JSON.stringify([done,links.length,timings[0],timings.sort((a,b)=>b[2]-a[2]).slice(0,4),issues.size,[...issues].slice(0,18)])})().catch(e=>out.textContent=e.stack)
+</script>
