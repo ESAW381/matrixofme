@@ -1,4 +1,7 @@
 export default Object.freeze({
+  "shared.language": "Language",
+  "shared.mainNav": "Main",
+  "shared.skip": "Skip to content",
   "shared.brand": "Matrix of Me",
   "shared.calculator": "Calculator",
   "shared.tools": "More tools",

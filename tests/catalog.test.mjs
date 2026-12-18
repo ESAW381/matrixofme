@@ -13,7 +13,7 @@ for (const path of ['/', '/how-to-read/', '/compatibility/']) {
     assert.equal(html.match(/<h1>(.*?)<\/h1>/)[1].replace(/<[^>]+>/g,''), en.heading);
     const blocks = html.match(/<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/g);
     const labels = new Set(blocks.flatMap(x => x.split(/<[^>]+>/).map(y => y.trim()).filter(Boolean)));
-    assert.deepEqual(labels, new Set(Object.values(en.shared)));
+    assert.deepEqual(labels, new Set(Object.entries(en.shared).filter(([k]) => !['language','mainNav','skip'].includes(k)).map(([,v]) => v)));
     assert.throws(() => pageCopy(path, 'pt-BR'));
     const draft = pageCopy(path, 'pt-BR', {draft:true});
     assert.match(draft.heading, /Matriz do Destino/);
