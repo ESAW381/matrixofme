@@ -1,3 +1,4 @@
+let renderedChart43
 function equation(a,b){
  const n=a+b
  return a+' + '+b+' = '+n+(n>22?' → '+reduce(n):'')
@@ -62,15 +63,23 @@ function draw(k='E'){
  if(!lastTail43||lastTail43!==data)$('combined').innerHTML='<small>'+(sample?'Example':'Your chart')+' · '+data.tail.join(' – ')+'</small><h3>'+headline+'</h3><p>' +copy+'</p><a href="/karmic-tail/'+data.tail.join('-')+'/">Explore this sequence →</a>'+frequencyPanel(data.tail.join('-'),data.p.E,sample)
  lastTail43=data
  const p=data.p,svg=chartArtwork(p,k)
- $('tourStart').textContent=sample?'Walk through the sample chart →':'Walk through my chart →'
  $('art').innerHTML=svg
- $('art').setAttribute('aria-label','Destiny Matrix. Center '+p.E+'. Clockwise from the left, '+ring.map(id=>p[id]).join(', ')+'. Karmic tail '+data.tail.join(', ')+'. Use the position buttons to explore.')
- $('cap').innerHTML='<span>Center <b>'+p.E+'</b></span><span>Karmic tail <b>'+data.tail.join('–')+'</b></span>'
- $('label').textContent=sample?'Explore the example':'Explore your result'
- $('badge').textContent=sample?'Example · 29 July 1994':'Your Destiny Matrix'
- const buttons=ids=>ids.map(id=>'<button data-pt="'+id+'" aria-pressed="'+(id===k)+'">'+(names[id]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[id])+' '+p[id]+'</button>').join('')
- $('tabs').innerHTML=buttons(['E','D2','D1','D','A','B','C'])
- $('allpts').innerHTML=buttons([...'FGHI'])
+ if(renderedChart43!==data){
+  $('tourStart').textContent=sample?'Walk through the sample chart →':'Walk through my chart →'
+  $('art').setAttribute('aria-label','Destiny Matrix. Center '+p.E+'. Clockwise from the left, '+ring.map(id=>p[id]).join(', ')+'. Karmic tail '+data.tail.join(', ')+'. Use the position buttons to explore.')
+  $('cap').innerHTML='<span>Center <b>'+p.E+'</b></span><span>Karmic tail <b>'+data.tail.join('–')+'</b></span>'
+  $('label').textContent=sample?'Explore the example':'Explore your result'
+  $('badge').textContent=sample?'Example · 29 July 1994':'Your Destiny Matrix'
+  const buttons=ids=>ids.map(id=>'<button data-pt="'+id+'" aria-pressed="'+(id===k)+'">'+(names[id]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[id])+' '+p[id]+'</button>').join('')
+  $('tabs').innerHTML=buttons(['E','D2','D1','D','A','B','C'])
+  $('allpts').innerHTML=buttons([...'FGHI'])
+  renderedChart43=data
+ }else{
+  for(const btn of document.querySelectorAll('#panel [data-pt]')){
+   const pressed=String(btn.dataset.pt===k)
+   if(btn.getAttribute('aria-pressed')!==pressed)btn.setAttribute('aria-pressed',pressed)
+  }
+ }
  let t=data.trace[k],r=reading(k,p[k]),work=t.inputs.map(x=>typeof x==='string'?p[x]:x).join(' + '),n=t.total
  if(t.inputs.length>1)work+=' = '+n
  while(n>22){work+=' → '+String(n).split('').join(' + ');n=digits(n);work+=' = '+n}

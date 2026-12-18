@@ -5,6 +5,26 @@
  const links=toc?[...toc.querySelectorAll('a')]:[]
  const headings=links.map(a=>document.getElementById(a.hash.slice(1)))
  const back=document.querySelector('.backtop'),bar=document.getElementById('progress')
+ function openSection(hash,focus){
+  if(!hash)return
+  const target=document.getElementById(hash.slice(1))
+  if(!target)return
+  for(let node=target;node;node=node.parentElement)if(node.matches('details'))node.open=true
+  if(focus){
+   const dest=target.matches('details')?target.querySelector('summary'):target
+   if(!dest)return
+   if(dest.tabIndex<0&&!dest.hasAttribute('tabindex'))dest.tabIndex=-1
+   dest.focus({preventScroll:true})
+  }
+ }
+ if(toc){
+  toc.addEventListener('click',e=>{
+   const link=e.target.closest('a[href^="#"]')
+   if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey)openSection(link.hash,true)
+  })
+  openSection(location.hash,false)
+  addEventListener('hashchange',()=>openSection(location.hash,false))
+ }
  function sync(){if(toc)toc.open=wide.matches}
  sync()
  wide.addListener(sync)
@@ -27,7 +47,12 @@
   bar.style.transform='scaleX('+Math.min(1,top/Math.max(1,document.documentElement.scrollHeight-innerHeight))+')'
   if(!toc)return
   let next=-1
-  headings.forEach((el,i)=>{if(el&&el.getBoundingClientRect().top<130)next=i})
+  // Contents links follow document order. Skip the remaining layout reads.
+  for(const [i,el] of headings.entries()){
+   if(!el||!el.getClientRects().length)continue
+   if(el.getBoundingClientRect().top>=130)break
+   next=i
+  }
   if(next===current)return
   if(links[current])links[current].removeAttribute('aria-current')
   current=next
