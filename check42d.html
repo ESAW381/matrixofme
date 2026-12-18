@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><pre id="log"></pre><script>
+(async()=>{const f=document.createElement('iframe');f.height=850;f.width=375;document.body.append(f)
+const open=p=>new Promise(r=>{f.onload=r;f.src=p}),q=s=>f.contentDocument.querySelector(s)
+await open('/');const url=q('.reportActions a').getAttribute('href')
+log.textContent='Personal report button '+!!q('#downloadReading')+' '+url
+await open(url);const a=q('#workbook a[download]'),r=await fetch(a.href),b=await r.arrayBuffer(),hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),n=>n.toString(16).padStart(2,'0')).join('')
+log.textContent+=' '+r.status+' '+r.headers.get('content-type')+' exact PDF '+(hash==='09aa5f5f1f8f6fb8a609156dec3d07ab254fd43709e2522337edc7a419144233')+' '+b.byteLength
+for(let w of [320,375,768,1024,1280]){f.width=w;if(f.contentDocument.documentElement.scrollWidth>w)log.textContent+=' overflow '+w}
+f.width=375;q('#workbook').scrollIntoView();window.scrollTo(0,0);log.textContent+=' done'})().catch(e=>log.textContent+=e.message)</script>
