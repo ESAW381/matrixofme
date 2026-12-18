@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset=utf-8><pre id="log"></pre><script>
+(async()=>{let n=0,errors=[];const ok=(x,msg)=>{n++;if(!x)errors.push(msg)}
+const f=document.createElement('iframe');f.height=980;document.body.append(f)
+const q=s=>f.contentDocument.querySelector(s),all=s=>[...f.contentDocument.querySelectorAll(s)],open=p=>new Promise(r=>{f.onload=r;f.src=p}),widths=()=>{for(let w of [320,375,768,1024,1280]){f.width=w;ok(f.contentDocument.documentElement.scrollWidth<=w,'overflow '+w)}}
+function date(d){const [y,m,day]=d.split('-');q('#mm').value=+m;q('#dd').value=day;q('#yy').value=y;q('form').requestSubmit()}
+await open('/money-line/');date('1990-01-03');ok(q('#answer [href="#sun-middle"]')&&!q('#heartRequest'),'money')
+await open('/love-line/');widths()
+let seen=new Set
+for(let [heart,d] of Object.entries({"3":"1990-01-05","4":"1990-01-13","5":"1990-01-03","6":"1990-01-11","7":"1990-01-01","8":"1990-01-09","9":"1990-01-08","10":"1990-01-07","11":"1991-01-06","12":"1992-01-05","13":"1990-01-04","14":"1994-01-12","15":"1990-01-02","16":"1991-01-01","17":"1990-01-18","18":"1991-01-17","19":"1992-01-16","20":"1990-01-06","21":"1991-01-05","22":"1992-01-04"})){
+ date(d);let card=q('#heartRequest');ok(card&&q('#answer h2').innerText.startsWith('Heart '+heart+' ·')&&!card.textContent.includes('undefined'),'heart '+heart);seen.add(card.innerText);ok(q('#answer a[href="/compatibility/"]'),'crosslink')}
+ok(seen.size===20,'prompts');widths();q('#dd').dispatchEvent(new Event('input',{bubbles:true}));ok(!q('#heartRequest'),'stale');q('#demo').click();ok(q('#answer h2').innerText.includes('Heart 7'),'demo');q('#clearData').click();ok(!q('#answer').textContent,'reset')
+await open('/compatibility/');widths();ok(q('#pairPreview').open,'example')
+function submit(a,b){q('#first').value=a;q('#second').value=b;q('form').requestSubmit()}
+const A='1994-07-29',B='2000-02-29',C='1951-12-05'
+submit(A,B);let values=()=>all('[data-spoke] b').map(el=>el.innerText).join(',');let x=values()
+ok(x.startsWith('13,5,')&&q('#heartConversation').innerText.includes('18 + 5 = 23 → 5'),'two sums');ok(q('#heartConversation a[href="/love-line/"]'),'return');widths()
+submit(B,A);ok(x===values(),'swap');ok(q('#heartConversation').innerText.includes('5 + 18 = 23 → 5'),'swap heart')
+submit(C,C);ok(q('#duo h2').innerText.startsWith('6 ·')&&q('#heartConversation').innerText.includes('Both hearts'),'equal')
+submit(A,C);ok(q('#duo h2').innerText.startsWith('22 ·'),'22')
+submit(A,'');ok(!q('#duo').innerText&&q('#err').innerText,'invalid')
+q('#demo').click();ok(values()===x&&q('#savePair'),'sample');q('#clearData').click();ok(!q('#duo').textContent,'clear')
+f.width=375;q('#pairPreview').open=true;q('#pairPreview').scrollIntoView({block:'center'});window.scrollTo(0,0);log.textContent=n+' checks '+JSON.stringify(errors)})().catch(e=>log.textContent=e.message)</script>
