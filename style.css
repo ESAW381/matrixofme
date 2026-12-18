@@ -459,8 +459,8 @@ body:has(#chartTour[open]){overflow:hidden}
 .case44 details{margin-top:14px}
 @media print{.case44 select,.case44 label,.case44 details{display:none}}
 
-.siteLanguages{width:min(1160px,90%);margin:auto;justify-content:flex-end;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--ink)}
-.siteLanguages a,.siteLanguages [aria-current]{display:inline-flex;align-items:center;min-height:44px}
+.siteLanguages{display:flex;width:min(1160px,90%);margin:auto;justify-content:flex-end;flex-wrap:wrap;gap:0 12px;font-size:14px;color:var(--ink)}
+.siteLanguages a,.siteLanguages [aria-current]{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px}
 .siteLanguages a{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
 .siteLanguages a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .siteLanguages [aria-current]{font-weight:700}
