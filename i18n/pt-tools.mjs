@@ -1,5 +1,5 @@
 import {symbols,points,contexts} from './pt-symbols.mjs';
-import {parseDate,personal,comparison,title,equation} from './pt-results.mjs';
+import {formatDateInput,parseDate,personal,comparison,title,equation} from './pt-results.mjs';
 import {pdf,workbook} from './pt-pdf.mjs';
 
 // core.js is the same classic script used by the English calculators.
@@ -48,7 +48,7 @@ function draw(root,c){
   note.innerHTML='<h3>'+points[id]+' · '+title(n)+'</h3><p>'+contexts[id]+' '+symbols[n][2]+'</p><p>Cálculo: '+equation(c,id)+'</p>';
  }
  controls.onclick=e=>{if(e.target.dataset.point)select(e.target.dataset.point)};
- svg.onclick=e=>{const node=e.target.closest('[data-id]');if(node)select(node.dataset.id)};
+ svg.onclick=e=>{const node=e.target.closest('[data-id]');if(node){select(node.dataset.id);controls.querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
  select('E');
 }
 function mount(root){
@@ -61,7 +61,7 @@ function mount(root){
  const pairMode=mode==='pair';
  const labels=pairMode?['Data de nascimento da pessoa 1','Data de nascimento da pessoa 2']:['Sua data de nascimento'];
  root.innerHTML='<form novalidate autocomplete="off" aria-label="'+(pairMode?'Compatibilidade':'Matriz do Destino')+'">'+
- labels.map((label,i)=>'<label>'+label+'<input type="text" maxlength="10" inputmode="numeric" placeholder="DD/MM/AAAA" required aria-describedby="ptHint ptError"></label>').join('')+
+ labels.map((label,i)=>'<label>'+label+'<input type="text" maxlength="32" inputmode="numeric" placeholder="DD/MM/AAAA" required aria-describedby="ptHint ptError"></label>').join('')+
  '<p id="ptHint">Digite dia, mês e ano (DD/MM/AAAA). As datas ficam neste dispositivo.</p><p id="ptError" role="alert"></p>'+
  '<button class="primary" type="submit">'+(pairMode?'Calcular compatibilidade':'Calcular minha matriz')+'</button> <button type="button" data-demo>Ver exemplo</button> <button type="reset">Limpar</button></form><section hidden data-result></section>';
  const form=root.querySelector('form'),fields=[...form.querySelectorAll('input')],error=root.querySelector('[role=alert]'),result=root.querySelector('[data-result]');
@@ -71,13 +71,12 @@ function mount(root){
   result.hidden=true;
   result.replaceChildren();
  }
- form.onreset=clear;
+ form.onreset=()=>{clear();fields[0].focus()};
  form.oninput=e=>{
   clear();
   const field=e.target;
   if(e.inputType?.startsWith('delete')||field.selectionStart!==field.value.length)return;
-  const digits=field.value.replace(/\D/g,'').slice(0,8);
-  field.value=[digits.slice(0,2),digits.slice(2,4),digits.slice(4)].filter(Boolean).join('/');
+  field.value=formatDateInput(field.value);
  };
  function show(charts,sample){
   const [a,b]=charts;
@@ -97,7 +96,10 @@ function mount(root){
   const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
   const charts=[];
   for(const [i,field] of fields.entries()){
-   try {charts.push(math.chart(parseDate(field.value,today),{today}))}
+   try {
+    field.value=formatDateInput(field.value);
+    charts.push(math.chart(parseDate(field.value,today),{today}));
+   }
    catch(err){
     error.textContent=labels[i]+': '+(err instanceof RangeError?'Confira a data informada.':err.message);
     field.setAttribute('aria-invalid','true');field.focus();return;

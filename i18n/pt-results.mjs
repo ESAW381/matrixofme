@@ -2,6 +2,17 @@ import {symbols,points,contexts,pairs} from './pt-symbols.mjs';
 export const title = n => n+' · '+symbols[n][0];
 const seq = values => values.join(' - ');
 const prompt = n => symbols[n][2];
+// Never turn mixed text, extra digits or year-first dates into a different birthday.
+export function formatDateInput(input) {
+  const s=input.trim();
+  const iso=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  if(iso)return iso[3]+'/'+iso[2]+'/'+iso[1];
+  const local=/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})$/.exec(s);
+  if(local)return local[1].padStart(2,'0')+'/'+local[2].padStart(2,'0')+'/'+local[3];
+  if(!/^(?:\d{1,8}|\d{2}\/\d{1,6}|\d{2}\/\d{2}\/\d{1,4})$/.test(s))return input;
+  const digits=s.replaceAll('/','');
+  return [digits.slice(0,2),digits.slice(2,4),digits.slice(4)].filter(Boolean).join('/');
+}
 export function parseDate(value, today) {
   const match = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(value.trim());
   if (!match) throw Error('Use o formato DD/MM/AAAA, por exemplo, 29/07/1994.');
@@ -46,7 +57,9 @@ export function comparison(a,b,math) {
     return [label+' · '+title(n),x+' + '+y+' = '+(x+y)+(x+y!==n?' (reduzido a '+n+')':''),question];
   });
   return [
-    ['Matriz de compatibilidade','Pessoa 1 + pessoa 2. Os resultados não são uma nota de compatibilidade.',rows.map(([name,sum])=>[name,sum])],
+    ['Matriz de compatibilidade',math.reduce(a.p.E+b.p.E)===13
+       ? 'O arcano 13 simboliza uma mudança. Não prevê morte nem separação.'
+       : 'Pessoa 1 + pessoa 2. Os resultados não são uma nota de compatibilidade.',rows.map(([name,sum])=>[name,sum])],
     ...['Decisões do dia a dia','Padrões e recomeços'].map((label,i)=>[label,'Respondam separadamente e depois comparem as respostas.',rows.slice(i*4,i*4+4).map(([name,,q])=>[name,q])])
   ];
 }

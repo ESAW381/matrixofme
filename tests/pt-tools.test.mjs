@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
-import {personal,comparison,parseDate} from '../i18n/pt-results.mjs';
+import {formatDateInput,personal,comparison,parseDate} from '../i18n/pt-results.mjs';
 import {symbols} from '../i18n/pt-symbols.mjs';
 import {pdf,workbook} from '../i18n/pt-pdf.mjs';
 const math={document:{getElementById:()=>null}};
@@ -39,4 +39,19 @@ test('all 22 symbols fit both report layouts',()=>{
   pdf(personal(c,math));pdf(comparison(c,b,math));
  }
  assert.equal(seen.size,22);
+});
+
+test('typing, pasting and correcting dates preserves the intended birthday',()=>{
+ const parse=s=>parseDate(formatDateInput(s),'2026-12-19');
+ for(const [input,date] of [['2001-01-01','2001-01-01'],['2000-02-29','2000-02-29'],['1/2/2000','2000-02-01'],['29022000','2000-02-29'],['29/02/2000','2000-02-29']])assert.equal(parse(input),date);
+ for(const bad of ['31/04/2020','1900-02-29','010120001','01/01/2000abc','2027-01-01'])assert.throws(()=>parse(bad));
+ for(const input of ['29022000','29/02/2000','1/2/2000']){
+  let field='';
+  for(const key of input)field=formatDateInput(field+key);
+  assert.equal(field,formatDateInput(input));
+ }
+});
+
+test('the shared 13 is explained as a symbol in the PDF and on screen',()=>{
+ assert.match(comparison(a,b,math)[0][1],/Não prevê morte nem separação/);
 });

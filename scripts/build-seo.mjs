@@ -1,4 +1,5 @@
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
+import {languages} from '../i18n/navigation.mjs';
 import {generate} from '../i18n/seo.mjs';
 import {routes,prefixes} from '../i18n/routes.mjs';
 
@@ -19,6 +20,18 @@ const tools = {'/':'home','/compatibility/':'pair','/how-to-read/':'guide'};
 for (const [path,html] of pages) {
   const {locale,key} = routes.resolve(path);
   let output=html;
+  // Render the same links before JavaScript loads, including on a repeat build.
+  if (locale==='en') {
+    const options=languages(path);
+    output=html.replace(/<!-- switch:start -->[\s\S]*?<!-- switch:end -->/g,'');
+    if (options.length) {
+      const menu=options.map(({current,locale,href,label})=>current
+        ? '<span lang="'+locale+'" aria-current="page">'+label+'</span>'
+        : '<a href="'+href+'" lang="'+locale+'" hreflang="'+locale+'">'+label+'</a>').join('');
+      if(!output.includes('</header>'))throw Error('Missing navigation header on '+path);
+      output=output.replace('</header>','</header><!-- switch:start --><nav class="siteLanguages" aria-label="Language"><span>Language</span>'+menu+'</nav><!-- switch:end -->');
+    }
+  }
   if (locale==='pt-BR' && tools[key]) {
     if (!html.includes('data-pt-tool="'+tools[key]+'"') || /<script[^>]*\/(?:home|pair|report)\.js/.test(html))
       throw Error('Check localized calculator markup on '+path);
