@@ -411,3 +411,41 @@ body:has(#chartTour[open]){overflow:hidden}
  #tourReading p{font-size:15px}
 }
 @media print{#chartTour,#tourStart{display:none!important}}
+
+/* Midnight calculator and reading hierarchy */
+@media screen {
+ .night .hero h1,.reading .story :is(h1,h2,h3),.readingGrid h3{text-wrap:balance}
+ .night .hero h1 em{display:block}
+ .hero .primary:hover{background:linear-gradient(105deg,#d2bfff,#e2daff)}
+ #fig .dial{background-color:transparent;background-image:url(dial.svg),radial-gradient(circle,#8365f522,transparent 69%)}
+ #fig figcaption{margin-top:6px;gap:6px}
+ #badge{font-size:12px}
+ #cap{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 0}
+ #cap span{display:flex;align-items:center;gap:8px;padding:0 clamp(9px,1.3vw,20px);font:500 14px/1.4 system-ui;color:var(--soft)}
+ #cap span+span{border-left:1px solid var(--line)}
+ #cap b{font:normal clamp(20px,2vw,26px)/1.15 var(--font);color:var(--ink);font-variant-numeric:tabular-nums}
+ #cap span+span b{color:var(--hot)}
+ #tourStart{border:1px solid #98795f;color:var(--hot);background:#211c30;padding:9px 16px;min-height:44px;margin-top:4px;font-size:15px}
+ #tourStart:hover{color:var(--bg);background:var(--hot)}
+ .reading .story>h2[id]{border-top:1px solid var(--line);padding-top:clamp(20px,3vw,32px);scroll-margin-top:76px}
+ .reading .story>h1+p:has(>strong:only-child){font:normal clamp(20px,2vw,25px)/1.4 var(--font);border-left:2px solid var(--hot);padding-left:16px}
+ .reading .story>h1+p>strong:only-child{font-weight:normal}
+ .reading .story>p,.readingGrid p{text-wrap:pretty}
+ .reading .story>table thead{background:var(--tint)}
+ .readingGrid section{background:linear-gradient(135deg,#24203c,var(--bg) 85%)}
+ .readingGrid section h3{margin-top:0}
+ .contents summary:after{display:block;content:'+';margin-left:auto;font-size:18px}
+ .contents[open] summary:after{content:'−'}
+}
+@media screen and (min-width:851px){
+ .night .hero{padding:clamp(24px,4vh,44px) 0 32px}
+ .night .hero h1{font-size:clamp(44px,5.35vw,74px);margin:16px 0}
+ #fig .dial{max-width:clamp(382px,56vh,508px)}
+}
+@media screen and (max-width:850px){
+ .night .hero{padding:24px 0;gap:24px}
+ .hero section>p{font-size:16px;line-height:1.5}
+ .night .hero form{margin-top:16px}
+ #fig .hint{font-size:14px}
+ .contents a{min-height:44px;display:flex;align-items:center}
+}

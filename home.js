@@ -65,7 +65,7 @@ function draw(k='E'){
  $('tourStart').textContent=sample?'Walk through the sample chart →':'Walk through my chart →'
  $('art').innerHTML=svg
  $('art').setAttribute('aria-label','Destiny Matrix. Center '+p.E+'. Clockwise from the left, '+ring.map(id=>p[id]).join(', ')+'. Karmic tail '+data.tail.join(', ')+'. Use the position buttons to explore.')
- $('cap').textContent='Center  '+p.E+'　 /　 Karmic tail  '+data.tail.join(' – ')
+ $('cap').innerHTML='<span>Center <b>'+p.E+'</b></span><span>Karmic tail <b>'+data.tail.join('–')+'</b></span>'
  $('label').textContent=sample?'Explore the example':'Explore your result'
  $('badge').textContent=sample?'Example · 29 July 1994':'Your Destiny Matrix'
  const buttons=ids=>ids.map(id=>'<button data-pt="'+id+'" aria-pressed="'+(id===k)+'">'+(names[id]||({F:'Upper left',G:'Upper right',H:'Lower right',I:'Lower left'})[id])+' '+p[id]+'</button>').join('')
@@ -141,9 +141,12 @@ function chartArtwork(p,k){
  for(let l of ['ABCDA','FGHIF','AC','BD','FH','GI'])svg+='<polyline points="'+[...l].map(x=>pos[x].join(',')).join(' ')+'" stroke="#a29acb" stroke-width="2.5" fill="none"/>'
  svg+='<path d="M500 500V900" stroke="var(--hot)" stroke-width="6"/>'
  for(let id of [...ring,'E','D1','D2']){
- let [x,y]=pos[id],active=k===id,tail=['D','D1','D2'].includes(id),main='ABCDE'.includes(id),r=id==='E'?72:tail?40:main?56:43
+ let [x,y]=pos[id],active=k===id,tail=['D','D1','D2'].includes(id),main='ABCDE'.includes(id),r=id==='E'?72:tail?46:main?56:48
+ // Space the three tail labels evenly in the interactive diagram.
+ if(id==='D1')y=790
+ if(id==='D2')y=680
  let color=active||tail?'var(--hot)':'var(--accent)'
- svg+='<g data-id="'+id+'" transform="translate('+x+' '+y+')">'+(active?'<circle r="'+(r+7)+'" stroke="'+color+'" fill="none" stroke-width="3"/>':'')+'<circle r="'+r+'" fill="'+(active||main&&!tail?color:'var(--paper)')+'" stroke="'+color+'" stroke-width="3"/><text text-anchor="middle" dy=".34em" font-size="'+(id==='E'?68:main&&!tail?48:39)+'" fill="'+(active||main&&!tail?'var(--bg)':color)+'">'+p[id]+'</text></g>'
+ svg+='<g data-id="'+id+'" transform="translate('+x+' '+y+')">'+(active?'<circle r="'+(r+7)+'" stroke="'+color+'" fill="none" stroke-width="3"/>':'')+'<circle r="'+r+'" fill="'+(active||main&&!tail?color:'var(--paper)')+'" stroke="'+color+'" stroke-width="3"/><text text-anchor="middle" dy=".34em" font-size="'+(id==='E'?70:main&&!tail?53:46)+'" fill="'+(active||main&&!tail?'var(--bg)':color)+'">'+p[id]+'</text></g>'
  }
  return svg
 }
