@@ -1,0 +1,15 @@
+#explorer{scroll-margin-top:80px;margin:28px 0;background:linear-gradient(140deg,#252043,#151429)}
+#explorer h2,#explorer h3{margin:12px 0}
+#explorer p{font-size:16px;line-height:1.55}
+#explorer .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+#explorer label{min-width:0;font-size:14px}
+#explorer select{width:100%;display:block}
+#comparison{margin-top:22px;border-block:1px solid var(--line);padding:8px 0}
+#explorer .freqLabel,#explorer .exports{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-variant-numeric:tabular-nums}
+#explorer .track{background:#100e23;height:10px;margin:7px 0 16px;border-radius:8px;overflow:hidden}
+#explorer .track div{height:100%;background:var(--hot)}
+#explorer .track:last-of-type div{background:var(--accent)}
+#explorer .exports{padding-top:10px}
+#explorer .exports>*{padding:12px 0;color:var(--accent)}
+@media(max-width:660px){#explorer .filters{grid-template-columns:1fr 1fr}#explorer label:first-child{grid-column:1/-1}}
+@media print{#explorer .exports{display:none}}
