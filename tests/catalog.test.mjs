@@ -5,7 +5,7 @@ import {pageCopy, validate} from '../i18n/catalog.mjs';
 import pt from '../i18n/pt-BR.mjs';
 
 for (const path of ['/', '/how-to-read/', '/compatibility/']) {
-  test('English source and Portuguese draft ' + path, () => {
+  test('English source and Portuguese publication ' + path, () => {
     const html = readFileSync(new URL('..' + path + 'index.html', import.meta.url), 'utf8');
     const en = pageCopy(path, 'en');
     assert.ok(html.includes('<title>' + en.title + '</title>'));
@@ -14,7 +14,7 @@ for (const path of ['/', '/how-to-read/', '/compatibility/']) {
     const blocks = html.match(/<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>/g);
     const labels = new Set(blocks.flatMap(x => x.split(/<[^>]+>/).map(y => y.trim()).filter(Boolean)));
     assert.deepEqual(labels, new Set(Object.entries(en.shared).filter(([k]) => !['language','mainNav','skip'].includes(k)).map(([,v]) => v)));
-    assert.throws(() => pageCopy(path, 'pt-BR'));
+    assert.deepEqual(pageCopy(path, 'pt-BR'),pageCopy(path, 'pt-BR',{draft:true}));
     const draft = pageCopy(path, 'pt-BR', {draft:true});
     assert.match(draft.heading, /Matriz do Destino/);
     assert.equal(draft.shared.calculator, 'Calculadora');

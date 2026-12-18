@@ -42,7 +42,7 @@ export const contexts = {
 export const pairs = [
  ['E','Centro','Se um plano mudar amanhã, o que cada pessoa gostaria de preservar?'],
  ['Love','Coração','Depois de um dia difícil, você prefere companhia, conselhos ou silêncio?'],
- ['Money','Dinheiro','Que compras vocês preferem conversar antes de fazer?'],
+ ['Money','Dinheiro','Sobre quais compras vocês preferem conversar antes de decidir?'],
  ['X','Equilíbrio','Como combinar uma saída no fim de semana com a vontade de economizar?'],
  ['D2','Cauda 1','Qual é o primeiro sinal de um desentendimento recorrente?'],
  ['D1','Cauda 2','Como cada pessoa percebe a reação da outra?'],
