@@ -1,0 +1,19 @@
+<!doctype html><meta charset=utf-8><pre id="log"></pre><iframe src="/karmic-tail-calculator/" width=375 height=950></iframe><script>
+const f=document.querySelector('iframe')
+f.onload=()=>{let errors=[],n=0
+const d=f.contentDocument,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)],ok=(c,t)=>{n++;if(!c)errors.push(t)},code=v=>{q('#code').value=v;q('#bycode').requestSubmit()},date=(m,day,y)=>{for(let [id,v] of [['mm',m],['dd',day],['yy',y]]){q('#'+id).value=v;q('#'+id).dispatchEvent(new Event('input',{bubbles:true}))}q('form').requestSubmit()}
+try{
+for(let k of ["3-13-10","3-22-19","3-7-22","6-14-8","6-17-11","6-20-14","6-5-17","6-8-20","9-12-3","9-15-6","9-18-9","9-3-21","9-9-18","12-16-4","12-19-7","15-20-5","15-5-8","15-8-11","18-3-12","18-6-15","18-6-6","18-9-9","21-10-16","21-10-7","21-4-10","21-7-13"]){
+code(k);ok(q('#result a[href="/karmic-tail/'+k+'/"]'),k);ok(all('.tailPoint b').map(el=>el.innerText).join('-')===k,k+' positions')
+all('.tailPoint').forEach((el,i)=>{el.click();ok(q('#pointNote h3').innerText.startsWith(k.split('-')[i]+' ·')&&el.getAttribute('aria-pressed')==='true'&&all('.tailPoint[aria-pressed=true]').length===1,k+i)})
+for(let w of [320,375,768,1024,1280]){f.width=w;ok(d.documentElement.scrollWidth<=w,k+' '+w)}
+}
+code('5–20–15');ok(!q('.tailMap')&&q('#code').value==='5–20–15','reverse');q('.switchTail').click();ok(q('#code').value==='15-20-5','accept')
+code('9 9 18');ok(q('.tailPoint b').innerText==='9','preserve');q('.switchTail').click();ok(q('#code').value==='18-9-9','switch')
+code('9-18-9');ok(!q('.switchTail'),'palindrome');code('6-17-11');ok(q('.tailOrigin b').innerText==='◇','ambiguous center')
+for(let bad of ['23-7-1','1-2-3','wrong']){code(bad);ok(!q('.tailMap')&&!q('.switchTail'),bad)}
+date(2,29,1900);ok(q('#err').innerText.length,'invalid');date(2,29,2000);ok(q('.tailPoint'),'leap');q('#clearData').click();ok(!q('#result').innerText,'clear');q('#demo').click();ok(q('.tailPoint b').innerText==='15','demo')
+date(7,29,1994);ok(q('.tailOrigin b').innerText==='10'&&q('#pointNote').innerText.includes('10 + 5 = 15'),'date')
+f.width=375;q('#result').scrollIntoView();window.scrollTo(0,0)
+}catch(e){errors.push(e.message)}log.textContent=n+' checks '+JSON.stringify(errors)}
+</script>
