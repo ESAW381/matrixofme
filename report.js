@@ -44,7 +44,7 @@ function matrixReport(c,isSample,comparison=null){
   text(46,115,tag,12,1,light)
   rule(46,790,549,790)
   text(46,813,'Matrix of Me    /    Digit-sum method 1.0',10,1,gray)
-  text(549,813,'0'+(pages.length+1)+(comparison?'    /    03':'    /    05'),10,2,plum,'right')
+  text(549,813,'0'+(pages.length+1)+(comparison?'    /    03':'    /    06'),10,2,plum,'right')
  }
  const end=()=>pages.push(stream)
  const title=n=>n+' · '+entries[n-1][0]
@@ -151,6 +151,16 @@ function matrixReport(c,isSample,comparison=null){
  })
  label(693,'A question for your next review')
  para(721,'Choose a row and describe one decision you made around that age. What did you know then, and what did you learn later? For a future milestone, write down a skill you would like to practice before you reach it.')
+ end()
+ begin('How your numbers connect','Four reflection prompts   /   These symbols cannot predict outcomes.')
+ connectedReading(c).forEach(({label:source,title:heading,body,action},i)=>{
+  const top=169+i*154
+  label(top,source)
+  text(46,top+24,heading,18,2)
+  const next=para(top+45,body,46,503,11.5,ink,15)
+  check(para(next+4,action,46,503,11.5,plum,15),top+146)
+  if(i<3)rule(46,top+132,549,top+132)
+ })
  end()
  }
  const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count '+pages.length+' /Kids ['+pages.map((_,i)=>(6+i*2)+' 0 R').join(' ')+'] >>',...['Helvetica','Helvetica-Bold','Times-Roman'].map(n=>'<< /Type /Font /Subtype /Type1 /BaseFont /'+n+' /Encoding /WinAnsiEncoding >>')]

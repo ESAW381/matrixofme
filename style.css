@@ -358,3 +358,16 @@ header .mobileNav .drawer{width:100%;left:0;right:auto;max-height:min(75vh,calc(
 @media(max-width:610px){.shortcuts43{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.shortcuts43 a{padding:10px;font-size:15px}}
 @media(max-width:370px){.shortcuts43{grid-template-columns:1fr}}
 @media print{#overview43{display:none!important}}
+
+#connected42{scroll-margin-top:88px;text-align:left;margin:24px auto}
+#connected42 h2,#connected42 h3{margin:8px 0 12px}
+.readingGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px 0}
+.readingGrid section{padding:clamp(14px,2vw,24px);border:1px solid var(--line);background:var(--bg);border-radius:16px}
+.readingGrid p{font-size:16px;line-height:1.6}
+.readingGrid p:last-child{border-top:1px solid var(--line);padding-top:12px;margin-bottom:0;color:var(--hot)}
+#connected42 summary,.readingJump{display:block;cursor:pointer;padding:14px 0;color:var(--accent);text-decoration:underline}
+#connected42 summary{display:list-item}
+@media(max-width:760px){.readingGrid{grid-template-columns:1fr}}
+@media print{#connected42{display:none!important}}
+
+#sampleLink42{text-align:center}#connected42:empty{display:none}

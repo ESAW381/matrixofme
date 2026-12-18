@@ -8,8 +8,9 @@ function drawExtras(){
   previousCard42=data
   mountCards($('share42'),[data.p.E,...data.tail],false,sample)
  }
+ if(typeof renderReading==='function')renderReading(data,sample)
  $('downloadReading').textContent=sample?'Download sample PDF':'Download my PDF'
- $('reportStatus').textContent='5 pages · Created on this device'
+ $('reportStatus').textContent='6 pages · Created on this device'
  const {p,love,money}=data,ages=milestones(data)
  const value=(id,n)=>'<span class="bead"><b>'+n+'</b>'+id+'</span>'
  const line=(kind,seq,labels,context)=>{
@@ -41,6 +42,7 @@ function draw(k='E'){
   drawExtras()
   const overview=$('overview43')
   overview.hidden=sample
+  $('sampleLink42').hidden=!sample
   overview.replaceChildren()
   if(!sample){
    const center=entries[data.p.E-1]
@@ -50,7 +52,7 @@ function draw(k='E'){
     item('Love line',data.love.join('–'),'LoveLine43')+item('Money line',data.money.join('–'),'MoneyLine43')+
     item('Talent line',[data.p.B,data.p.B1,data.p.B2].join('–'),'talent43')+
     item('Life purpose',[data.p.Personal,data.p.Social,data.p.Spiritual,data.p.Planetary].join('–'),'purpose43')+
-    '</div><button type="button">Clear my chart</button>'
+    '</div><a class="readingJump" href="#connected42">See how these numbers connect →</a><button type="button">Clear my chart</button>'
    overview.querySelector('button').onclick=()=>$('clearData').click()
    overview.querySelector('a').onclick=()=>draw('E')
   }
