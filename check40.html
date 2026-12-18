@@ -1,0 +1,25 @@
+<!doctype html><meta charset=utf-8><h1>Chart checks</h1><pre id="out"></pre><script>
+(async()=>{for(let path of ['/compatibility/','/karmic-tail-calculator/','/']){
+let f=document.createElement('iframe');f.height=850;f.src=path;let ready=new Promise(r=>f.onload=r);document.body.append(f);await ready
+let d=f.contentDocument,q=x=>d.querySelector(x),check=(v,m)=>{if(!v)throw Error(path+m)}
+if(path.includes('compatibility')){
+ q('#demo').click()
+ let calc=(a,b)=>{q('#first').value=a;q('#second').value=b;q('form').requestSubmit();return [...d.querySelectorAll('[data-spoke] b')].map(x=>x.textContent).join(',')}
+ let a='1994-07-29',b='2000-02-29',res=calc(a,b)
+ check(res===calc(b,a)&&res.split(',')[1]==5&&res.split(',')[7]==22,'swap '+res)
+ check(calc(a,a).startsWith('20,'),'identical')
+ q('#clearData').click();check(!q('#duo').textContent,'clear');q('#demo').click()
+}else if(path.includes('tail')){
+ q('#code').value='6-17-11';q('#bycode').requestSubmit();check(['Center 13','Center 22'].every(x=>q('#result').innerText.includes(x)),'dual')
+ q('#mm').value='3';q('#dd').value='14';q('#yy').value='1992';q('form').requestSubmit();check(q('#result').innerText.includes('Center 13')&&!q('#result').innerText.includes('Center 22'),'single')
+}else check(q('#combined').innerText.includes('10.07%'),'home')
+for(let w of [320,375,768,1280]){
+f.width=w;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+check(d.documentElement.scrollWidth<=w,'width '+w)
+for(let el of d.querySelectorAll('[data-spoke]')){
+el.click();check(q('#sharedDetail a').getAttribute('href')==='/arcana-'+el.querySelector('b').textContent+'/','guide')
+let box=el.getBoundingClientRect();check(box.width>=44&&box.height>=44,'size')
+}
+out.textContent+=path+' '+w+' OK\n'
+}f.remove()
+}out.textContent+='PASS'})().catch(e=>out.textContent+='FAIL '+e.message)</script>
