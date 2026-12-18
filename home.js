@@ -16,7 +16,10 @@ function drawExtras(){
  const value=(id,n)=>'<span class="bead"><b>'+n+'</b>'+id+'</span>'
  const line=(kind,seq,labels,context)=>{
  const m=kind==='Money',first=m?p.C:p.D
- return '<section class="box" tabindex="-1" id="'+kind+'Line43"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p><details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
+ const sun=m?seq.indexOf(19):-1
+ const position=['start','middle','balance'][sun]
+ const guide=sun<0?'':'<p><a href="/money-line/#sun-'+position+'">What does 19 at the '+position+' mean? →</a></p>'
+ return '<section class="box" tabindex="-1" id="'+kind+'Line43"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p>'+guide+'<details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
  }
  $('lines').innerHTML=line('Money',money,['Start','Money','Balance'],'Think of one recent choice about time or resources.')+line('Love',love,['Start','Love','Balance'],'Think of a conversation with someone close to you.')
  const talents=[p.B,p.B1,p.B2].join('–'),purposes=[p.Personal,p.Social,p.Spiritual,p.Planetary].join('–')

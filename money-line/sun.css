@@ -1,0 +1,15 @@
+.sunMap,.sunExample{background:linear-gradient(130deg,#25203f,var(--bg));border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,24px);margin:20px 0}
+.sunMap p:first-child,.story .sunExample h3{margin-top:0}
+.sunExample{scroll-margin-top:80px}
+.sunExample:target{border-color:var(--hot)}
+.sunExample p:last-child{margin-bottom:0}
+.sunLabels,.sunPath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;align-items:center}
+.sunLabels{font:500 14px system-ui;color:var(--soft)}
+.story .sunRow{display:block;text-align:center;border-top:1px solid var(--line);padding:14px 0 10px;margin-top:9px;text-decoration:none;font-size:15px}
+.sunRow>span:last-child{text-decoration:underline;text-underline-offset:4px}
+.sunPath{position:relative;isolation:isolate;margin-bottom:8px}
+.sunPath:before{content:"";position:absolute;inset-inline:16.666%;height:2px;background:#9085b5;z-index:-1}
+.sunPath>*{display:block;margin:auto;background:var(--paper);border:1px solid var(--accent);border-radius:50%;width:39px;height:39px;font:20px/37px var(--font);color:var(--ink)}
+.story .sunPath strong{background:var(--hot);color:var(--bg);border:3px double var(--bg);font:bold 23px/42px var(--font);width:48px;height:48px;box-shadow:0 0 18px #ffbd743b}
+.sunLink{border-left:2px solid var(--hot);padding-left:12px}
+@media print{.sunMap,.sunExample{background:white;break-inside:avoid}.sunPath>*{color:black!important}}
