@@ -1,5 +1,9 @@
 // Each example gives a public date, a position and the calculation shown to readers.
 export const positions={
+ 3:[['1990-01-04','E','4 + 1 + 19 = 24 → 6','4 + 1 + 19 + 6 = 30 → 3'],['1990-01-05','Love','12 + 18 = 30 → 3'],['1990-01-11','Money','9 + 21 = 30 → 3']],
+ 8:[['1990-01-02','E','2 + 1 + 19 = 22','2 + 1 + 19 + 22 = 44 → 8'],['1990-01-09','Love','15 + 20 = 35 → 8'],['1990-01-04','Money','22 + 4 = 26 → 8']],
+ 20:[['1994-01-04','E','4 + 1 + 5 = 10','4 + 1 + 5 + 10 = 20'],['1990-01-06','Love','15 + 5 = 20'],['1990-01-07','Money','10 + 10 = 20']],
+ 21:[['1990-01-08','D2','10 + 11 = 21'],['1991-01-05','Love','15 + 6 = 21'],['1990-01-02','Money','9 + 12 = 21']],
  4:[['1990-01-09','E','9 + 1 + 19 = 29 → 11','9 + 1 + 19 + 11 = 40 → 4'],['1990-01-13','Love','18 + 22 = 40 → 4'],['1994-01-15','Money','11 + 20 = 31 → 4']],
  9:[['1990-01-07','E','7 + 1 + 19 = 27 → 9','7 + 1 + 19 + 9 = 36 → 9'],['1990-01-08','Love','21 + 6 = 27 → 9'],['1990-01-08','Money','3 + 6 = 9']],
  12:[['1990-01-13','E','13 + 1 + 19 = 33 → 6','13 + 1 + 19 + 6 = 39 → 12'],['1992-01-05','Love','18 + 21 = 39 → 12'],['1990-08-22','Money','9 + 3 = 12']],
@@ -10,6 +14,59 @@ export const positions={
  10:[['1990-01-03','E','3 + 1 + 19 = 23 → 5','3 + 1 + 19 + 5 = 28 → 10'],['1990-01-07','Love','18 + 10 = 28 → 10'],['1991-01-12','Money','5 + 5 = 10']]
 };
 const copy={
+ 3:[
+ 'Aprenda a calcular o arcano 3 no centro, no amor e no dinheiro. Veja o que A Imperatriz sugere sobre cuidar de alguém sem assumir todas as tarefas.',
+ 'O que A Imperatriz representa na matriz?',
+ 'O 3 convida a observar o que precisa de cuidado para crescer. Pense em quem ensina uma criança a preparar o lanche. Fazer tudo por ela é mais rápido hoje. Deixar os ingredientes ao alcance e mostrar como montar o sanduíche pode dar mais autonomia amanhã. Qual parte da tarefa já pode mudar de mãos?',
+ 'Como o 3 aparece no centro de quem nasceu no dia 4?',
+ 'A base vem da soma 24, que se reduz a 6. Ao incluir a base, o total chega a 30. Some 3 e 0 para encontrar o centro. O 4 continua à esquerda do mapa. Para explorar a diferença entre os dois, pense numa horta comunitária. O <a href="/pt-br/arcanos/4/">4, O Imperador</a>, ajuda a definir a escala. O 3 convida a reparar em qual muda precisa de sombra.',
+ 'Que tipo de ajuda a outra pessoa quer?',
+ 'No mapa do dia seguinte, o 3 sai do centro e aparece no coração. Imagine que alguém chega em casa após uma entrevista difícil. Antes de listar o que a pessoa poderia melhorar, experimente perguntar “Você quer que eu escute ou prefere ensaiar comigo a próxima entrevista?”. A resposta define o cuidado que faz sentido naquele momento.',
+ 'O trabalho que fica fora da conta',
+ 'Na linha 9 → 3 → 21, o ponto do dinheiro resulta da soma das pontas. Imagine uma encomenda de doces para uma festa. Além de cozinhar, alguém escolheu as embalagens, montou as caixas e escreveu os cartões. Cronometre uma caixa completa. O que muda na estimativa de tempo para vinte caixas?',
+ 'O arcano 3 significa gravidez?',
+ 'A data de nascimento não permite saber se alguém está grávida ou terá filhos. Nesta leitura, o tema do cuidado também pode se aplicar a um projeto, a uma amizade ou a uma habilidade que você está desenvolvendo.'
+ ],
+ 8:[
+ 'Entenda por que o arcano 8 é A Justiça nesta matriz. Confira três contas e veja como observar a divisão de tempo, responsabilidades e despesas.',
+ 'O 8 é A Justiça ou A Força?',
+ 'Na legenda da Matrix of Me, o 8 corresponde à Justiça e o <a href="/pt-br/arcanos/11/">11 à Força</a>. Se você encontrou os nomes em outra ordem, confira primeiro o número e a posição. Duas pessoas podem ter feito a mesma conta e consultado legendas diferentes.',
+ 'Por que manter o 22 na conta do centro?',
+ 'A primeira soma chega a 22. Aqui, só reduzimos valores acima de 22. Se você transformar 22 em 4 antes de calcular o centro, vai obter 26 e, por coincidência, também chegará a 8. Por isso, conferir apenas o resultado final pode esconder um erro. Veja se o ponto da base continua em 22.',
+ 'Uma divisão igual parece justa para os dois?',
+ 'Pense em um casal que alterna os dias de preparar o jantar. Uma pessoa escolhe o cardápio, percebe o que falta e passa no mercado todos os dias. A outra cozinha nas noites combinadas. Antes de trocar a escala, anotem quem cuida de cada etapa, desde planejar até guardar as sobras. Qual tarefa estava invisível para vocês?',
+ 'Três amigos e uma casa de praia',
+ 'Na linha 22 → 8 → 4, mantenha o 22 e some as duas pontas. Agora imagine que dois amigos passam três noites na casa e um terceiro passa apenas uma. Dividir o aluguel por pessoa ou por noite dá resultados diferentes. O que o grupo gostaria de combinar antes da reserva? A leitura ajuda a formular a pergunta. O acordo cabe a vocês.',
+ 'O 8 no dinheiro indica riqueza?',
+ 'O cálculo usa apenas uma data. Ele não informa renda nem patrimônio. Um uso prático do 8 é escolher uma despesa compartilhada e conferir se todos entenderam o critério usado para dividi-la.'
+ ],
+ 20:[
+ 'Confira o arcano 20 no centro, no amor e no dinheiro. Veja como calcular O Julgamento e diferenciar uma decisão que merece revisão de um ciclo que se repete.',
+ 'O que significa O Julgamento?',
+ 'Nesta leitura, o 20 é um convite a rever uma decisão com as informações disponíveis hoje. Imagine que você recusou um curso porque as aulas terminavam depois do último ônibus. Agora há uma turma de manhã. Antes de concluir que errou no passado, identifique o que mudou desde aquela escolha.',
+ 'Como chegar ao 20 sem reduzir a 2',
+ 'A base vale 10. Quando você a inclui na soma, o resultado é 20. Pare nesse ponto. Reduzir o 20 a 2 apagaria a diferença entre dois arcanos da <a href="/pt-br/arcanos/">lista de 1 a 22</a>. Para experimentar a leitura, faça duas colunas no papel. O que eu sabia quando decidi? O que descobri depois?',
+ 'Quando vale a pena rever um combinado?',
+ 'A linha é 15 → 20 → 5. O coração recebe o 20 sem precisar de redução. Pense em duas pessoas que combinaram se encontrar toda sexta. Uma delas começou a trabalhar aos sábados de manhã. Antes de interpretar uma saída mais cedo como desinteresse, perguntem qual horário ainda funciona para os dois.',
+ 'Dois números 10 e um resultado 20',
+ 'Na sequência 10 → 20 → 10, as duas pontas são iguais. Imagine que você renova todo ano o mesmo plano de internet. O <a href="/pt-br/arcanos/10/">10, A Roda da Fortuna</a>, chama a atenção para a renovação recorrente. O 20 propõe revisar a escolha. Quantas pessoas usam a conexão hoje, em comparação com o dia da contratação?',
+ 'O 20 no amor significa que alguém vai voltar?',
+ 'Uma data não prevê a decisão de outra pessoa. Se você está pensando em retomar uma conversa, tente nomear primeiro o que gostaria de esclarecer e o que faria se a outra pessoa preferisse manter distância.'
+ ],
+ 21:[
+ 'Saiba por que o 21 aparece abaixo do centro e como conferir O Mundo na cauda, no coração e no dinheiro. Veja um exemplo da sequência 21-4-10.',
+ 'O que O Mundo representa?',
+ 'O tema do 21 é a conclusão. Pense em quem termina de organizar um álbum de família no computador. As fotos estão em ordem, mas só uma pessoa sabe onde fica a pasta. Para quem organizou, o trabalho acabou. Para os parentes que querem ver as fotos, falta receber o acesso. Como você reconhece que algo está realmente pronto?',
+ 'É possível ter o arcano 21 no centro?',
+ 'Com a regra de soma de algarismos desta matriz pessoal, o centro não pode valer 21. No exemplo, o dia, o mês e o ano somam 28. A base vale 10 e o centro vem de 28 + 10 = 38 → 11. Selecione “Cauda 1” no mapa. É ali que o 21 aparece. Para continuar, faça 21 + 10 = 31 → 4 e termine na base 10. Confira a sequência 21-4-10 na <a href="/pt-br/cauda-carmica/">calculadora da cauda cármica</a>.',
+ 'O que ainda precisa ser combinado?',
+ 'Aqui o 21 fica entre o 15 e o 6. Um casal passou meses planejando uma mudança. As caixas já chegaram, mas uma pessoa ainda precisa devolver as chaves antigas e encerrar as contas do imóvel. Perguntem um ao outro o que ainda falta para que os dois considerem a mudança concluída.',
+ 'Quando um serviço termina?',
+ 'As pontas 9 e 12 formam o 21. Imagine uma fotógrafa que já entregou as imagens de um evento. O contrato também incluía um álbum e a seleção das fotos ainda está pendente. Uma lista com o item, a pessoa responsável e a data de entrega ajuda a identificar o que falta para fechar o trabalho.',
+ 'O Mundo no coração indica o fim de uma relação?',
+ 'O número não determina uma separação. Uma etapa pode terminar dentro de uma relação que continua. O <a href="/pt-br/arcanos/20/">20, O Julgamento</a>, ajuda a rever o acordo. O 21 ajuda a verificar se o que foi combinado já aconteceu.'
+ ],
+
  4:[
  'Veja como calcular o arcano 4 no centro, no coração e no dinheiro. O Imperador ajuda a pensar em quem define as regras e quando vale a pena revê-las.',
  'Quando uma regra facilita a vida?',
@@ -120,6 +177,9 @@ export function brazilGuides(names,route){
  const format=new Intl.DateTimeFormat('pt-BR',{timeZone:'UTC',dateStyle:'long'});
  return Object.entries(positions).map(([n,examples])=>{
   const [desc,heading,intro,center,cp,love,lp,money,mp,question,answer]=copy[n];
+  const year=examples[0][0].slice(0,4);
+  const total=Array.from(year,Number).reduce((a,b)=>a+b,0);
+  const yearSum=[...year].join(' + ')+' = '+total+(total>22?' → '+Array.from(String(total),Number).reduce((a,b)=>a+b,0):'');
   const worked=examples.map(([date,key,a,b])=>{
    const day=format.format(new Date(date));
    return '<div class="worked"><strong><time datetime="'+date+'">'+day+'</time></strong><p>'+
@@ -128,7 +188,7 @@ export function brazilGuides(names,route){
   return [route('/arcana-'+n+'/','pt-BR'),'Arcano '+n+' na Matriz do Destino · '+names[n-1],desc,heading,`
    <p>${intro}</p>
    <h2>${center}</h2>
-   <p>Teste a data abaixo na <a href="/pt-br/">calculadora da Matriz do Destino</a>. Janeiro vale 1 e o ano de 1990 dá 1 + 9 + 9 + 0 = 19. Some dia, mês e ano para achar a base. Depois inclua a base na soma.</p>
+   <p>Teste a data abaixo na <a href="/pt-br/">calculadora da Matriz do Destino</a>. Janeiro vale 1 e o ano de ${year} dá ${yearSum}. Some dia, mês e ano para achar a base. Depois inclua a base na soma.</p>
    ${worked[0]}<p>${cp}</p>
    <h2>Arcano ${n} na linha do amor</h2><h3>${love}</h3>
    <p>Na <a href="/pt-br/linha-do-amor/">linha do amor</a>, some os dois extremos para conferir o coração. Se o total passar de 22, some os algarismos.</p>

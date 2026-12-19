@@ -32,7 +32,7 @@ test('canonical page identities, shared publisher and localized calculator relat
       apps++;
     }
   }
-  assert.deepEqual([ids.size,langs.size,apps],[119,9,26]);
+  assert.deepEqual([ids.size,langs.size,apps],[123,9,26]);
 });
 test('reject duplicate markup and locale drift',()=>{
   const source=read('/');
