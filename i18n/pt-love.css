@@ -1,0 +1,11 @@
+.loveBox{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px)}
+.loveBox input{display:block;box-sizing:border-box;width:100%;font-size:18px;padding:13px;margin-top:10px}
+.loveBox button{min-height:44px}
+.loveBox #hint,.loveBox #math{font-size:15px;white-space:pre-line}
+.br #error{color:var(--hot)}
+.loveBox #line{margin-top:20px;border-top:1px solid var(--line)}
+.loveBox ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;list-style:none;gap:8px}
+.loveBox li{font-size:14px;text-align:center;color:var(--soft)}
+.loveBox li a{display:block;padding:12px 2px;color:var(--accent);font-size:16px;overflow-wrap:anywhere}
+.br details:target{border-left:3px solid var(--hot);padding-left:14px}
+@media(max-width:480px){.loveBox ol{grid-template-columns:1fr}.loveBox li{display:flex;align-items:center;justify-content:space-between}}

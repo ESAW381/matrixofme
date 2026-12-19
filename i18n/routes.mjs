@@ -115,4 +115,4 @@ export function createRoutes(translations = {}) {
   return Object.freeze({resolve, alternates, switchTo});
 }
 
-export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"}});
+export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/","/love-line/":"/pt-br/linha-do-amor/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"}});
