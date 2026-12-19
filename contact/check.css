@@ -1,0 +1,15 @@
+#local-check{padding:clamp(16px,3vw,30px);border-radius:18px;background:var(--paper);border:1px solid var(--line);margin:1.5rem 0;overflow-wrap:anywhere}
+#local-check[hidden],#local-check [hidden]{display:none}
+#local-check h2{margin:8px 0 12px}
+#local-check .badgeLocal{color:var(--hot);font:bold 12px/1.5 Arial,sans-serif;letter-spacing:.09em;text-transform:uppercase}
+#local-check .checkFields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:16px}
+#local-check label{font:600 15px/1.4 Arial,sans-serif;color:var(--ink);text-transform:none;letter-spacing:normal;display:block;min-width:0}
+#local-check select{display:block;border-radius:10px;border:1px solid var(--soft);width:100%;min-width:0;color:var(--ink);background:var(--bg);padding:8px;font:16px Arial,sans-serif;margin-top:6px}
+#local-check .checkResult{border-left:3px solid var(--hot);padding-left:16px;margin:20px 0}
+#local-check .checkResult p{margin:4px 0}
+#local-check #expected{font-size:24px;color:var(--hot)}
+#local-check pre{font:15px/1.6 system-ui;white-space:pre-wrap;background:var(--bg);color:var(--ink);padding:14px;border-radius:12px}
+#local-check button{font-weight:600;max-width:100%;margin:4px 6px 4px 0}
+#local-check button:disabled{opacity:.55;cursor:default}
+#local-check #save-note{background:var(--accent);color:var(--bg)}
+#local-check #saved:empty{margin:0}

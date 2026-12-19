@@ -1,3 +1,4 @@
+import {publisherFooter} from './publisher.mjs';
 import {preloadImports,calculatorNote,languagePicker,homeScripts} from './mobile.mjs';
 import {buildEditions} from './editions.mjs';
 import {controls as spanishControls} from './es-form.mjs';
@@ -61,6 +62,7 @@ for (const [path,html] of pages) {
   if(key==='/')output=calculatorNote(output,locale);
   if(path==='/')output=homeScripts(output);
   output=preloadImports(output);
+  output=publisherFooter(output,locale);
   if (output!==read(path)) writeFileSync(file(path),output);
 }
 writeFileSync('sitemap.xml',sitemap);
