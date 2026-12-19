@@ -1,3 +1,4 @@
+import {brazilGuides} from './brazil.mjs';
 import {readings,regional} from './readings.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {routes,english} from '../i18n/routes.mjs';
@@ -37,6 +38,8 @@ export function specialists(locale,copy,paths,brand,samples,symbols){
   const arc=routes.switchTo(es?'/arcana-15/':'/arcana-11/',locale);
   const sequence=routes.switchTo(es?'/karmic-tail/15-20-5/':'/karmic-tail/18-9-9/',locale);
   details.push(readings(locale,moon,paths[0],tail,url),...regional(es,arc,sequence,paths[0],tail,url,moon));
+  if(!es)details.push(...brazilGuides(names,routes.switchTo));
+  details.sort(([a],[b])=>a.localeCompare(b,'en',{numeric:true}));
   for(const [path,title,desc,heading,body] of details){
    const parent=path===sequence?tail:url;
    page(path,title,desc,'<nav class="nextPages"><a href="'+parent+'">'+(parent===tail?t.name:label)+' ↑</a></nav></div><article class="reference"><h2>'+heading+'</h2>'+body,false,true);
@@ -54,7 +57,11 @@ export function specialists(locale,copy,paths,brand,samples,symbols){
   if(!date)throw Error('Missing date for '+key+n);
   return '<p data-position="'+key+'"><strong>'+labels[key]+'</strong> · '+time(date)+'<br>'+question+'</p>';
  }
- const cards=examples.map(([center,heart],i)=>`<details id="a${i+1}"><summary>${i+1} · ${names[i]} — ${themes[i]}</summary>${position(samples.E[i+1]?'E':'A',i+1,center)}${position(samples.Love[i+1]?'Love':'B',i+1,heart)}<p><a href="#numbers">${ref.again} ↑</a></p></details>`).join('');
+ const readMore=n=>{
+  const detail=details.find(([path])=>path===url+n+'/');
+  return detail?'<p><a href="'+detail[0]+'">'+detail[1]+' →</a></p>':'';
+ };
+ const cards=examples.map(([center,heart],i)=>`<details id="a${i+1}"><summary>${i+1} · ${names[i]} — ${themes[i]}</summary>${position(samples.E[i+1]?'E':'A',i+1,center)}${position(samples.Love[i+1]?'Love':'B',i+1,heart)}${readMore(i+1)}<p><a href="#numbers">${ref.again} ↑</a></p></details>`).join('');
  page(url,ref.title,
  ref.desc,
  grid+'</div><article class="reference"><h2>'+ref.example+'</h2><p>'+

@@ -43,6 +43,9 @@ async function download(model,name,sample,status){
   status.textContent='Não foi possível gerar o PDF. Tente novamente ou use a opção de impressão do navegador.';
  } finally {status.removeAttribute('aria-busy')}
 }
+function arcanaGuide(n){
+ return [5,6,7,10,11,18].includes(n)?'<p><a href="/pt-br/arcanos/'+n+'/">Ler sobre o arcano '+n+' · '+symbols[n][0]+'</a></p>':'';
+}
 function draw(root,c){
  const svg=root.querySelector('svg'),note=root.querySelector('[data-note]');
  const controls=root.querySelector('[data-controls]');
@@ -51,7 +54,8 @@ function draw(root,c){
   const n=c.p[id];
   svg.innerHTML=chartArtwork(c.p,id);
   for(const b of controls.children)b.setAttribute('aria-pressed',String(b.dataset.point===id));
-  note.innerHTML='<h3>'+points[id]+' · '+title(n)+'</h3><p>'+contexts[id]+' '+symbols[n][2]+'</p><p>Cálculo: '+equation(c,id)+'</p><p><a href="/pt-br/arcanos/#a'+n+'">Comparar o centro e o coração · '+n+'</a></p>';
+  const guide=arcanaGuide(n);
+  note.innerHTML='<h3>'+points[id]+' · '+title(n)+'</h3><p>'+contexts[id]+' '+symbols[n][2]+'</p><p>Cálculo: '+equation(c,id)+'</p><p><a href="/pt-br/arcanos/#a'+n+'">Comparar o centro e o coração · '+n+'</a></p>'+guide;
  }
  controls.onclick=e=>{if(e.target.dataset.point)select(e.target.dataset.point)};
  svg.onclick=e=>{const node=e.target.closest('[data-id]');if(node){select(node.dataset.id);controls.querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
@@ -93,6 +97,10 @@ function mount(root){
    '<p>Use a numerologia para reflexão pessoal. A leitura não prevê o futuro nem determina o rumo de uma relação.</p>';
   if(!pairMode){
    draw(result,a);
+   for(const label of result.querySelectorAll('details strong')){
+    const key=label.textContent.startsWith('Coração · ')?'Love':label.textContent.startsWith('Dinheiro · ')?'Money':null;
+    if(key)label.parentElement.insertAdjacentHTML('afterend',arcanaGuide(a.p[key]));
+   }
    if(window.mountChartPaths){
     const walk=document.createElement('section');
     result.querySelector('details').before(walk);
