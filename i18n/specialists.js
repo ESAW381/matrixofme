@@ -30,6 +30,9 @@
   const steps=[t.one,t.two,t.three];
   output.innerHTML='<h2 tabindex="-1">'+t.name+' · '+values.join(' → ')+'</h2><p>'+explanation+'</p><ol>'+
    values.map((n,i)=>'<li><strong>'+steps[i]+'</strong> <a href="'+url+'#a'+n+'">'+n+' · '+prompts[n-1][0]+'</a><p>'+prompts[n-1][1]+'</p></li>').join('')+'</ol><p>'+t.disclaimer+'</p>';
+  const check=document.querySelector('#checks').content.querySelector('[data-code="'+values.join('-')+'"]').cloneNode(true);
+  check.hidden=false;
+  output.querySelector('ol').before(check);
   output.hidden=false;output.querySelector('h2').focus();
  }
  function calculate(){

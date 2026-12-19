@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {routes,english} from '../i18n/routes.mjs';
 
 const references=JSON.parse(readFileSync('i18n/editions/references.json','utf8'));
-export function specialists(locale,copy,paths,brand,symbols){
+export function specialists(locale,copy,paths,brand,samples,symbols){
  const ref=references[locale];if(!ref)return;
  const t=ref.tail;
  const [nav,end,names,themes,questions]=symbols
@@ -21,7 +21,7 @@ export function specialists(locale,copy,paths,brand,symbols){
   const content=`<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} | Matrix of Me</title><meta name="description" content="${desc}"><link rel="canonical" href="${canonical}">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website">
-<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/i18n/br.css"><link rel="stylesheet" href="/i18n/edition.css">
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/i18n/br.css"><link rel="stylesheet" href="/i18n/edition.css">
 <style>.digits{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:6px;margin:1em 0}.digits a{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:9px;color:var(--accent)}.digits a:hover,.digits a:focus{border-color:currentColor}.arcList details{scroll-margin-top:1rem}.edition .arcList summary{overflow-wrap:anywhere}.edition .arcList details:target{background:var(--paper)}@media print{.edition article.reference{display:block!important}.digits{display:none}}</style>
 <script type="application/ld+json">${JSON.stringify(meta)}</script>${tool?'<script src="/core.js" defer></script>':''}<script src="/i18n/specialists.js" defer></script></head>
 <body class="night br edition"><a class="skip" href="#main">${nav[4]}</a><header>${brand.replace('/pt-br/',paths[0])}<nav>${linksFor(path)}</nav></header><main id="main">
@@ -32,7 +32,15 @@ export function specialists(locale,copy,paths,brand,symbols){
  const examples=readFileSync('i18n/editions/'+locale+'-numbers.dat','utf8').trim().split(/\r?\n/).map(x=>x.split('|'));
  if(examples.length!==22||examples.some(row=>row.length!==2||row.some(t=>!t.trim()||/[<>&]/.test(t))))throw Error('Check number examples '+locale);
  const grid='<nav class="digits" id="numbers" aria-label="'+label+'">'+names.map((n,i)=>'<a href="#a'+(i+1)+'" aria-label="'+(i+1)+' · '+n+'">'+(i+1)+'</a>').join('')+'</nav>';
- const cards=examples.map(([center,heart],i)=>`<details id="a${i+1}"><summary>${i+1} · ${names[i]} — ${themes[i]}</summary><p><strong>${ref.center}</strong> · ${center}</p><p><strong>${ref.heart}</strong> · ${heart}</p><p><a href="#numbers">${ref.again} ↑</a></p></details>`).join('');
+ const formatter=new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'});
+ const time=date=>'<time datetime="'+date+'">'+formatter.format(new Date(date))+'</time>';
+ const labels={A:ref.day,B:ref.month,E:ref.center,Love:ref.heart};
+ function position(key,n,question){
+  const date=samples[key][n];
+  if(!date)throw Error('Missing date for '+key+n);
+  return '<p data-position="'+key+'"><strong>'+labels[key]+'</strong> · '+time(date)+'<br>'+question+'</p>';
+ }
+ const cards=examples.map(([center,heart],i)=>`<details id="a${i+1}"><summary>${i+1} · ${names[i]} — ${themes[i]}</summary>${position(samples.E[i+1]?'E':'A',i+1,center)}${position(samples.Love[i+1]?'Love':'B',i+1,heart)}<p><a href="#numbers">${ref.again} ↑</a></p></details>`).join('');
  page(url,ref.title,
  ref.desc,
  grid+'</div><article class="reference"><h2>'+ref.example+'</h2><p>'+
@@ -40,9 +48,13 @@ export function specialists(locale,copy,paths,brand,symbols){
  '</p><p>'+ref.note+' <a href="'+paths[0]+'">'+nav[0]+' →</a></p><h2>'+ref.heading+'</h2><div class="arcList">'+cards+'</div><h2>'+ref.faq+'</h2><p>'+ref.answer+'</p>');
  if(tail){
  const codes=english.filter(k=>k.startsWith('/karmic-tail/')).map(k=>k.split('/')[2]).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ const checks=codes.map(code=>{
+  const {date,center}=samples.tail[code], [first,second,base]=code.split('-');
+  return '<p hidden data-code="'+code+'"><strong>'+ref.exampleLabel+' · '+time(date)+'</strong><br>'+t.verify+'<br>'+t.center+' · '+center+' · '+t.base+' · '+base+'<br>'+center+' + '+base+' → '+first+'<br>'+first+' + '+base+' → '+second+'</p>';
+ }).join('');
  page(tail,t.title,t.desc,
  `<form id="tail" novalidate autocomplete="off"><label>${dateLabel}<input type="date" required></label><button disabled class="primary">${t.calculate}</button><button type="button" disabled id="demo">${demoLabel}</button><p>${t.orText}</p><label>${t.code}<input type="text" maxlength="24" placeholder="${locale==='es'?'21-4-10':'15-20-5'}"></label><button disabled id="check" type="button">${t.check}</button><button disabled type="reset">${resetLabel}</button><p role="alert"></p><small>${privacy}</small></form></div>
- <section id="localResult" hidden></section><article>${t.article}
+ <section id="localResult" hidden></section><template id="checks">${checks}</template><article>${t.article}
  <h2>${t.list}</h2><div id="codes" class="nextPages">${codes.map(c=>'<button type="button" disabled>'+c+'</button>').join(' ')}</div>
  <script type="application/json" id="prompts">${JSON.stringify({prompts:names.map((n,i)=>[n,questions[i]]),url,invalidDate,demo:locale==="es"?"1992-07-09":locale==="ru"?"2000-02-29":"1994-07-29",messages:{...t,article:undefined}})}</script>`,true);
  }

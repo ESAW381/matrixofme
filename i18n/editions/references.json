@@ -5,10 +5,10 @@
     "heart": "W punkcie serca",
     "again": "Wybierz inną liczbę",
     "title": "Matryca losu – znaczenie liczb od 1 do 22",
-    "desc": "Wybierz liczbę z wykresu. Sprawdź nazwę arkanu i porównaj dwa przykłady interpretacji tej samej liczby w centrum i w punkcie serca.",
+    "desc": "Wybierz arkan od 1 do 22. Porównaj dwie możliwe pozycje w matrycy losu i sprawdź obliczenia na przykładowych datach urodzenia.",
     "example": "Co zmienia położenie liczby 18?",
     "text": "W centrum Księżyc może przypominać o odróżnianiu faktów od domysłów. Jeśli zastanawiasz się nad zmianą pracy, wypisz warunki z oferty oddzielnie od swoich oczekiwań. Przy sercu zawęź pytanie do jednej rozmowy. Co dokładnie padło, a co dopowiadasz sobie po spotkaniu?",
-    "note": "Nie każda liczba może wystąpić w każdym miejscu. Poniższe przykłady pokazują sposób zadawania pytań. Jeśli nie znasz swojej liczby, zacznij od wykresu.",
+    "note": "W środku nie występują liczby 1, 2, 15, 17, 19 i 21. W punkcie serca nie ma 1 ani 2. W takich przypadkach pokazujemy dzień lub miesiąc. Wpisz datę z przykładu, aby sprawdzić pozycję.",
     "heading": "22 arkana i ich znaczenia",
     "faq": "Czy 22 trzeba skrócić do 4?",
     "answer": "Zostaw 22. W tej metodzie sumujemy cyfry dopiero po przekroczeniu 22. Dlatego 23 daje 5, a 22 pozostaje osobnym arkanem. W tym układzie 8 oznacza Sprawiedliwość, a 11 Siłę.",
@@ -35,8 +35,12 @@
       "first": "Pierwszy punkt",
       "second": "Drugi",
       "last": "Ostatni",
-      "article": "<h2>Gdzie jest ogon karmiczny w matrycy losu?</h2>\n <p>Znajdź środek wykresu i przesuń wzrok pionowo w dół. Zapisz trzy kolejne punkty, zaczynając od najbliższego środka. Sam środek pomiń. Jeśli masz już wydruk, wystarczy wpisać te liczby ze spacjami lub myślnikami.</p>\n <h2>Jak obliczyć ogon karmiczny z daty 29 lipca 1994 roku?</h2>\n <ol><li>Dzień daje 2 + 9 = 11, miesiąc to 7, rok daje 1 + 9 + 9 + 4 = 23 → 5. Sumuj cyfry tylko wtedy, gdy wynik przekracza 22.</li><li>Podstawa to 11 + 7 + 5 = 23 → 5. Środek to 11 + 7 + 5 + 5 = 28 → 10.</li><li>Pierwszy punkt to środek plus podstawa, czyli 10 + 5 = 15. Drugi to 15 + 5 = 20. Na końcu przepisz podstawę. Kod to 15 → 20 → 5.</li></ol>\n <h2>Co oznacza kod 15-20-5?</h2><p>Wyobraź sobie, że zawsze zgadzasz się na dodatkową pracę. Przy 15 zapytaj, z czego trudno ci zrezygnować. Może zależy ci na uznaniu? Przy 20 wróć do ostatniej decyzji i sprawdź jej koszt. Przy 5 nazwij zasadę, która za nią stała, na przykład przekonanie, że zawsze trzeba pomagać. Jak zmieni się odpowiedź, jeśli najpierw sprawdzisz swój kalendarz?</p>\n <h2>Czy kod 5-20-15 to błąd?</h2><p>Na wykresie czytanym od dołu możesz zobaczyć właśnie taki zapis. Sprawdź, który punkt jest najbliżej centrum. Kalkulator zaznacza odwrotną kolejność. Sam kod nie potwierdza daty urodzenia ani istnienia długu karmicznego.</p>\n "
-    }
+      "article": "<h2>Gdzie jest ogon karmiczny w matrycy losu?</h2>\n <p>Znajdź środek wykresu i przesuń wzrok pionowo w dół. Zapisz trzy kolejne punkty, zaczynając od najbliższego środka. Sam środek pomiń. Jeśli masz już wydruk, wystarczy wpisać te liczby ze spacjami lub myślnikami.</p>\n <h2>Jak obliczyć ogon karmiczny z daty 29 lipca 1994 roku?</h2>\n <ol><li>Dzień daje 2 + 9 = 11, miesiąc to 7, rok daje 1 + 9 + 9 + 4 = 23 → 5. Sumuj cyfry tylko wtedy, gdy wynik przekracza 22.</li><li>Podstawa to 11 + 7 + 5 = 23 → 5. Środek to 11 + 7 + 5 + 5 = 28 → 10.</li><li>Pierwszy punkt to środek plus podstawa, czyli 10 + 5 = 15. Drugi to 15 + 5 = 20. Na końcu przepisz podstawę. Kod to 15 → 20 → 5.</li></ol>\n <h2>Co oznacza kod 15-20-5?</h2><p>Wyobraź sobie, że zawsze zgadzasz się na dodatkową pracę. Przy 15 zapytaj, z czego trudno ci zrezygnować. Może zależy ci na uznaniu? Przy 20 wróć do ostatniej decyzji i sprawdź jej koszt. Przy 5 nazwij zasadę, która za nią stała, na przykład przekonanie, że zawsze trzeba pomagać. Jak zmieni się odpowiedź, jeśli najpierw sprawdzisz swój kalendarz?</p>\n <h2>Czy kod 5-20-15 to błąd?</h2><p>Na wykresie czytanym od dołu możesz zobaczyć właśnie taki zapis. Sprawdź, który punkt jest najbliżej centrum. Kalkulator zaznacza odwrotną kolejność. Sam kod nie potwierdza daty urodzenia ani istnienia długu karmicznego.</p>\n ",
+      "verify": "Sprawdź kod na tej dacie. Dodaj środek do podstawy, aby uzyskać pierwszy punkt. Dodaj podstawę jeszcze raz, aby znaleźć drugi."
+    },
+    "day": "Dzień",
+    "month": "Miesiąc",
+    "exampleLabel": "Przykład"
   },
   "tr": {
     "label": "Sayıların anlamları",
@@ -44,13 +48,16 @@
     "heart": "Kalp noktasında",
     "again": "Başka bir sayı seçin",
     "title": "Kader matrisi sayılarının anlamları (1–22)",
-    "desc": "Haritanızdaki sayıyı seçin. Her arkanın adını bulun ve aynı sayının merkezde ve kalp noktasında nasıl yorumlanabileceğini örneklerle karşılaştırın.",
+    "desc": "1 ile 22 arasında bir sayı seçin. Kader matrisinde bu sayının bulunabileceği iki konumu karşılaştırın ve örnek doğum tarihleriyle kontrol edin.",
     "example": "18 sayısının konumu neyi değiştirir?",
     "text": "Merkezdeki Ay için bir iş teklifini düşünün. Yazılı koşulları bir sütuna, beklentilerinizi diğerine ekleyin. Kalp noktasındaki Ay için aynı ayrımı son konuşmanıza uygulayın. Karşınızdaki kişi tam olarak ne söyledi? Siz hangi anlamı eklediniz?",
-    "note": "Her sayı her konumda çıkmaz. Aşağıdaki örnekler, konuma göre nasıl soru sorabileceğinizi gösterir. Sayınızı bilmiyorsanız önce haritanızı hesaplayın.",
+    "note": "Merkezde 1, 2, 15, 17, 19 ve 21 çıkmaz. Kalp noktasında 1 ve 2 çıkmaz. Bu durumlarda gün veya ay değerini gösteriyoruz. Konumu doğrulamak için örnek tarihi hesaplama aracına girin.",
     "heading": "22 arkan ve anlamları",
     "faq": "22 sayısı 4’e indirgenir mi?",
-    "answer": "22 olduğu gibi kalır. Yalnızca 22’yi aşan sonuçların rakamlarını toplarız. Örneğin 23 sayısı 5 olur. Bu sıralamada 8 Adalet, 11 Güç ve 22 Deli kartıdır."
+    "answer": "22 olduğu gibi kalır. Yalnızca 22’yi aşan sonuçların rakamlarını toplarız. Örneğin 23 sayısı 5 olur. Bu sıralamada 8 Adalet, 11 Güç ve 22 Deli kartıdır.",
+    "day": "Gün",
+    "month": "Ay",
+    "exampleLabel": "Örnek"
   },
   "it": {
     "label": "Significato dei numeri",
@@ -58,10 +65,10 @@
     "heart": "Nel punto del cuore",
     "again": "Scegli un altro numero",
     "title": "Matrice del destino – significato dei numeri da 1 a 22",
-    "desc": "Seleziona il numero che hai trovato nello schema. Per ogni arcano trovi il nome, il tema e due esempi per distinguere il centro dal punto del cuore.",
+    "desc": "Scegli un arcano da 1 a 22. Confronta due posizioni possibili nella matrice del destino e verifica ciascun esempio con una data di nascita.",
     "example": "Che cosa cambia quando il 7 si trova sul cuore?",
     "text": "Al centro, il Carro può suggerire di scegliere una direzione. Se vuoi cambiare lavoro, quale candidatura invierai per prima? Sul cuore, ripensa a un progetto a due. Chi ha scelto la meta e chi ha stabilito i tempi? La posizione cambia la domanda da fare.",
-    "note": "Gli esempi illustrano ruoli diversi. Alcuni numeri non si possono ottenere in tutte le posizioni. Se non conosci il tuo numero, parti dal calcolo.",
+    "note": "Al centro non puoi ottenere 1, 2, 15, 17, 19 o 21. Sul cuore sono esclusi 1 e 2. In questi casi usiamo il giorno o il mese. Inserisci la data di esempio per verificare la posizione.",
     "heading": "I 22 arcani e il loro significato",
     "faq": "Perché il 22 non si riduce a 4?",
     "answer": "Qui sommi le cifre soltanto quando superi 22. Il 23 diventa 5, mentre il 22 resta il Matto. In questo ordine la Giustizia è l’8 e la Forza è l’11.",
@@ -92,8 +99,12 @@
       "first": "Primo punto",
       "second": "Secondo",
       "last": "Ultimo",
-      "article": "<h2>Dove si trova la coda karmica?</h2><p>Parti dal centro del grafico e scendi in verticale. Salta il centro, annota il primo punto sotto di esso, poi il successivo e infine la base. Se hai già lo schema, separa le tre cifre o i tre numeri con spazi o trattini.</p>\n<h2>Come calcolare la coda karmica a mano</h2><ol><li>Per il 29 luglio 1994 il giorno dà 2 + 9 = 11. Il mese vale 7 e l’anno 1 + 9 + 9 + 4 = 23 → 5. Somma le cifre solo oltre 22.</li><li>La base vale 11 + 7 + 5 = 23 → 5. Per il centro aggiungi anche la base, quindi 23 + 5 = 28 → 10.</li><li>Somma centro e base per il primo numero, 10 + 5 = 15. Aggiungi di nuovo la base per il secondo, 15 + 5 = 20. Chiudi con la base stessa. Ottieni 15 → 20 → 5.</li></ol>\n<h2>Come interpretare il codice 15-20-5?</h2><p>Immagina di accettare sempre incarichi extra. Con il 15 individua cosa ti trattiene, per esempio il desiderio di approvazione. Con il 20 riesamina l’ultimo sì. Che cosa hai rimandato per rispettarlo? Con il 5 considera la regola che hai seguito. Potresti sostituire “devo sempre aiutare” con “controllo prima gli impegni”.</p>\n<h2>Perché sul mio foglio leggo 5-20-15?</h2><p>Se parti dalla base, leggi il codice al contrario. Verifica la posizione del 15 prima di confrontare due letture. Il codice non identifica una persona e non dimostra un debito dovuto a vite precedenti.</p>"
-    }
+      "article": "<h2>Dove si trova la coda karmica?</h2><p>Parti dal centro del grafico e scendi in verticale. Salta il centro, annota il primo punto sotto di esso, poi il successivo e infine la base. Se hai già lo schema, separa le tre cifre o i tre numeri con spazi o trattini.</p>\n<h2>Come calcolare la coda karmica a mano</h2><ol><li>Per il 29 luglio 1994 il giorno dà 2 + 9 = 11. Il mese vale 7 e l’anno 1 + 9 + 9 + 4 = 23 → 5. Somma le cifre solo oltre 22.</li><li>La base vale 11 + 7 + 5 = 23 → 5. Per il centro aggiungi anche la base, quindi 23 + 5 = 28 → 10.</li><li>Somma centro e base per il primo numero, 10 + 5 = 15. Aggiungi di nuovo la base per il secondo, 15 + 5 = 20. Chiudi con la base stessa. Ottieni 15 → 20 → 5.</li></ol>\n<h2>Come interpretare il codice 15-20-5?</h2><p>Immagina di accettare sempre incarichi extra. Con il 15 individua cosa ti trattiene, per esempio il desiderio di approvazione. Con il 20 riesamina l’ultimo sì. Che cosa hai rimandato per rispettarlo? Con il 5 considera la regola che hai seguito. Potresti sostituire “devo sempre aiutare” con “controllo prima gli impegni”.</p>\n<h2>Perché sul mio foglio leggo 5-20-15?</h2><p>Se parti dalla base, leggi il codice al contrario. Verifica la posizione del 15 prima di confrontare due letture. Il codice non identifica una persona e non dimostra un debito dovuto a vite precedenti.</p>",
+      "verify": "Puoi verificare il codice con questa data. Somma centro e base per il primo punto. Aggiungi ancora la base per trovare il secondo."
+    },
+    "day": "Giorno",
+    "month": "Mese",
+    "exampleLabel": "Esempio"
   },
   "ru": {
     "label": "Значения чисел",
@@ -101,10 +112,10 @@
     "heart": "В точке сердца",
     "again": "Выбрать другое число",
     "title": "Матрица судьбы — расшифровка 22 энергий и чисел",
-    "desc": "Выберите число на схеме. Для каждого аркана сравните два примера чтения одной и той же энергии в центре и в точке сердца.",
+    "desc": "Выберите аркан от 1 до 22. Сравните две возможные позиции в матрице судьбы и проверьте каждую на примере даты рождения.",
     "example": "Что означает 6 в матрице судьбы?",
     "text": "Шестой аркан, Влюблённые, связан с выбором. В центре можно взять вопрос о работе. Что для вас важнее при выборе между двумя предложениями — удобный график или возможность учиться? В точке сердца вспомните последнее совместное решение. Удалось ли обоим сказать, чего хочется?",
-    "note": "Энергией здесь называют символическую тему аркана. Примеры показывают разницу между позициями. Не каждое число может выпасть в каждой точке. Если вы ещё не знаете своё число, начните с расчёта.",
+    "note": "В центре не бывает чисел 1, 2, 15, 17, 19 и 21. В точке сердца исключены 1 и 2. В таких случаях мы показываем день или месяц. Введите дату из примера, чтобы проверить позицию.",
     "heading": "Значения 22 арканов по позициям",
     "faq": "Почему 22 не превращается в 4?",
     "answer": "Складывайте цифры, только если сумма больше 22. Поэтому 23 даёт 5, а 22 остаётся отдельным арканом. В этой системе 8 — Справедливость, 11 — Сила, 22 — Шут.",
@@ -135,8 +146,12 @@
       "first": "Первая точка",
       "second": "Вторая",
       "last": "Последняя",
-      "article": "<h2>Где находится кармический хвост в матрице судьбы?</h2><p>Найдите центр и двигайтесь строго вниз. Пропустите сам центр. Запишите две точки под ним и число в основании схемы. Для проверки готового кода разделите числа пробелами или дефисами.</p>\n<h2>Как рассчитать три числа вручную</h2><ol><li>Для 29 февраля 2000 года день даёт 2 + 9 = 11, месяц — 2, а год — 2 + 0 + 0 + 0 = 2. Складывайте цифры только при результате больше 22.</li><li>В основании получаем 11 + 2 + 2 = 15. Чтобы найти центр, прибавляем основание к исходной сумме. Получается 15 + 15 = 30 → 3.</li><li>Первая точка равна 3 + 15 = 18. Вторая даёт 18 + 15 = 33 → 6. В конце записываем основание. Код получается 18 → 6 → 15.</li></ol>\n<h2>Что означает кармический хвост 18-6-15?</h2><p>Допустим, вам предложили новую работу. Для 18 отделите известные условия от догадок о коллективе. Для 6 назовите критерий выбора между двумя предложениями. Для 15 спросите себя, за что вы держитесь на прежнем месте. Запишите один вопрос, который можно проверить на собеседовании.</p>\n<h2>Почему в другой записи стоит 15-6-18?</h2><p>Так получится, если начать у основания и идти вверх. Сверьте расположение точек, прежде чем сравнивать толкования. По коду нельзя установить дату рождения или доказать существование кармического долга.</p>"
-    }
+      "article": "<h2>Где находится кармический хвост в матрице судьбы?</h2><p>Найдите центр и двигайтесь строго вниз. Пропустите сам центр. Запишите две точки под ним и число в основании схемы. Для проверки готового кода разделите числа пробелами или дефисами.</p>\n<h2>Как рассчитать три числа вручную</h2><ol><li>Для 29 февраля 2000 года день даёт 2 + 9 = 11, месяц — 2, а год — 2 + 0 + 0 + 0 = 2. Складывайте цифры только при результате больше 22.</li><li>В основании получаем 11 + 2 + 2 = 15. Чтобы найти центр, прибавляем основание к исходной сумме. Получается 15 + 15 = 30 → 3.</li><li>Первая точка равна 3 + 15 = 18. Вторая даёт 18 + 15 = 33 → 6. В конце записываем основание. Код получается 18 → 6 → 15.</li></ol>\n<h2>Что означает кармический хвост 18-6-15?</h2><p>Допустим, вам предложили новую работу. Для 18 отделите известные условия от догадок о коллективе. Для 6 назовите критерий выбора между двумя предложениями. Для 15 спросите себя, за что вы держитесь на прежнем месте. Запишите один вопрос, который можно проверить на собеседовании.</p>\n<h2>Почему в другой записи стоит 15-6-18?</h2><p>Так получится, если начать у основания и идти вверх. Сверьте расположение точек, прежде чем сравнивать толкования. По коду нельзя установить дату рождения или доказать существование кармического долга.</p>",
+      "verify": "На этой дате можно проверить код. Для первой точки сложите центр и основание. Для второй ещё раз прибавьте основание."
+    },
+    "day": "День",
+    "month": "Месяц",
+    "exampleLabel": "Пример"
   },
   "de": {
     "label": "Zahlen deuten",
@@ -144,10 +159,10 @@
     "heart": "Am Herzpunkt",
     "again": "Andere Zahl wählen",
     "title": "Schicksalsmatrix – Bedeutung der Zahlen 1 bis 22",
-    "desc": "Wähle eine Zahl aus deiner Schicksalsmatrix. Zu jedem der 22 Arkana findest du ein Beispiel für die Mitte und eines für den Herzpunkt.",
+    "desc": "Wähle eine Zahl von 1 bis 22. Prüfe an zwei Beispieldaten, wo sie in der Schicksalsmatrix vorkommt und wie sich die Frage je nach Position ändert.",
     "example": "Was bedeutet die 10 in der Schicksalsmatrix?",
     "text": "Das Rad des Schicksals steht hier für wiederkehrende Muster. In der Mitte kannst du auf deinen Tagesablauf schauen. Was passiert kurz bevor du eine Aufgabe aufschiebst? Am Herzpunkt geht es um das Miteinander. Wie beginnt eine Diskussion, die ihr schon oft geführt habt?",
-    "note": "Die Beispiele zeigen, wie die Position die Frage verändert. Rechnerisch kommt nicht jede Zahl an jeder Stelle vor. Wenn du deine Zahl noch nicht kennst, beginne mit dem Geburtsdatum.",
+    "note": "In der Mitte sind 1, 2, 15, 17, 19 und 21 ausgeschlossen. Am Herzpunkt sind 1 und 2 ausgeschlossen. Dafür zeigen wir den Tag oder den Monat. Prüfe die Beispieldaten im Rechner.",
     "heading": "Die 22 Arkana der Schicksalsmatrix",
     "faq": "Warum bleibt die 22 stehen?",
     "answer": "Bei dieser Methode bildest du erst über 22 die Quersumme. Aus 23 wird 5, die 22 steht für den Narren. Die Gerechtigkeit trägt hier die 8, die Kraft die 11.",
@@ -178,8 +193,12 @@
       "first": "Erster Punkt",
       "second": "Zweiter Punkt",
       "last": "Letzter Punkt",
-      "article": "<h2>Wo liegt der karmische Schweif?</h2><p>In manchen Anleitungen heißt er auch „karmischer Schwanz“ oder „Karmic Tail“. Starte in der Mitte des Diagramms und gehe senkrecht nach unten. Überspringe die Mitte selbst. Notiere die beiden Punkte darunter und zum Schluss die Zahl an der Basis. Trenne die drei Zahlen mit Leerzeichen oder Bindestrichen.</p>\n<h2>So prüfst du die Rechnung für den 29. Juli 1994</h2><ol><li>Der Tag ergibt 2 + 9 = 11, der Monat 7 und das Jahr 1 + 9 + 9 + 4 = 23 → 5. Bilde die Quersumme nur bei Werten über 22.</li><li>Für die Basis erhältst du 11 + 7 + 5 = 23 → 5. Für die Mitte zählst du die Basis zur ursprünglichen Summe dazu. Aus 23 + 5 = 28 wird 10.</li><li>Addiere Mitte und Basis. Der erste Punkt ist 10 + 5 = 15. Addiere erneut die Basis für den zweiten Punkt, also 15 + 5 = 20. Die Basis selbst ist der letzte Punkt. So entsteht 15-20-5.</li></ol>\n<h2>Was lässt sich mit 15-20-5 anfangen?</h2><p>Stell dir vor, du übernimmst oft kurzfristig eine zusätzliche Schicht. Frag dich bei der 15, was dir eine Absage schwer macht. Schau bei der 20 auf deine letzte Zusage zurück. Welchen eigenen Plan hast du dafür aufgegeben? Bei der 5 geht es um die Regel dahinter. Statt immer sofort einzuspringen, könntest du zuerst deinen Kalender prüfen.</p>\n<h2>Warum steht auf meinem Blatt 5-20-15?</h2><p>Wenn du unten beginnst, kehrt sich die Reihenfolge um. Prüfe, welcher Punkt der Mitte am nächsten liegt. Der Code allein belegt weder ein bestimmtes Geburtsdatum noch eine Schuld aus einem früheren Leben.</p>"
-    }
+      "article": "<h2>Wo liegt der karmische Schweif?</h2><p>In manchen Anleitungen heißt er auch „karmischer Schwanz“ oder „Karmic Tail“. Starte in der Mitte des Diagramms und gehe senkrecht nach unten. Überspringe die Mitte selbst. Notiere die beiden Punkte darunter und zum Schluss die Zahl an der Basis. Trenne die drei Zahlen mit Leerzeichen oder Bindestrichen.</p>\n<h2>So prüfst du die Rechnung für den 29. Juli 1994</h2><ol><li>Der Tag ergibt 2 + 9 = 11, der Monat 7 und das Jahr 1 + 9 + 9 + 4 = 23 → 5. Bilde die Quersumme nur bei Werten über 22.</li><li>Für die Basis erhältst du 11 + 7 + 5 = 23 → 5. Für die Mitte zählst du die Basis zur ursprünglichen Summe dazu. Aus 23 + 5 = 28 wird 10.</li><li>Addiere Mitte und Basis. Der erste Punkt ist 10 + 5 = 15. Addiere erneut die Basis für den zweiten Punkt, also 15 + 5 = 20. Die Basis selbst ist der letzte Punkt. So entsteht 15-20-5.</li></ol>\n<h2>Was lässt sich mit 15-20-5 anfangen?</h2><p>Stell dir vor, du übernimmst oft kurzfristig eine zusätzliche Schicht. Frag dich bei der 15, was dir eine Absage schwer macht. Schau bei der 20 auf deine letzte Zusage zurück. Welchen eigenen Plan hast du dafür aufgegeben? Bei der 5 geht es um die Regel dahinter. Statt immer sofort einzuspringen, könntest du zuerst deinen Kalender prüfen.</p>\n<h2>Warum steht auf meinem Blatt 5-20-15?</h2><p>Wenn du unten beginnst, kehrt sich die Reihenfolge um. Prüfe, welcher Punkt der Mitte am nächsten liegt. Der Code allein belegt weder ein bestimmtes Geburtsdatum noch eine Schuld aus einem früheren Leben.</p>",
+      "verify": "Mit diesem Datum kannst du den Code prüfen. Addiere Mitte und Basis für den ersten Punkt. Zähle die Basis für den zweiten Punkt noch einmal dazu."
+    },
+    "day": "Tag",
+    "month": "Monat",
+    "exampleLabel": "Beispiel"
   },
   "fr": {
     "label": "Sens des nombres",
@@ -187,10 +206,10 @@
     "heart": "Au point du cœur",
     "again": "Choisir un autre nombre",
     "title": "Matrice du destin – signification des nombres de 1 à 22",
-    "desc": "Sélectionnez un nombre de votre schéma. Pour chacun des 22 arcanes, comparez un exemple au centre de la matrice et un autre au point du cœur.",
+    "desc": "Choisissez un arcane de 1 à 22. Comparez deux positions possibles dans la matrice du destin et vérifiez chaque exemple avec une date de naissance.",
     "example": "Que signifie le 7 dans la matrice du destin ?",
     "text": "Le Chariot évoque la direction que l’on prend. Au centre, pensez à un changement de métier. Quelle première démarche pourriez-vous faire demain ? Sur la ligne de l’amour, au point du cœur, repensez à votre dernier projet à deux. Qui a fixé le cap et qui a choisi le rythme ?",
-    "note": "Les exemples montrent comment adapter une question à la position du nombre. Le calcul ne permet pas d’obtenir tous les nombres à chaque emplacement. Pour trouver le vôtre, commencez par votre date de naissance.",
+    "note": "Le centre ne peut pas valoir 1, 2, 15, 17, 19 ou 21. Au cœur, le 1 et le 2 sont impossibles. Nous utilisons alors le jour ou le mois. Saisissez la date proposée pour vérifier la position.",
     "heading": "Les 22 énergies et leurs arcanes",
     "faq": "Pourquoi le 22 ne devient-il pas 4 ?",
     "answer": "Dans cette méthode, on additionne les chiffres seulement au-delà de 22. Le 23 devient donc 5 et le 22 reste le Mat. La Justice porte le numéro 8 et la Force le 11. Le mot « énergie » désigne ici un thème symbolique.",
@@ -221,8 +240,12 @@
       "first": "Premier point",
       "second": "Deuxième point",
       "last": "Dernier point",
-      "article": "<h2>Où trouver la queue karmique sur la matrice du destin ?</h2><p>Repérez le centre du dessin et descendez à la verticale. Laissez le centre de côté. Relevez les deux points suivants, puis le nombre tout en bas. Si vous avez déjà votre schéma, séparez les trois nombres par des espaces ou des traits d’union.</p>\n<h2>Exemple de calcul pour le 29 juillet 1994</h2><ol><li>Le jour donne 2 + 9 = 11, juillet vaut 7 et l’année donne 1 + 9 + 9 + 4 = 23 → 5. Additionnez les chiffres seulement si le nombre dépasse 22.</li><li>À la base, vous obtenez 11 + 7 + 5 = 23 → 5. Pour le centre, ajoutez la base à la somme initiale. Le calcul donne 23 + 5 = 28 → 10.</li><li>Le premier point vaut 10 + 5 = 15. Ajoutez encore la base pour le deuxième, soit 15 + 5 = 20. Recopiez enfin la base. Vous obtenez 15-20-5.</li></ol>\n<h2>Comment interpréter le code 15-20-5 ?</h2><p>Imaginez que vous organisiez chaque repas de famille. Avec le 15, demandez-vous ce qui vous retient de déléguer. Avec le 20, revenez sur le dernier repas. De quoi auriez-vous aimé profiter davantage ? Avec le 5, examinez la tradition selon laquelle la même personne reçoit tout le monde. Pour la prochaine fois, proposez que chacun apporte un plat.</p>\n<h2>Pourquoi mon schéma indique-t-il 5-20-15 ?</h2><p>En partant du bas, vous lisez les points dans l’autre sens. Vérifiez lequel se trouve juste sous le centre. Un code seul ne permet ni de retrouver une date de naissance unique ni de prouver une dette liée à une vie antérieure.</p>"
-    }
+      "article": "<h2>Où trouver la queue karmique sur la matrice du destin ?</h2><p>Repérez le centre du dessin et descendez à la verticale. Laissez le centre de côté. Relevez les deux points suivants, puis le nombre tout en bas. Si vous avez déjà votre schéma, séparez les trois nombres par des espaces ou des traits d’union.</p>\n<h2>Exemple de calcul pour le 29 juillet 1994</h2><ol><li>Le jour donne 2 + 9 = 11, juillet vaut 7 et l’année donne 1 + 9 + 9 + 4 = 23 → 5. Additionnez les chiffres seulement si le nombre dépasse 22.</li><li>À la base, vous obtenez 11 + 7 + 5 = 23 → 5. Pour le centre, ajoutez la base à la somme initiale. Le calcul donne 23 + 5 = 28 → 10.</li><li>Le premier point vaut 10 + 5 = 15. Ajoutez encore la base pour le deuxième, soit 15 + 5 = 20. Recopiez enfin la base. Vous obtenez 15-20-5.</li></ol>\n<h2>Comment interpréter le code 15-20-5 ?</h2><p>Imaginez que vous organisiez chaque repas de famille. Avec le 15, demandez-vous ce qui vous retient de déléguer. Avec le 20, revenez sur le dernier repas. De quoi auriez-vous aimé profiter davantage ? Avec le 5, examinez la tradition selon laquelle la même personne reçoit tout le monde. Pour la prochaine fois, proposez que chacun apporte un plat.</p>\n<h2>Pourquoi mon schéma indique-t-il 5-20-15 ?</h2><p>En partant du bas, vous lisez les points dans l’autre sens. Vérifiez lequel se trouve juste sous le centre. Un code seul ne permet ni de retrouver une date de naissance unique ni de prouver une dette liée à une vie antérieure.</p>",
+      "verify": "Vérifiez le code avec cette date. Additionnez le centre et la base pour le premier point. Ajoutez encore la base pour obtenir le deuxième."
+    },
+    "day": "Jour",
+    "month": "Mois",
+    "exampleLabel": "Exemple"
   },
   "es": {
     "label": "Arcanos",
@@ -230,10 +253,10 @@
     "heart": "En el corazón",
     "again": "Elegir otro número",
     "title": "Los 22 arcanos de la matriz del destino y su significado",
-    "desc": "Selecciona un número del 1 al 22 para ver el nombre del arcano y dos ejemplos de interpretación según su posición en la matriz.",
+    "desc": "Selecciona un arcano del 1 al 22 para ver dos posiciones posibles, fechas de ejemplo y preguntas para interpretar tu matriz.",
     "example": "¿Qué significa el 11 cuando aparece dos veces?",
     "text": "En la matriz del 9 de julio de 1992, el 11 aparece en el centro y en el corazón. En el centro, La Fuerza invita a revisar cuánto esfuerzo puedes sostener. En el corazón, piensa en la última discusión. ¿En qué momento te ayudó hacer una pausa antes de contestar? La repetición permite comparar dos situaciones sin duplicar el peso del número.",
-    "note": "Los ejemplos muestran cómo adaptar la pregunta a cada lugar. El cálculo no permite que todos los números aparezcan en todas las posiciones. Si aún no conoces el tuyo, usa tu fecha de nacimiento.",
+    "note": "El centro nunca da 1, 2, 15, 17, 19 ni 21. El corazón tampoco admite 1 ni 2. En esos casos usamos el día o el mes. Introduce la fecha de ejemplo en la calculadora para comprobar la posición.",
     "heading": "Significado de los números del 1 al 22",
     "faq": "¿Por qué el 22 no se reduce a 4?",
     "answer": "Aquí solo sumamos las cifras cuando el total supera 22. Por eso 23 se convierte en 5 y 22 conserva su lugar como El Loco. La Justicia ocupa el 8 y La Fuerza el 11.",
@@ -260,7 +283,8 @@
       "first": "Primer punto",
       "second": "Segundo punto",
       "last": "Último punto",
-      "article": "<h2>¿Dónde está la cola kármica en la matriz del destino?</h2><p>Busca el centro del dibujo y baja en línea recta. Deja fuera el centro. Anota los dos puntos que están debajo y termina con el número de la base. Si tienes el gráfico en papel, separa los tres números con espacios o guiones.</p>\n<h2>Cómo calcular la cola kármica del 9 de julio de 1992</h2><ol><li>El día vale 9 y el mes 7. El año da 1 + 9 + 9 + 2 = 21. Conserva el 21 porque solo sumamos las cifras de un resultado cuando supera 22.</li><li>Para la base suma 9 + 7 + 21 = 37 → 10. Para el centro suma la base al total original. Obtienes 37 + 10 = 47 → 11.</li><li>El primer punto es 11 + 10 = 21. El segundo es 21 + 10 = 31 → 4. Copia la base al final. El resultado es 21-4-10.</li></ol>\n<h2>¿Cómo interpretar el código 21-4-10?</h2><p>Imagina que cada mes vuelves a abrir un proyecto que parecía terminado. Con el 21, define qué significa darlo por cerrado. Con el 4, piensa en una regla concreta, como acordar de antemano cuántas revisiones incluye la entrega. Con el 10, busca el momento en que vuelve a empezar el ciclo. ¿Suele llegar una petición nueva después de la última revisión?</p>\n<h2>¿Por qué en mi gráfico aparece 10-4-21?</h2><p>Si empiezas en la base y subes, lees el mismo recorrido al revés. Comprueba cuál de los extremos está más cerca del centro. El código por sí solo no identifica una fecha de nacimiento ni demuestra una deuda de otra vida.</p>"
+      "article": "<h2>¿Dónde está la cola kármica en la matriz del destino?</h2><p>Busca el centro del dibujo y baja en línea recta. Deja fuera el centro. Anota los dos puntos que están debajo y termina con el número de la base. Si tienes el gráfico en papel, separa los tres números con espacios o guiones.</p>\n<h2>Cómo calcular la cola kármica del 9 de julio de 1992</h2><ol><li>El día vale 9 y el mes 7. El año da 1 + 9 + 9 + 2 = 21. Conserva el 21 porque solo sumamos las cifras de un resultado cuando supera 22.</li><li>Para la base suma 9 + 7 + 21 = 37 → 10. Para el centro suma la base al total original. Obtienes 37 + 10 = 47 → 11.</li><li>El primer punto es 11 + 10 = 21. El segundo es 21 + 10 = 31 → 4. Copia la base al final. El resultado es 21-4-10.</li></ol>\n<h2>¿Cómo interpretar el código 21-4-10?</h2><p>Imagina que cada mes vuelves a abrir un proyecto que parecía terminado. Con el 21, define qué significa darlo por cerrado. Con el 4, piensa en una regla concreta, como acordar de antemano cuántas revisiones incluye la entrega. Con el 10, busca el momento en que vuelve a empezar el ciclo. ¿Suele llegar una petición nueva después de la última revisión?</p>\n<h2>¿Por qué en mi gráfico aparece 10-4-21?</h2><p>Si empiezas en la base y subes, lees el mismo recorrido al revés. Comprueba cuál de los extremos está más cerca del centro. El código por sí solo no identifica una fecha de nacimiento ni demuestra una deuda de otra vida.</p>",
+      "verify": "Prueba esta fecha para comprobar el código. Suma el centro y la base para obtener el primer punto. Vuelve a sumar la base para el segundo."
     },
     "nav": [
       "Calculadora",
@@ -276,7 +300,10 @@
       "Escribe una fecha válida que no sea futura.",
       "La fecha se queda en tu dispositivo."
     ],
-    "end": "La numerología es una práctica simbólica. No predice el futuro ni determina el rumbo de una relación."
+    "end": "La numerología es una práctica simbólica. No predice el futuro ni determina el rumbo de una relación.",
+    "day": "Día",
+    "month": "Mes",
+    "exampleLabel": "Ejemplo"
   },
   "pt-BR": {
     "label": "Arcanos",
@@ -284,10 +311,10 @@
     "heart": "No ponto do coração",
     "again": "Escolher outro número",
     "title": "Os 22 arcanos da Matriz do Destino e seus significados",
-    "desc": "Escolha um número de 1 a 22 e compare dois exemplos de leitura do mesmo arcano no centro da matriz e no ponto do coração.",
+    "desc": "Escolha um dos 22 arcanos da Matriz do Destino e confira duas posições possíveis, com datas de exemplo e perguntas para cada leitura.",
     "example": "O que significa o arcano 18 na Matriz do Destino?",
     "text": "A Lua convida a separar fatos de suposições. No centro, pense em uma proposta de trabalho. Quais condições estão por escrito? No coração, como no exemplo de 29 de julho de 1994, lembre de uma conversa recente. O que a pessoa disse e o que você deduziu pelo tom da mensagem?",
-    "note": "Os exemplos mostram como a posição muda a pergunta. Nem todo número pode aparecer em todas as posições pelo método de cálculo. Se você ainda não conhece seu número, comece pela data de nascimento.",
+    "note": "O centro nunca dá 1, 2, 15, 17, 19 ou 21. O coração também não admite 1 ou 2. Nesses casos usamos o dia ou o mês. Digite a data de exemplo na calculadora para conferir a posição.",
     "heading": "Significado dos arcanos de 1 a 22",
     "faq": "Por que o arcano 22 não vira 4?",
     "answer": "Somamos os algarismos apenas quando o resultado passa de 22. Assim, 23 vira 5 e 22 continua sendo O Louco. Nesta sequência, A Justiça é o 8 e A Força é o 11.",
@@ -314,7 +341,8 @@
       "first": "Primeiro ponto",
       "second": "Segundo ponto",
       "last": "Último ponto",
-      "article": "<h2>Onde fica a cauda cármica no mapa?</h2><p>Localize o centro da matriz e siga a linha vertical para baixo. Pule o próprio centro. Anote os dois pontos seguintes e, por último, o número da base. Se já tiver o desenho, separe os números com espaços ou hífens.</p>\n<h2>Como fazer a conta para 29 de julho de 1994</h2><ol><li>O dia dá 2 + 9 = 11, o mês vale 7 e o ano dá 1 + 9 + 9 + 4 = 23 → 5. Some os algarismos só quando o resultado passar de 22.</li><li>Na base, 11 + 7 + 5 = 23 → 5. Para calcular o centro, acrescente a base à soma original. Assim, 23 + 5 = 28 → 10.</li><li>O primeiro ponto é 10 + 5 = 15. O segundo é 15 + 5 = 20. Repita a base no final. A sequência fica 15-20-5.</li></ol>\n<h2>O que significa a cauda cármica 15-20-5?</h2><p>Imagine que toda reunião de família acaba sob sua responsabilidade. Com o 15, pense no que dificulta pedir ajuda. Com o 20, reveja o último encontro. De que parte você deixou de aproveitar por estar organizando tudo? Com o 5, examine a regra de que uma pessoa precisa cuidar de cada detalhe. No próximo almoço, experimente dividir as tarefas antes de fazer as compras.</p>\n<h2>Por que encontrei 5-20-15 no meu desenho?</h2><p>Se você começa pela base, a sequência aparece ao contrário. Veja qual ponto fica mais perto do centro antes de comparar dois resultados. Um código sozinho não revela uma data de nascimento única nem comprova uma dívida de outra vida.</p>"
+      "article": "<h2>Onde fica a cauda cármica no mapa?</h2><p>Localize o centro da matriz e siga a linha vertical para baixo. Pule o próprio centro. Anote os dois pontos seguintes e, por último, o número da base. Se já tiver o desenho, separe os números com espaços ou hífens.</p>\n<h2>Como fazer a conta para 29 de julho de 1994</h2><ol><li>O dia dá 2 + 9 = 11, o mês vale 7 e o ano dá 1 + 9 + 9 + 4 = 23 → 5. Some os algarismos só quando o resultado passar de 22.</li><li>Na base, 11 + 7 + 5 = 23 → 5. Para calcular o centro, acrescente a base à soma original. Assim, 23 + 5 = 28 → 10.</li><li>O primeiro ponto é 10 + 5 = 15. O segundo é 15 + 5 = 20. Repita a base no final. A sequência fica 15-20-5.</li></ol>\n<h2>O que significa a cauda cármica 15-20-5?</h2><p>Imagine que toda reunião de família acaba sob sua responsabilidade. Com o 15, pense no que dificulta pedir ajuda. Com o 20, reveja o último encontro. De que parte você deixou de aproveitar por estar organizando tudo? Com o 5, examine a regra de que uma pessoa precisa cuidar de cada detalhe. No próximo almoço, experimente dividir as tarefas antes de fazer as compras.</p>\n<h2>Por que encontrei 5-20-15 no meu desenho?</h2><p>Se você começa pela base, a sequência aparece ao contrário. Veja qual ponto fica mais perto do centro antes de comparar dois resultados. Um código sozinho não revela uma data de nascimento única nem comprova uma dívida de outra vida.</p>",
+      "verify": "Teste uma data que gera esse código. Some o centro e a base para achar o primeiro ponto. Some a base de novo para achar o segundo."
     },
     "nav": [
       "Calculadora",
@@ -330,6 +358,9 @@
       "Informe uma data válida que não esteja no futuro.",
       "A data fica neste dispositivo."
     ],
-    "end": "Use a numerologia para reflexão pessoal. A leitura não prevê o futuro nem determina o rumo de uma relação."
+    "end": "Use a numerologia para reflexão pessoal. A leitura não prevê o futuro nem determina o rumo de uma relação.",
+    "day": "Dia",
+    "month": "Mês",
+    "exampleLabel": "Exemplo"
   }
 }

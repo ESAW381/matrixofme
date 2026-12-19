@@ -8,10 +8,18 @@ import {specialists} from './specialists.mjs';
 export function buildEditions(){
  const {chart,reduce}=runInNewContext(readFileSync('core.js','utf8')+';({chart,reduce})',{document:{getElementById:()=>null}});
  const sample=chart('1994-07-29'),other=chart('2000-02-29');
+ // Find reproducible dates for each number and code using the production formula.
+ const samples={A:{},B:{},E:{},Love:{},tail:{}};
+ for(let year=1999;year>=1994;year--)for(let month=1;month<=12;month++)for(let day=1;day<=22;day++){
+  const date=new Date(Date.UTC(year,month-1,day)).toISOString().slice(0,10);
+  const result=chart(date);
+  for(const k of ['A','B','E','Love'])samples[k][result.p[k]]??=date;
+  samples.tail[result.tail.join('-')]??={date,center:result.p.E};
+ }
  const brand=readFileSync('pt-br/index.html','utf8').match(/<a class=brand.*?<\/a>/)[0];
  for(const [locale,symbols] of [['es',es],['pt-BR',br]]){
   const paths=['/','/how-to-read/','/compatibility/'].map(key=>routes.switchTo(key,locale));
-  specialists(locale,null,paths,brand,symbols.slice(1));
+  specialists(locale,null,paths,brand,samples,symbols.slice(1));
  }
  for(const locale of ['it','pl','ru','fr','de','tr']){
   const copy=readFileSync('i18n/editions/'+locale+'.txt','utf8').trim().split(/\r?\n/).map(x=>x.split('|'));
@@ -20,7 +28,7 @@ export function buildEditions(){
   });
   const [[g,c],nav,titles,leads,u,l,h,r,p,end,names,questions,extra,,themes,lesson]=copy;
   const paths=['/'+locale+'/','/'+locale+'/'+g+'/','/'+locale+'/'+c+'/'];
-  const reference=specialists(locale,copy,paths,brand);
+  const reference=specialists(locale,copy,paths,brand,samples);
   const view=matrixView(copy,reference?.url || paths[1]);
   const [date,second]=['1994-07-29','2000-02-29'].map(d=>new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(d)));
   const example='<div class="matrixSplit">'+view.diagram(sample)+view.personal(sample)+'</div>';
