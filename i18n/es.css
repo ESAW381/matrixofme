@@ -1,0 +1,12 @@
+.esGrid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px}
+.esGrid svg,#blank svg{width:100%;display:block;margin:auto}
+.br #ficha input{display:block;width:100%;margin:8px 0 16px}
+.br #zonas button,.br #printGuide{color:var(--ink);background:var(--paper);padding:10px;border:1px solid var(--accent);border-radius:20px;cursor:pointer;min-height:44px}
+.br #zonas [aria-pressed=true]{color:var(--bg);background:var(--hot)}
+.br #zonas{grid-template-columns:1fr 1fr}
+.br #zonas button{font-size:15px;white-space:normal;height:auto}
+.br article details{padding:12px 0;border-bottom:1px solid var(--line)}
+.br article summary{cursor:pointer;color:var(--accent)}
+.br [data-result] h2{overflow-wrap:anywhere}
+@media(max-width:760px){.esGrid{grid-template-columns:1fr}}
+@media print{#zonas,#printGuide{display:none}#ficha{break-before:page}svg g[fill]{fill:#15152b}}

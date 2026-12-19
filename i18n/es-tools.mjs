@@ -1,0 +1,128 @@
+import {symbols,points,contexts,workbook,formatDateInput,parseDate,personal,comparison,title,equation} from './es-results.mjs';
+
+
+// core.js is the same classic script used by the English calculators.
+const math=window;
+function chartArtwork(p,k){
+ const pos=math.layout(),ring='AFBGCHDI'
+ let svg=''
+ for(let l of ['ABCDA','FGHIF','AC','BD','FH','GI'])svg+='<polyline points="'+[...l].map(x=>pos[x].join(',')).join(' ')+'" stroke="#a29acb" stroke-width="2.5" fill="none"/>'
+ svg+='<path d="M500 500V900" stroke="var(--hot)" stroke-width="6"/>'
+ for(let id of [...ring,'E','D1','D2']){
+ let [x,y]=pos[id],active=k===id,tail=['D','D1','D2'].includes(id),main='ABCDE'.includes(id),r=id==='E'?72:tail?46:main?56:48
+ // Space the three tail labels evenly in the interactive diagram.
+ if(id==='D1')y=790
+ if(id==='D2')y=680
+ let color=active||tail?'var(--hot)':'var(--accent)'
+ svg+='<g data-id="'+id+'" transform="translate('+x+' '+y+')">'+(active?'<circle r="'+(r+7)+'" stroke="'+color+'" fill="none" stroke-width="3"/>':'')+'<circle r="'+r+'" fill="'+(active||main&&!tail?color:'var(--paper)')+'" stroke="'+color+'" stroke-width="3"/><text text-anchor="middle" dy=".34em" font-size="'+(id==='E'?70:main&&!tail?53:46)+'" fill="'+(active||main&&!tail?'var(--bg)':color)+'">'+p[id]+'</text></g>'
+ }
+ return svg
+}
+
+
+async function download(model,name,sample,status){
+ if(status.getAttribute('aria-busy')==='true')return;
+ status.setAttribute('aria-busy','true');
+ status.textContent='Preparando el PDF…';
+ try {
+  const {pdf}=await import('./pt-pdf.mjs');
+  if(!status.isConnected)return;
+  if(!model)model=workbook(math);
+  const file=new Blob([pdf(model,sample,'es')],{type:'application/pdf'});
+  const url=URL.createObjectURL(file);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=name+'.pdf';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+  status.textContent='PDF listo. Revisa las descargas de tu navegador.';
+ } catch {
+  status.textContent='No se pudo generar el PDF. Inténtalo de nuevo o imprime la página.';
+ } finally {status.removeAttribute('aria-busy')}
+}
+function draw(root,c){
+ const svg=root.querySelector('svg'),note=root.querySelector('[data-note]');
+ const controls=root.querySelector('[data-controls]');
+ controls.innerHTML=Object.entries(points).map(([id,label])=>'<button type="button" data-point="'+id+'">'+label+' · '+c.p[id]+'</button>').join('');
+ function select(id){
+  const n=c.p[id];
+  svg.innerHTML=chartArtwork(c.p,id);
+  for(const b of controls.children)b.setAttribute('aria-pressed',String(b.dataset.point===id));
+  note.innerHTML='<h3>'+points[id]+' · '+title(n)+'</h3><p>'+contexts[id]+' '+symbols[n][2]+'</p><p>Cálculo: '+equation(c,id)+'</p>';
+ }
+ controls.onclick=e=>{if(e.target.dataset.point)select(e.target.dataset.point)};
+ svg.onclick=e=>{const node=e.target.closest('[data-id]');if(node){select(node.dataset.id);controls.querySelector('[aria-pressed=true]').focus({preventScroll:true})}};
+ select('E');
+}
+function mount(root){
+ const mode=root.dataset.ptTool;
+ if(mode==='guide'){
+  root.querySelector('button').disabled=false;
+  root.querySelector('button').onclick=()=>download(null,'guia-matriz-del-destino',false,root.querySelector('p'));
+  return;
+ }
+ const pairMode=mode==='pair';
+ const labels=pairMode?['Fecha de nacimiento de A','Fecha de nacimiento de B']:['Tu fecha de nacimiento'];
+ const form=root.querySelector('form'),fields=[...form.querySelectorAll('input')],error=root.querySelector('[role=alert]'),result=root.querySelector('[data-result]');
+ function clear(){
+  error.textContent='';
+  fields.forEach(field=>field.removeAttribute('aria-invalid'));
+  result.hidden=true;
+  result.replaceChildren();
+ }
+ for(const btn of form.querySelectorAll("button"))btn.disabled=false;
+ form.onreset=()=>{clear();fields[0].focus()};
+ form.oninput=e=>{
+  clear();
+  const field=e.target;
+  if(e.inputType?.startsWith('delete')||field.selectionStart!==field.value.length)return;
+  field.value=formatDateInput(field.value);
+ };
+ function show(charts,sample){
+  const [a,b]=charts;
+  const pages=pairMode?comparison(a,b,math):personal(a,math);
+  result.hidden=false;
+  result.innerHTML='<h2 tabindex="-1">'+(sample?'Ejemplo · '+(pairMode?'09/07/1992 y 14/05/1990':'09/07/1992'):pairMode?'Su matriz de pareja':'Tu matriz del destino')+'</h2>'+
+   (pairMode?'':'<div class="ptChart"><svg viewBox="0 0 1000 1000" aria-hidden="true"></svg><div><div data-controls></div><div aria-live="polite" data-note></div></div></div>')+
+   '<button type="button" class="primary" data-pdf>Descargar PDF '+(sample?'de ejemplo':'de la lectura')+'</button><p role="status">'+pages.length+' páginas · Generado en este dispositivo</p>'+
+   pages.map(([heading,sub,rows],i)=>'<details '+(!i?'open':'')+'><summary>'+heading+'</summary><p>'+sub+'</p>'+rows.map(([label,body])=>'<p><strong>'+label+'</strong><br>'+body+'</p>').join('')+'</details>').join('')+
+   '<p>La numerología es una práctica simbólica. No predice el futuro ni determina el rumbo de una relación.</p>';
+  if(!pairMode)draw(result,a);
+  result.querySelector('[data-pdf]').onclick=()=>download(pages,(pairMode?'compatibilidad':'matriz-del-destino')+(sample?'-ejemplo':''),sample,result.querySelector('[role=status]'));
+  result.querySelector('h2').focus();
+ }
+ form.onsubmit=e=>{
+  e.preventDefault();clear();
+  const today=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+  const charts=[];
+  for(const [i,field] of fields.entries()){
+   try {
+    field.value=formatDateInput(field.value);
+    charts.push(math.chart(parseDate(field.value,today),{today}));
+   }
+   catch(err){
+    error.textContent=labels[i]+': '+(err instanceof RangeError?'Revisa la fecha.':err.message);
+    field.setAttribute('aria-invalid','true');field.focus();return;
+   }
+  }
+  show(charts,false);
+ };
+ form.querySelector('[data-demo]').onclick=()=>{
+  form.reset();show(['1992-07-09','1990-05-14'].slice(0,fields.length).map(d=>math.chart(d)),true);
+ };
+}
+document.querySelectorAll('[data-pt-tool]').forEach(mount);
+
+if(document.getElementById('zonas')){
+const el=id=>document.getElementById(id),demo=math.chart('1992-07-09');
+const pts={A:[38,184,'Día'],B:[180,38,'Mes'],C:[322,184,'Año'],D:[180,358,'Base'],E:[180,184,'Centro'],D2:[180,282,'Cola 1'],D1:[180,320,'Cola 2'],C2:[278,184,'Entrada'],Love:[204.5,257.5,'Amor'],Money:[253.5,208.5,'Dinero'],X:[229,233,'Equilibrio']}
+function draw(p,ids='E'){
+return '<svg role="img" aria-label="Esquema de once posiciones" viewBox="0 0 360 405" style="max-height:405px"><path fill="none" stroke="#8886b8" stroke-width="2" d="M38 184L180 38 322 184 180 358Z M38 184H322 M180 38V358 M180 282L278 184"/>'+Object.entries(pts).map(([k,[x,y,label]])=>'<g transform="translate('+x+' '+y+')"><title>'+label+' '+(p[k]||'')+'</title><circle r="15" fill="'+(ids.split(' ').includes(k)?'#ffd3a0':'#bdc4ff')+'"/><text text-anchor="middle" fill="#101128" y="5" font-size="15">'+(p[k]||'')+'</text></g>').join('')+'<g fill="#fff" font-size="12" text-anchor="middle"><text x="180" y="13">Mes</text><text x="38" y="156">Día</text><text x="322" y="156">Año</text><text x="180" y="390">Base</text><text x="131" y="159">Centro</text><text x="278" y="155">Dinero</text><text x="242" y="269">Amor</text><text x="282" y="237">Equilibrio</text></g></svg>'}
+el('blank').innerHTML=draw({},'')
+const zones=['Centro · 11. Observa cómo administras tu energía.','Cola · 21 → 4 → 10. Lee desde el centro hacia la base.','Amor · 21 → 11 → 8. El segundo 11 está en la línea del amor.','Dinero · 5 → 13 → 8. Las dos líneas llegan al 8.']
+document.querySelectorAll('#zonas button').forEach((b,i)=>{b.onclick=()=>{el('ejemplo').innerHTML=draw(demo.p,b.dataset.ids);el('zona').textContent=zones[i];document.querySelectorAll('#zonas button').forEach(x=>x.setAttribute('aria-pressed',x===b))}})
+document.querySelector('#zonas button').click()
+}
+document.querySelector('#printGuide')?.addEventListener('click',()=>window.print());

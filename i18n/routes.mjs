@@ -115,4 +115,4 @@ export function createRoutes(translations = {}) {
   return Object.freeze({resolve, alternates, switchTo});
 }
 
-export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/"}});
+export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"}});

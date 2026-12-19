@@ -1,3 +1,4 @@
+import {controls as spanishControls} from './es-form.mjs';
 import {controls} from './pt-form.mjs';
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {languages} from '../i18n/navigation.mjs';
@@ -22,16 +23,17 @@ for (const [path,html] of pages) {
   const {locale,key} = routes.resolve(path);
   let output=html;
   // Render the same links before JavaScript loads, including on a repeat build.
-  if (locale==='en') {
+  if (locale==='en' || locale==='pt-BR' || locale==='es') {
     const options=languages(path);
-    output=html.replace(/<!-- switch:start -->[\s\S]*?<!-- switch:end -->/g,'');
+    output=html.replace(/<nav class="siteLanguages"[^>]*>[\s\S]*?<\/nav>/g,'').replace(/<!-- switch:start -->[\s\S]*?<!-- switch:end -->/g,'');
     if (options.length) {
       output=output.replace('<script type="module" src="/i18n/navigation.mjs"></script>','');
       const menu=options.map(({current,locale,href,label})=>current
         ? '<span lang="'+locale+'" aria-current="page">'+label+'</span>'
         : '<a href="'+href+'" lang="'+locale+'" hreflang="'+locale+'">'+label+'</a>').join('');
       if(!output.includes('</header>'))throw Error('Missing navigation header on '+path);
-      output=output.replace('</header>','</header><!-- switch:start --><nav class="siteLanguages" aria-label="Language"><span>Language</span>'+menu+'</nav><!-- switch:end -->');
+      const caption=locale==='en'?'Language':'Idioma';
+      output=output.replace('</header>','</header><!-- switch:start --><nav class="siteLanguages" aria-label="'+caption+'"><span>'+caption+'</span>'+menu+'</nav><!-- switch:end -->');
     }
   }
   if (locale==='pt-BR' && tools[key]) {
@@ -40,12 +42,18 @@ for (const [path,html] of pages) {
     const bundle='<link rel="stylesheet" href="/i18n/pt-tools.css"><script src="/core.js" defer></script><script type="module" src="/i18n/pt-tools.mjs"></script>';
     if (!html.includes(bundle)) {
       if (html.includes('core.js') || html.includes('/i18n/pt-tools.mjs')) throw Error('Duplicate calculator scripts on '+path);
-      output=html.replace('</head>',bundle+'</head>');
+      output=output.replace('</head>',bundle+'</head>');
     }
     const marker='<div data-pt-tool="'+tools[key]+'">';
     output=output.replace(/<!-- form:start -->[\s\S]*?<!-- form:end -->/g,'');
     if (!output.includes(marker)) throw Error('Missing calculator container on '+path);
     output=output.replace(marker,marker+'<!-- form:start -->'+controls(tools[key])+'<!-- form:end -->');
+  }
+  if (locale==='es' && tools[key]) {
+    const marker='<div data-pt-tool="'+tools[key]+'">';
+    if (!output.includes(marker)) throw Error('Missing Spanish tool on '+path);
+    output=output.replace(/<!-- form:start -->[\s\S]*?<!-- form:end -->/g,'')
+      .replace(marker,marker+'<!-- form:start -->'+spanishControls(tools[key])+'<!-- form:end -->');
   }
   if (output!==read(path)) writeFileSync(file(path),output);
 }

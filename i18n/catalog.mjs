@@ -1,8 +1,9 @@
+import es from './es.mjs';
 import en from './en.mjs';
 import ptBR from './pt-BR.mjs';
 import {prefixes, routes} from './routes.mjs';
 
-const catalogs = new Map([['en', en], ['pt-BR', ptBR]]);
+const catalogs = new Map([['en', en], ['pt-BR', ptBR], ['es', es]]);
 const pages = new Map([['/', 'home'], ['/how-to-read/', 'guide'], ['/compatibility/', 'pair']]);
 
 export function validate(locale, copy) {

@@ -18,7 +18,8 @@ for (const path of ['/', '/how-to-read/', '/compatibility/']) {
     const draft = pageCopy(path, 'pt-BR', {draft:true});
     assert.match(draft.heading, /Matriz do Destino/);
     assert.equal(draft.shared.calculator, 'Calculadora');
-    assert.throws(() => pageCopy(path, 'es', {draft:true}));
+    assert.deepEqual(pageCopy(path, 'es'),pageCopy(path, 'es',{draft:true}));
+    assert.throws(() => pageCopy(path, 'it', {draft:true}));
   });
 }
 test('reject missing, unexpected, empty and markup messages', () => {
