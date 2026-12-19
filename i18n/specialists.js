@@ -33,6 +33,8 @@
   const check=document.querySelector('#checks').content.querySelector('[data-code="'+values.join('-')+'"]').cloneNode(true);
   check.hidden=false;
   output.querySelector('ol').before(check);
+  const link=document.querySelector('article a[href$="/'+values.join('-')+'/"]');
+  if(link)output.append(link.parentElement.cloneNode(true));
   output.hidden=false;output.querySelector('h2').focus();
  }
  function calculate(){
