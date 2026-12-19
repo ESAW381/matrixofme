@@ -6,12 +6,12 @@ import {positions} from '../scripts/brazil.mjs';
 import {routes} from '../i18n/routes.mjs';
 const read=p=>readFileSync(p,'utf8');
 const {chart}=runInNewContext(read('core.js')+';({chart})',{document:{getElementById:()=>null}});
-for(const n of [5,6,7,10])test('Brazilian Arcano '+n+' calculations, links and language pairing',()=>{
+for(const n of [4,5,6,7,9,10,12,15])test('Brazilian Arcano '+n+' calculations, links and language pairing',()=>{
  const path=routes.switchTo('/arcana-'+n+'/','pt-BR');
  const html=read('.'+path+'index.html');
  assert.ok(read('pt-br/arcanos/index.html').split('<details id="a'+n+'">')[1].split('</details>')[0].includes('href="'+path+'"'));
  assert.ok(read('arcana-'+n+'/index.html').includes('hreflang="pt-BR" href="https://matrixofme.com'+path+'"'));
- assert.deepEqual(positions[n].map(row=>row[1]),['E','Love','Money']);
+ assert.deepEqual(positions[n].map(row=>row[1]),[n===15?'D2':'E','Love','Money']);
  for(const [date,key,...steps] of positions[n]){
   const c=chart(date);
   assert.equal(c.p[key],n);

@@ -44,7 +44,7 @@ async function download(model,name,sample,status){
  } finally {status.removeAttribute('aria-busy')}
 }
 function arcanaGuide(n){
- return [5,6,7,10,11,18].includes(n)?'<p><a href="/pt-br/arcanos/'+n+'/">Ler sobre o arcano '+n+' · '+symbols[n][0]+'</a></p>':'';
+ return [4,5,6,7,9,10,11,12,15,18].includes(n)?'<p><a href="/pt-br/arcanos/'+n+'/">Ler sobre o arcano '+n+' · '+symbols[n][0]+'</a></p>':'';
 }
 function draw(root,c){
  const svg=root.querySelector('svg'),note=root.querySelector('[data-note]');
