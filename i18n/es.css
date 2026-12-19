@@ -10,3 +10,12 @@
 .br [data-result] h2{overflow-wrap:anywhere}
 @media(max-width:760px){.esGrid{grid-template-columns:1fr}}
 @media print{#zonas,#printGuide{display:none}#ficha{break-before:page}svg g[fill]{fill:#15152b}}
+.br #zona{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--hot);background:var(--paper);color:var(--ink);font-size:16px}
+.br #zonas button:focus-visible,.br #printGuide:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.br #ficha label{display:block;break-inside:avoid}
+@media print{
+ .br #ficha input{border:0;border-bottom:1px solid #333;border-radius:0;height:22px;padding:0;margin:2px 0 8px}
+ .br #ficha h2{margin-top:0}
+ .br #blank svg{max-height:290px!important}
+ .br #zona{color:#111;background:white}
+}

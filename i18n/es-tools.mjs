@@ -84,7 +84,7 @@ function mount(root){
   const [a,b]=charts;
   const pages=pairMode?comparison(a,b,math):personal(a,math);
   result.hidden=false;
-  result.innerHTML='<h2 tabindex="-1">'+(sample?'Ejemplo · '+(pairMode?'09/07/1992 y 14/05/1990':'09/07/1992'):pairMode?'Su matriz de pareja':'Tu matriz del destino')+'</h2>'+
+  result.innerHTML='<h2 tabindex="-1">'+(sample?'Ejemplo · '+(pairMode?'09/07/1992 y 14/05/1990':'09/07/1992'):pairMode?'Matriz de la pareja':'Tu matriz del destino')+'</h2>'+
    (pairMode?'':'<div class="ptChart"><svg viewBox="0 0 1000 1000" aria-hidden="true"></svg><div><div data-controls></div><div aria-live="polite" data-note></div></div></div>')+
    '<button type="button" class="primary" data-pdf>Descargar PDF '+(sample?'de ejemplo':'de la lectura')+'</button><p role="status">'+pages.length+' páginas · Generado en este dispositivo</p>'+
    pages.map(([heading,sub,rows],i)=>'<details '+(!i?'open':'')+'><summary>'+heading+'</summary><p>'+sub+'</p>'+rows.map(([label,body])=>'<p><strong>'+label+'</strong><br>'+body+'</p>').join('')+'</details>').join('')+
@@ -119,10 +119,17 @@ if(document.getElementById('zonas')){
 const el=id=>document.getElementById(id),demo=math.chart('1992-07-09');
 const pts={A:[38,184,'Día'],B:[180,38,'Mes'],C:[322,184,'Año'],D:[180,358,'Base'],E:[180,184,'Centro'],D2:[180,282,'Cola 1'],D1:[180,320,'Cola 2'],C2:[278,184,'Entrada'],Love:[204.5,257.5,'Amor'],Money:[253.5,208.5,'Dinero'],X:[229,233,'Equilibrio']}
 function draw(p,ids='E'){
-return '<svg role="img" aria-label="Esquema de once posiciones" viewBox="0 0 360 405" style="max-height:405px"><path fill="none" stroke="#8886b8" stroke-width="2" d="M38 184L180 38 322 184 180 358Z M38 184H322 M180 38V358 M180 282L278 184"/>'+Object.entries(pts).map(([k,[x,y,label]])=>'<g transform="translate('+x+' '+y+')"><title>'+label+' '+(p[k]||'')+'</title><circle r="15" fill="'+(ids.split(' ').includes(k)?'#ffd3a0':'#bdc4ff')+'"/><text text-anchor="middle" fill="#101128" y="5" font-size="15">'+(p[k]||'')+'</text></g>').join('')+'<g fill="#fff" font-size="12" text-anchor="middle"><text x="180" y="13">Mes</text><text x="38" y="156">Día</text><text x="322" y="156">Año</text><text x="180" y="390">Base</text><text x="131" y="159">Centro</text><text x="278" y="155">Dinero</text><text x="242" y="269">Amor</text><text x="282" y="237">Equilibrio</text></g></svg>'}
+return '<svg role="img" aria-label="'+(p.E?"Matriz del 9 de julio de 1992. Centro 11, día 9, mes 7, año 21 y base 10.":"Matriz en blanco para el ejercicio") +'" viewBox="0 0 360 405" style="max-height:405px"><path fill="none" stroke="#8886b8" stroke-width="2" d="M38 184L180 38 322 184 180 358Z M38 184H322 M180 38V358 M180 282L278 184"/>'+Object.entries(pts).map(([k,[x,y,label]])=>'<g transform="translate('+x+' '+y+')"><title>'+label+' '+(p[k]||'')+'</title><circle r="15" fill="'+(ids.split(' ').includes(k)?'#ffd3a0':'#bdc4ff')+'"/><text text-anchor="middle" fill="#101128" y="5" font-size="15">'+(p[k]||'')+'</text></g>').join('')+'<g fill="#fff" font-size="12" text-anchor="middle"><text x="180" y="14">Mes</text><text x="38" y="156">Día</text><text x="322" y="156">Año</text><text x="180" y="390">Base</text><text x="144" y="157">Centro</text><text x="249" y="155">Dinero</text><text x="274" y="277">Amor</text><text x="312" y="238">Equilibrio</text></g></svg>'}
 el('blank').innerHTML=draw({},'')
 const zones=['Centro · 11. Observa cómo administras tu energía.','Cola · 21 → 4 → 10. Lee desde el centro hacia la base.','Amor · 21 → 11 → 8. El segundo 11 está en la línea del amor.','Dinero · 5 → 13 → 8. Las dos líneas llegan al 8.']
-document.querySelectorAll('#zonas button').forEach((b,i)=>{b.onclick=()=>{el('ejemplo').innerHTML=draw(demo.p,b.dataset.ids);el('zona').textContent=zones[i];document.querySelectorAll('#zonas button').forEach(x=>x.setAttribute('aria-pressed',x===b))}})
+const choices=document.querySelectorAll('#zonas button');
+choices.forEach((button,i)=>{
+ button.onclick=()=>{
+  el('ejemplo').innerHTML=draw(demo.p,button.dataset.ids);
+  el('zona').textContent=zones[i];
+  choices.forEach(x=>x.setAttribute('aria-pressed',String(x===button)));
+ };
+});
 document.querySelector('#zonas button').click()
 }
 document.querySelector('#printGuide')?.addEventListener('click',()=>window.print());

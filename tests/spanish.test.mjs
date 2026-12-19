@@ -34,3 +34,30 @@ test('Spanish downloads use WinAnsi and never embed birth dates in personal docu
   if(n!==7)assert.doesNotMatch(file,/1992-07-09|09\/07\/1992|1990-05-14|14\/05\/1990/);
  }
 });
+
+test('Spanish calculations agree with independent digit sums for leap years and month boundaries',()=>{
+ const digitSum=n=>String(n).split('').reduce((s,x)=>s+Number(x),0);
+ const norm=n=>n>22?norm(digitSum(n)):n;
+ let previous;
+ for(let t=Date.UTC(1900,0,1);t<Date.UTC(2026,0,1);t+=86400000){
+  const iso=new Date(t).toISOString().slice(0,10);
+  const [year,m,d]=iso.split('-').map(Number);
+  const day=norm(d),y=norm(digitSum(year)),base=norm(day+m+y);
+  const center=norm(day+m+y+base),tail=norm(base+center),right=norm(y+center);
+  const end=norm(right+tail);
+  const c=math.chart(iso,{today:'2026-01-01'});
+  assert.equal(c.p.E,center);
+  assert.equal(c.tail.join(),[tail,norm(tail+base),base].join());
+  assert.equal(c.love.join(),[tail,norm(tail+end),end].join());
+  assert.equal(c.money.join(),[right,norm(right+end),end].join());
+  if(previous && d===1){
+   const rows=comparison(c,previous,math)[0][2];
+   const reverse=comparison(previous,c,math)[0][2];
+   ['E','Love','Money','X','D2','D1','D','A'].forEach((k,i)=>{
+    assert.equal(rows[i][0],reverse[i][0]);
+    assert.equal(Number(rows[i][0].split(' · ')[1]),norm(c.p[k]+previous.p[k]));
+   });
+  }
+  previous=c;
+ }
+});
