@@ -126,7 +126,7 @@ export function createRoutes(translations = {}, localGroups = []) {
   return Object.freeze({resolve, alternates, switchTo, roots});
 }
 
-export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/","/love-line/":"/pt-br/linha-do-amor/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"},...{
+export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/karmic-tail-calculator/":"/pt-br/cauda-carmica/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/","/love-line/":"/pt-br/linha-do-amor/"},es:{"/":"/es/","/karmic-tail-calculator/":"/es/cola-karmica/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"},...{
   "de": {
     "/": "/de/",
     "/karmic-tail-calculator/": "/de/karmischer-schweif/",
@@ -162,4 +162,4 @@ export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-
     "/how-to-read/": "/tr/nasil-okunur/",
     "/compatibility/": "/tr/uyum/"
   }
-}} , [{pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/',it:'/it/significato-numeri/',ru:'/ru/znachenie-chisel/',de:'/de/zahlen-bedeutung/',fr:'/fr/signification-nombres/'}]);
+}} , [{pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/',it:'/it/significato-numeri/',ru:'/ru/znachenie-chisel/',de:'/de/zahlen-bedeutung/',fr:'/fr/signification-nombres/',es:'/es/arcanos/','pt-BR':'/pt-br/arcanos/'}]);

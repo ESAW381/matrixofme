@@ -6,7 +6,7 @@ import {routes} from '../i18n/routes.mjs';
 const read=f=>readFileSync(new URL('../'+f,import.meta.url),'utf8');
 const page=p=>read(p.slice(1)+'index.html');
 test('local number references are reciprocal with no invented English URL',()=>{
- const group={pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/',it:'/it/significato-numeri/',ru:'/ru/znachenie-chisel/',de:'/de/zahlen-bedeutung/',fr:'/fr/signification-nombres/'};
+ const group={pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/',it:'/it/significato-numeri/',ru:'/ru/znachenie-chisel/',de:'/de/zahlen-bedeutung/',fr:'/fr/signification-nombres/',es:'/es/arcanos/','pt-BR':'/pt-br/arcanos/'};
  for(const [locale,path] of Object.entries(group)){
   assert.deepEqual(routes.alternates(path),group);
   const html=page(path);
@@ -32,7 +32,7 @@ test('Polish tail lookup contains the complete set for the current formula',()=>
  assert.equal(lookup('5-20-15',catalog).alternative,'15-20-5');
  assert.equal(lookup('1 2 3',catalog).matched,false);
 });
-for(const [lang,demo,expected] of [['it','1994-07-29','15-20-5'],['ru','2000-02-29','18-6-15'],['de','1994-07-29','15-20-5'],['fr','1994-07-29','15-20-5']]){
+for(const [lang,demo,expected] of [['it','1994-07-29','15-20-5'],['ru','2000-02-29','18-6-15'],['de','1994-07-29','15-20-5'],['fr','1994-07-29','15-20-5'],['es','1992-07-09','21-4-10'],['pt-BR','1994-07-29','15-20-5']]){
  test(lang+' tail demo, local number reference and couple example',()=>{
   const path=routes.switchTo('/karmic-tail-calculator/',lang);
   const html=page(path);
@@ -44,7 +44,22 @@ for(const [lang,demo,expected] of [['it','1994-07-29','15-20-5'],['ru','2000-02-
   const chart=runInNewContext(read('core.js')+';chart',{document:{getElementById:()=>null}});
   assert.equal(chart(demo).tail.join('-'),expected);
   assert.ok(html.includes(expected));
-  assert.ok(page(routes.switchTo('/compatibility/',lang)).includes('7 + 18'));
+  assert.match(page(routes.switchTo('/compatibility/',lang)),/7 (?:\+|e) 18/);
   assert.doesNotMatch(html,/undefined|Ogon karmiczny/);
+ });
+}
+for(const [locale,slug] of [['es','es'],['pt-BR','pt-br']]){
+ test(locale+' reading guides link all numbered examples and omit date field names and preset values',()=>{
+  const guide=page(routes.switchTo('/how-to-read/',locale));
+  const lookup=routes.switchTo('/pl/znaczenie-liczb/',locale);
+  const tail=routes.switchTo('/karmic-tail-calculator/',locale);
+  assert.equal(lookup,'/'+slug+'/arcanos/');
+  for(let n=1;n<=22;n++)assert.ok(guide.includes('href="'+lookup+'#a'+n+'"'));
+  for(const key of ['/','/how-to-read/','/compatibility/']){
+   const html=page(routes.switchTo(key,locale));
+   assert.ok(html.includes('href="'+tail+'"'));
+   assert.ok(html.includes('href="'+lookup+'"'));
+  }
+  assert.doesNotMatch(page(tail),/<input[^>]*(?:name=|value=)/);
  });
 }

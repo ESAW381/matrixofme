@@ -50,7 +50,7 @@ function draw(root,c){
   const n=c.p[id];
   svg.innerHTML=chartArtwork(c.p,id);
   for(const b of controls.children)b.setAttribute('aria-pressed',String(b.dataset.point===id));
-  note.innerHTML='<h3>'+points[id]+' · '+title(n)+'</h3><p>'+contexts[id]+' '+symbols[n][2]+'</p><p>Cálculo: '+equation(c,id)+'</p>';
+  note.innerHTML='<h3>'+points[id]+' · '+title(n)+'</h3><p>'+contexts[id]+' '+symbols[n][2]+'</p><p>Cálculo: '+equation(c,id)+'</p><p><a href="/es/arcanos/#a'+n+'">Comparar el centro y el corazón · '+n+'</a></p>';
  }
  controls.onclick=e=>{if(e.target.dataset.point)select(e.target.dataset.point)};
  svg.onclick=e=>{const node=e.target.closest('[data-id]');if(node){select(node.dataset.id);controls.querySelector('[aria-pressed=true]').focus({preventScroll:true})}};

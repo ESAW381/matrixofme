@@ -2,10 +2,13 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {routes,english} from '../i18n/routes.mjs';
 
 const references=JSON.parse(readFileSync('i18n/editions/references.json','utf8'));
-export function specialists(locale,copy,paths,brand){
+export function specialists(locale,copy,paths,brand,symbols){
  const ref=references[locale];if(!ref)return;
- const t=ref.tail,u=copy[4];
- const [,nav,,,,,,,,end,names,,,,themes]=copy;
+ const t=ref.tail;
+ const [nav,end,names,themes,questions]=symbols
+  ? [ref.nav,[ref.end],...[0,1,2].map(col=>symbols.map(row=>row[col]))]
+  : [copy[1],copy[9],copy[10],copy[14],copy[11]];
+ const [dateLabel,demoLabel,resetLabel,invalidDate,privacy]=ref.ui || [0,3,4,6,7].map(i=>copy[4][i]);
  const url=routes.switchTo('/pl/znaczenie-liczb/',locale);
  const label=ref.label;
  const tail=routes.switchTo('/karmic-tail-calculator/',locale);
@@ -38,10 +41,10 @@ export function specialists(locale,copy,paths,brand){
  if(tail){
  const codes=english.filter(k=>k.startsWith('/karmic-tail/')).map(k=>k.split('/')[2]).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
  page(tail,t.title,t.desc,
- `<form id="tail" novalidate autocomplete="off"><label>${u[0]}<input type="date" required></label><button disabled class="primary">${t.calculate}</button><button type="button" disabled id="demo">${u[3]}</button><p>${t.orText}</p><label>${t.code}<input type="text" maxlength="24" placeholder="15-20-5"></label><button disabled id="check" type="button">${t.check}</button><button disabled type="reset">${u[4]}</button><p role="alert"></p><small>${u[7]}</small></form></div>
+ `<form id="tail" novalidate autocomplete="off"><label>${dateLabel}<input type="date" required></label><button disabled class="primary">${t.calculate}</button><button type="button" disabled id="demo">${demoLabel}</button><p>${t.orText}</p><label>${t.code}<input type="text" maxlength="24" placeholder="${locale==='es'?'21-4-10':'15-20-5'}"></label><button disabled id="check" type="button">${t.check}</button><button disabled type="reset">${resetLabel}</button><p role="alert"></p><small>${privacy}</small></form></div>
  <section id="localResult" hidden></section><article>${t.article}
  <h2>${t.list}</h2><div id="codes" class="nextPages">${codes.map(c=>'<button type="button" disabled>'+c+'</button>').join(' ')}</div>
- <script type="application/json" id="prompts">${JSON.stringify({prompts:names.map((n,i)=>[n,copy[11][i]]),url,invalidDate:u[6],demo:locale==="ru"?"2000-02-29":"1994-07-29",messages:{...t,article:undefined}})}</script>`,true);
+ <script type="application/json" id="prompts">${JSON.stringify({prompts:names.map((n,i)=>[n,questions[i]]),url,invalidDate,demo:locale==="es"?"1992-07-09":locale==="ru"?"2000-02-29":"1994-07-29",messages:{...t,article:undefined}})}</script>`,true);
  }
  return {url,label,pair:ref.pair?'<h2>'+ref.pair[0]+'</h2><p>'+ref.pair[1]+'</p>':'',links:'<nav class="nextPages">'+items.slice(3).map(([p,t])=>'<a href="'+p+'">'+t+' →</a>').join(' ')+'</nav>'};
 }

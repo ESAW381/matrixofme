@@ -2,11 +2,17 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {routes} from '../i18n/routes.mjs';
 import {matrixView} from '../i18n/matrix-view.mjs';
+import {symbols as es} from '../i18n/es-results.mjs';
+import {symbols as br} from '../i18n/pt-symbols.mjs';
 import {specialists} from './specialists.mjs';
 export function buildEditions(){
  const {chart,reduce}=runInNewContext(readFileSync('core.js','utf8')+';({chart,reduce})',{document:{getElementById:()=>null}});
  const sample=chart('1994-07-29'),other=chart('2000-02-29');
  const brand=readFileSync('pt-br/index.html','utf8').match(/<a class=brand.*?<\/a>/)[0];
+ for(const [locale,symbols] of [['es',es],['pt-BR',br]]){
+  const paths=['/','/how-to-read/','/compatibility/'].map(key=>routes.switchTo(key,locale));
+  specialists(locale,null,paths,brand,symbols.slice(1));
+ }
  for(const locale of ['it','pl','ru','fr','de','tr']){
   const copy=readFileSync('i18n/editions/'+locale+'.txt','utf8').trim().split(/\r?\n/).map(x=>x.split('|'));
   [2,5,3,3,16,19,6,7,6,4,22,22,6,8,22,9].forEach((n,i)=>{
