@@ -21,6 +21,14 @@
    else dest.focus({preventScroll:true})
   }
  }
+ // A direct visit to a lookup entry may have no calculation to return to.
+ document.addEventListener('click',e=>{
+  const link=e.target.closest('a[data-return]')
+  if(!link||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
+  const result=document.getElementById(link.dataset.return)
+  if(result?.childElementCount)link.hash=result.id
+  else link.hash='main'
+ })
  if(toc){
   document.addEventListener('click',e=>{
    const link=e.target.closest('a[href^="#"]')

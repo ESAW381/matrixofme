@@ -21,6 +21,7 @@ function drawExtras(){
  const guide=sun<0?'':'<p><a href="/money-line/#sun-'+position+'">What does 19 at the '+position+' mean? →</a></p>'
  return '<section class="box" tabindex="-1" id="'+kind+'Line43"><small>'+kind+' line</small><div class="beads">'+seq.map((n,i)=>value(labels[i],n)).join('')+'</div><h3>'+symbol(seq[1])+'</h3><p>'+context+' '+lineQuestions[seq[1]-1][m?0:1]+'</p>'+guide+'<details><summary>Show the three steps</summary><p>1. '+(m?'Year':'Bottom')+' plus center · '+equation(first,p.E)+'</p><p>2. Both lines meet at the balance point · '+equation(p.C2,p.D2)+'</p><p>3. Start plus balance gives the middle · '+equation(seq[0],seq[2])+'</p></details></section>'
  }
+ window.mountChartPaths?.($('pathWalk'),data)
  $('lines').innerHTML=line('Money',money,['Start','Money','Balance'],'Think of one recent choice about time or resources.')+line('Love',love,['Start','Love','Balance'],'Think of a conversation with someone close to you.')
  const talents=[p.B,p.B1,p.B2].join('–'),purposes=[p.Personal,p.Social,p.Spiritual,p.Planetary].join('–')
  $('pathSummary').innerHTML='<section class="box" tabindex="-1" id="talent43"><small>Talent line</small><h3>'+talents+'</h3><p>Top · Middle · Inner</p><a href="/talent-line/">Explore your talent line →</a></section><section class="box" tabindex="-1" id="purpose43"><small>Life purpose</small><h3>'+purposes+'</h3><p>Personal · Social · Spiritual · Planetary</p><a href="/life-purpose/">Explore four purposes →</a></section>'
@@ -93,7 +94,7 @@ function draw(k='E'){
   link.textContent=positionLabel+' · '+p[k]+' · '+r.name+' ↗'
   link.setAttribute('aria-label',positionLabel+' '+p[k]+' · '+r.name+' guide, opens in a new tab')
  }
- $('explain').innerHTML='<small>'+positionLabel+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="/arcana-'+p[k]+'/" target="_blank" rel="noopener">Read Arcana '+p[k]+' · '+r.name+' (new tab) ↗</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details>'
+ $('explain').innerHTML='<small>'+positionLabel+' · '+r.theme+'</small><h3>'+p[k]+' · '+r.name+'</h3><p>'+r.context+'. ' +r.question+'</p><p><a href="/arcana-'+p[k]+'/" target="_blank" rel="noopener">Read Arcana '+p[k]+' · '+r.name+' (new tab) ↗</a></p><details><summary>Explore this symbol</summary><p>'+meanings[p[k]-1][0]+'</p><p>'+meanings[p[k]-1][1]+'</p></details><details><summary>Show calculation</summary>'+work+'</details><p><a href="#read-17">Try the four-line worksheet</a> · <a href="/how-to-read/#arcana-'+p[k]+'" target="_blank" rel="noopener">Find '+r.name+' in the guide (new tab)</a></p>'
 }
 function focusEl(id){$(id).focus({preventScroll:true});$(id).scrollIntoView({block:'start'})}
 document.addEventListener('click',e=>{

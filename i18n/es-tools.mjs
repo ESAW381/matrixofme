@@ -87,9 +87,17 @@ function mount(root){
   result.innerHTML='<h2 tabindex="-1">'+(sample?'Ejemplo · '+(pairMode?'09/07/1992 y 14/05/1990':'09/07/1992'):pairMode?'Matriz de la pareja':'Tu matriz del destino')+'</h2>'+
    (pairMode?'':'<div class="ptChart"><svg viewBox="0 0 1000 1000" aria-hidden="true"></svg><div><div data-controls></div><div aria-live="polite" data-note></div></div></div>')+
    '<button type="button" class="primary" data-pdf>Descargar PDF '+(sample?'de ejemplo':'de la lectura')+'</button><p role="status">'+pages.length+' páginas · Generado en este dispositivo</p>'+
+   (pairMode?'<p><a href="#sumas">Comprobar las ocho sumas del ejemplo</a></p>':'<p><a href="#recorrido">Ubicar los puntos del ejemplo</a> · <a href="/es/como-leer/#linea-del-amor">Leer mi línea del amor</a> · <a href="/es/como-leer/#arcano-'+a.p.Love+'">Mi arcano del amor · '+a.p.Love+'</a></p>')+
    pages.map(([heading,sub,rows],i)=>'<details '+(!i?'open':'')+'><summary>'+heading+'</summary><p>'+sub+'</p>'+rows.map(([label,body])=>'<p><strong>'+label+'</strong><br>'+body+'</p>').join('')+'</details>').join('')+
    '<p>La numerología es una práctica simbólica. No predice el futuro ni determina el rumbo de una relación.</p>';
-  if(!pairMode)draw(result,a);
+  if(!pairMode){
+   draw(result,a);
+   if(window.mountChartPaths){
+    const walk=document.createElement('section');
+    result.querySelector('details').before(walk);
+    window.mountChartPaths(walk,a);
+   }
+  }
   result.querySelector('[data-pdf]').onclick=()=>download(pages,(pairMode?'compatibilidad':'matriz-del-destino')+(sample?'-ejemplo':''),sample,result.querySelector('[role=status]'));
   result.querySelector('h2').focus();
  }
@@ -133,3 +141,12 @@ choices.forEach((button,i)=>{
 document.querySelector('#zonas button').click()
 }
 document.querySelector('#printGuide')?.addEventListener('click',()=>window.print());
+
+function openArcana(){
+ const id=location.hash.slice(1);
+ if(!/^arcano-([1-9]|1[0-9]|2[0-2])$/.test(id))return;
+ const entry=document.getElementById(id);
+ if(entry){entry.open=true;entry.scrollIntoView({block:'center'})}
+}
+window.addEventListener('hashchange',openArcana);
+openArcana();

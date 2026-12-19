@@ -61,3 +61,13 @@ test('Spanish calculations agree with independent digit sums for leap years and 
   previous=c;
  }
 });
+test('Spanish examples match the downloadable calculation rows',()=>{
+ const readPage=path=>readFileSync(new URL('../es/'+path+'index.html',import.meta.url),'utf8');
+ const rows=Array.from(readPage('compatibilidad/').matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>(\d+)<\/td>/g),m=>m.slice(1));
+ assert.deepEqual(rows,comparison(a,b,math)[0][2].map(([label,sum])=>{
+  const [position,n]=label.split(' · ');
+  return [position,sum.split(' (')[0],n];
+ }));
+ for(const sequence of [a.tail,a.love,a.money])assert.ok(readPage('').includes(sequence.join(' → ')));
+ for(let n=1;n<=22;n++)assert.ok(readPage('como-leer/').includes('id="arcano-'+n+'"'));
+});

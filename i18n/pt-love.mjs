@@ -3,7 +3,31 @@ const form=document.querySelector('.loveBox form');
 const field=form.querySelector('input');
 const line=document.querySelector('#line');
 const error=document.querySelector('#error');
+const controls=document.querySelector('#mapControls');
+const mine=document.querySelector('#mine');
+let personalChart;
+function drawLine(c,label){
+  const map=document.querySelector('#trajeto');
+  map.querySelectorAll('[data-pos]').forEach(el=>el.textContent=c.p[el.dataset.pos]);
+  map.querySelector('#mapLabel').textContent=label;
+  const [start,heart,end]=c.love;
+  map.querySelector('#mapText').textContent=`Centro ${c.p.E}. Siga a diagonal do início (${start}) até o coração (${heart}) e o encontro (${end}).`;
+  controls.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===label)));
+}
+function firstExample(){drawLine(window.chart('1994-07-29'),'29/07/1994')}
+for(const button of controls.querySelectorAll('[data-date]')){
+  button.onclick=()=>drawLine(window.chart(button.dataset.date),button.textContent);
+}
+function restoreLine(){
+  if(personalChart)drawLine(personalChart,mine.textContent);
+  else firstExample();
+}
+mine.onclick=restoreLine;
+document.querySelector('#seeMap').onclick=restoreLine;
+firstExample();
+controls.hidden=false;
 function clear(){
+  if(personalChart){personalChart=null;mine.hidden=true;firstExample()}
   error.textContent='';
   field.removeAttribute('aria-invalid');
   line.hidden=true;
@@ -12,6 +36,8 @@ function clear(){
 }
 function display(iso,sample=false){
   const c=window.chart(iso);
+  if(!sample){personalChart=c;mine.hidden=false}
+  restoreLine();
   const heading=line.querySelector('h2');
   heading.textContent=sample?'Exemplo de 29/07/1994':'Sua linha do amor';
   const list=line.querySelector('ol');

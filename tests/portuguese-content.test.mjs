@@ -30,3 +30,11 @@ test('love guide covers every symbol and both personal examples',()=>{
  assert.ok(page.includes('hreflang="en" href="https://matrixofme.com/love-line/"'));
  assert.ok(read('love-line/index.html').includes('hreflang="pt-BR" href="https://matrixofme.com/pt-br/linha-do-amor/"'));
 });
+test('Portuguese diagrams match the default chart before scripts run',()=>{
+ const chart=vm.runInNewContext(read('core.js')+";chart('1994-07-29')",{document:{getElementById:()=>null}});
+ for(const [path,points] of [['como-ler',['E','D2','D1','D']],['linha-do-amor',['E','D2','Love','X']]]){
+  const labels=[...read('pt-br/'+path+'/index.html').matchAll(/data-pos="(\w+)">(\d+)</g)];
+  assert.deepEqual(labels.map(m=>m[1]),points);
+  for(const [,key,n] of labels) assert.equal(+n,chart.p[key]);
+ }
+});

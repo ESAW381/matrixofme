@@ -55,6 +55,7 @@ function renderPair(a,b,sample){
  $('duo').innerHTML=`<div class="box"><small>${sample?'Example · July 29, 1994 and February 29, 2000':'Your comparison'} · Combined center</small>
  <h2>${joined} · ${entries[joined-1][0]}</h2><p>${equationFor(x,y)}${joined===13?' · Here Death means a transition. It does not predict a death or breakup.':''}</p>
  <p>${meanings[joined-1][0]}</p><strong>Discuss together · ${entries[joined-1][2]}</strong>
+ <p><a href="#shared-${joined}">See an example for shared center ${joined}</a></p>
  <details><summary>Show calculation</summary>${[a,b].map((c,i)=>'<p>Person '+(i?'B':'A')+' · '+equationFor(c.p.A,c.p.B,c.p.C,c.p.D)+'</p>').join('')}<p>Centers · ${equationFor(x,y)}</p></details></div>
  <div class="twins">${tile('Person A · Center',x)}${tile('Person B · Center',y)}</div>
  <section class="box" id="heartConversation"><small>Heart points · A ${a.p.Love} and B ${b.p.Love}</small>

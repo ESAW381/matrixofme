@@ -1,0 +1,11 @@
+.br .ptMap{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:clamp(12px,3vw,24px);margin:1.5em auto;max-width:540px;text-align:center;scroll-margin-top:16px}
+.ptMap figcaption{font-weight:700;color:var(--accent)}
+.ptMap svg{display:block;width:100%;max-width:365px;margin:12px auto;font:700 16px system-ui}
+.ptMap .step circle{fill:var(--hot)}
+.ptMap .origin circle{fill:var(--accent)}
+.ptMap text{fill:var(--paper)}
+.ptMap .pointName{fill:var(--ink);font-size:14px;font-weight:500}
+.br .ptMap p{font-size:16px;line-height:1.5;margin:8px 0}
+.ptMap button{font-size:15px;padding:8px 12px;min-height:44px;margin:4px 1px}
+.ptMap button[aria-pressed=true]{background:var(--accent);color:var(--bg);text-decoration:underline}
+.ptMap [hidden]{display:none}

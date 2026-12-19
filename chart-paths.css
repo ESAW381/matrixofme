@@ -1,0 +1,21 @@
+.chartPaths{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:clamp(14px,3vw,26px);margin:24px auto;max-width:850px;container-type:inline-size;line-height:1.5}
+.chartPaths h3{font:normal 28px/1.2 var(--font);margin:0}
+.chartPaths p{font-size:16px;color:var(--soft);margin:8px 0 14px}
+.chartPaths .pathOptions{display:flex;gap:6px;flex-wrap:wrap}
+.chartPaths button{flex:1 0 auto;font-size:15px;min-height:44px;padding:6px 10px;color:var(--ink);border:1px solid var(--line);border-radius:24px}
+.chartPaths .pathOptions button[aria-pressed=true]{color:var(--bg);background:var(--hot);font-weight:bold}
+.chartPaths button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.chartPaths .pathBody{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;margin-top:18px}
+.chartPaths svg{display:block;width:100%;max-width:340px;margin:auto;font:600 16px system-ui;text-anchor:middle}
+.chartPaths .onPath circle{fill:var(--hot)}
+.chartPaths .onPath text{fill:var(--bg)}
+.chartPaths .offPath circle{fill:var(--tint);stroke:var(--accent)}
+.chartPaths .offPath text,.chartPaths .pathLabels{fill:var(--ink)}
+.chartPaths .pathLabels{font-size:14px}
+.chartPaths .pathSteps strong{font-size:19px;color:var(--hot)}
+.chartPaths dt,.chartPaths small{color:var(--soft);font:normal 14px/1.45 system-ui;text-transform:none;letter-spacing:normal}
+.chartPaths dd{margin:0 0 8px;font-size:16px;font-variant-numeric:tabular-nums}
+@container(max-width:570px){.chartPaths .pathBody{grid-template-columns:1fr}.chartPaths svg{max-width:265px}}
+@media print{.chartPaths{display:none}}
+.chartPaths .pathCallout{font-size:14px;fill:var(--hot);text-anchor:start}
+.chartPaths .pathCallout{paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}

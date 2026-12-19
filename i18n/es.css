@@ -19,3 +19,6 @@
  .br #blank svg{max-height:290px!important}
  .br #zona{color:#111;background:white}
 }
+.br .arcList details:target{border-left:3px solid var(--hot);padding-left:12px}
+.br .sums td{line-height:1.45}
+.br .sums td:last-child{min-width:74px}

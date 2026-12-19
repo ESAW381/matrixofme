@@ -88,10 +88,17 @@ function mount(root){
   result.innerHTML='<h2 tabindex="-1">'+(sample?'Exemplo · '+(pairMode?'29/07/1994 e 29/02/2000':'29/07/1994'):pairMode?'Compatibilidade de vocês':'Sua Matriz do Destino')+'</h2>'+
    (pairMode?'':'<div class="ptChart"><svg viewBox="0 0 1000 1000" aria-hidden="true"></svg><div><div data-controls></div><div aria-live="polite" data-note></div></div></div>')+
    '<button type="button" class="primary" data-pdf>Baixar PDF '+(sample?'de exemplo':'da leitura')+'</button><p role="status">'+pages.length+' páginas · Gerado neste dispositivo</p>'+
-   (pairMode?'<p><a href="#posicoes">Como interpretar as oito posições</a> · <a href="#somas">Conferir as somas do exemplo</a></p>':'<p><a href="/pt-br/como-ler/">Como ler minha matriz</a> · <a href="/pt-br/linha-do-amor/">Entenda sua linha do amor</a> · <a href="/pt-br/compatibilidade/">Comparar duas datas</a></p>')+
+   (pairMode?'<p><a href="#posicoes">Como interpretar as oito posições</a> · <a href="#somas">Conferir as somas do exemplo</a></p>':'<p><a href="/pt-br/como-ler/">Como ler minha matriz</a> · <a href="#conferir">Conferir o cálculo</a> · <a href="/pt-br/linha-do-amor/">Entenda sua linha do amor</a> · <a href="/pt-br/compatibilidade/">Comparar duas datas</a></p>')+
    pages.map(([heading,sub,rows],i)=>'<details '+(!i?'open':'')+'><summary>'+heading+'</summary><p>'+sub+'</p>'+rows.map(([label,body])=>'<p><strong>'+label+'</strong><br>'+body+'</p>').join('')+'</details>').join('')+
    '<p>Use a numerologia para reflexão pessoal. A leitura não prevê o futuro nem determina o rumo de uma relação.</p>';
-  if(!pairMode)draw(result,a);
+  if(!pairMode){
+   draw(result,a);
+   if(window.mountChartPaths){
+    const walk=document.createElement('section');
+    result.querySelector('details').before(walk);
+    window.mountChartPaths(walk,a);
+   }
+  }
   result.querySelector('[data-pdf]').onclick=()=>download(pages,(pairMode?'compatibilidade':'matriz-do-destino')+(sample?'-exemplo':''),sample,result.querySelector('[role=status]'));
   result.querySelector('h2').focus();
  }
