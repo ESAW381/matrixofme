@@ -1,3 +1,4 @@
+import {buildEditions} from './editions.mjs';
 import {controls as spanishControls} from './es-form.mjs';
 import {controls} from './pt-form.mjs';
 import {existsSync, readdirSync, readFileSync, writeFileSync} from 'node:fs';
@@ -7,6 +8,7 @@ import {routes,prefixes} from '../i18n/routes.mjs';
 
 const file = path => path.slice(1) + 'index.html';
 const read = path => readFileSync(file(path),'utf8');
+buildEditions();
 const {pages,sitemap} = generate(read);
 for (const [locale,prefix] of Object.entries(prefixes)) {
   if (locale === 'en' || !existsSync(prefix.slice(1))) continue;
@@ -23,7 +25,7 @@ for (const [path,html] of pages) {
   const {locale,key} = routes.resolve(path);
   let output=html;
   // Render the same links before JavaScript loads, including on a repeat build.
-  if (locale==='en' || locale==='pt-BR' || locale==='es') {
+  if (Object.hasOwn(prefixes,locale)) {
     const options=languages(path);
     output=html.replace(/<nav class="siteLanguages"[^>]*>[\s\S]*?<\/nav>/g,'').replace(/<!-- switch:start -->[\s\S]*?<!-- switch:end -->/g,'');
     if (options.length) {
@@ -32,7 +34,7 @@ for (const [path,html] of pages) {
         ? '<span lang="'+locale+'" aria-current="page">'+label+'</span>'
         : '<a href="'+href+'" lang="'+locale+'" hreflang="'+locale+'">'+label+'</a>').join('');
       if(!output.includes('</header>'))throw Error('Missing navigation header on '+path);
-      const caption=locale==='en'?'Language':'Idioma';
+      const caption={en:'Language',it:'Lingua',pl:'Język',fr:'Langue',de:'Sprache',ru:'Язык',tr:'Dil'}[locale] || 'Idioma';
       output=output.replace('</header>','</header><!-- switch:start --><nav class="siteLanguages" aria-label="'+caption+'"><span>'+caption+'</span>'+menu+'</nav><!-- switch:end -->');
     }
   }

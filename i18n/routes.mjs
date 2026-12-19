@@ -115,4 +115,35 @@ export function createRoutes(translations = {}) {
   return Object.freeze({resolve, alternates, switchTo});
 }
 
-export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/","/love-line/":"/pt-br/linha-do-amor/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"}});
+export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/","/love-line/":"/pt-br/linha-do-amor/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"},...{
+  "de": {
+    "/": "/de/",
+    "/how-to-read/": "/de/lesen/",
+    "/compatibility/": "/de/partnerschaft/"
+  },
+  "fr": {
+    "/": "/fr/",
+    "/how-to-read/": "/fr/comment-lire/",
+    "/compatibility/": "/fr/compatibilite/"
+  },
+  "it": {
+    "/": "/it/",
+    "/how-to-read/": "/it/come-leggere/",
+    "/compatibility/": "/it/compatibilita/"
+  },
+  "pl": {
+    "/": "/pl/",
+    "/how-to-read/": "/pl/jak-czytac/",
+    "/compatibility/": "/pl/zgodnosc/"
+  },
+  "ru": {
+    "/": "/ru/",
+    "/how-to-read/": "/ru/kak-chitat/",
+    "/compatibility/": "/ru/sovmestimost/"
+  },
+  "tr": {
+    "/": "/tr/",
+    "/how-to-read/": "/tr/nasil-okunur/",
+    "/compatibility/": "/tr/uyum/"
+  }
+}});

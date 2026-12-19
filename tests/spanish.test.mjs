@@ -11,7 +11,7 @@ const a=math.chart('1992-07-09'),b=math.chart('1990-05-14');
 test('Spanish alternates stay on the same page and omit user input',()=>{
  for(const [path,en] of [['/es/','/'],['/es/como-leer/','/how-to-read/'],['/es/compatibilidad/','/compatibility/']]){
   assert.equal(routes.switchTo(path+'?date=test#x','en'),en);
-  assert.equal(languages(path).length,3);
+  assert.equal(languages(path).length,9);
   assert.equal(routes.switchTo(routes.switchTo(path,'pt-BR'),'es'),path);
  }
  assert.equal(routes.switchTo('/about/','es'),null);
