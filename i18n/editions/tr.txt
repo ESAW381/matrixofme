@@ -1,6 +1,6 @@
 nasil-okunur|uyum
 Hesaplama|Okuma rehberi|Uyum|Dil|İçeriğe geç
-Doğum tarihine göre ücretsiz kader matrisi hesaplama|Kader matrisi yorumlama rehberi ve 22 arkan|Kader matrisi uyum hesaplama
+Doğum tarihine göre ücretsiz kader matrisi hesaplama|Kader matrisi yorumlama rehberi: üç örnek|Kader matrisi uyum hesaplama
 Doğum tarihinizle kader matrisinizi hesaplayın. Merkez sayısını, karmik kuyruğu, aşk ve para çizgilerini adım adım inceleyin.|Üç örnek doğum tarihiyle karmik kuyruğun sırasını öğrenin. Merkez ve kalp noktalarında 22 arkanın nasıl yorumlandığını görün.|İki doğum tarihi girerek ilişki matrisindeki sekiz konumu karşılaştırın. Hesapları kontrol edip birlikte konuşacağınız bir konu seçin.
 Doğum tarihi|Matrisimi hesapla|Karşılaştır|Örneği göster|Temizle|Yazdır veya PDF olarak kaydet|Geçerli bir doğum tarihi girin. Gelecekte bir tarih seçemezsiniz.|Tarihler bu cihazda kalır.|Sonuç|Örnek|Konum|İşlem|Arkan|Gün|Ay|Soru
 İşlemleri takip edin|Hesapları görmek için bir çizgi seçin.|Karmik kuyruk|Aşk|Para|Merkez|Yıl|Taban|Aşk başlangıcı|Para başlangıcı|Denge|Kalp|Para noktası|Orta nokta|Merkezin hemen altından başlayıp tabana doğru inin.|Sağa ve yukarı ilerleyin. Kalp noktası çizginin ortasındadır.|Sağdan başlayıp sola ve aşağı ilerleyerek ortak denge noktasına ulaşın.|Toplam 22’yi geçerse rakamlarını toplayın. 22’yi değiştirmeyin.|Matrisin sağ alt bölümü

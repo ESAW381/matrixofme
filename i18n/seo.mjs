@@ -1,4 +1,4 @@
-import {english, routes} from './routes.mjs';
+import {routes} from './routes.mjs';
 
 const origin = 'https://matrixofme.com';
 const managed = /<!-- locales:start -->[\s\S]*?<!-- locales:end -->/g;
@@ -8,10 +8,10 @@ export function generate(read, registry = routes) {
   const pages = new Map();
   const entries = [];
   let multilingual = false;
-  for (const key of english) {
+  for (const key of registry.roots) {
     const group = registry.alternates(key);
     const variants = Object.entries(group);
-    const links = variants.length > 1 ? [...variants, ['x-default', group.en]] : [];
+    const links = variants.length > 1 ? (group.en ? [...variants, ['x-default', group.en]] : variants) : [];
     const tags = links.map(([lang,path]) =>
       'rel="alternate" hreflang="' + lang + '" href="' + origin + path + '"');
     const html = tags.length ? '<!-- locales:start -->' +

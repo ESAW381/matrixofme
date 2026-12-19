@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import {routes} from '../i18n/routes.mjs';
 import {matrixView} from '../i18n/matrix-view.mjs';
+import {specialists} from './specialists.mjs';
 export function buildEditions(){
  const {chart,reduce}=runInNewContext(readFileSync('core.js','utf8')+';({chart,reduce})',{document:{getElementById:()=>null}});
  const sample=chart('1994-07-29'),other=chart('2000-02-29');
@@ -13,13 +14,14 @@ export function buildEditions(){
   });
   const [[g,c],nav,titles,leads,u,l,h,r,p,end,names,questions,extra,,themes,lesson]=copy;
   const paths=['/'+locale+'/','/'+locale+'/'+g+'/','/'+locale+'/'+c+'/'];
-  const view=matrixView(copy,paths[1]);
+  const reference=specialists(locale,copy,paths,brand);
+  const view=matrixView(copy,reference?.url || paths[1]);
   const [date,second]=['1994-07-29','2000-02-29'].map(d=>new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(d)));
   const example='<div class="matrixSplit">'+view.diagram(sample)+view.personal(sample)+'</div>';
   const exercise='<h2>'+end[1]+' · '+second+'</h2><p>'+end[2]+'</p><details><summary>'+end[3]+'</summary>'+view.personal(other)+view.lines(other)+'</details>';
   const third=chart('1992-06-23');
   const check='<details><summary>'+end[3]+'</summary>'+view.personal(third)+view.lines(third)+'<p>'+lesson[5]+'</p></details>';
-  const marks='<h2 id="arcana">'+r[5]+'</h2><p>'+r[6]+'</p><div class="arcList">'+names.map((n,i)=>'<details id="a'+(i+1)+'"><summary>'+(i+1)+' · '+n+' — '+themes[i]+'</summary><p>'+questions[i]+'</p></details>').join('')+'</div>';
+  const marks='<h2 id="arcana">'+r[5]+'</h2><p>'+r[6]+'</p><div class="arcList">'+names.map((n,i)=>'<details id="a'+(i+1)+'"><summary>'+(i+1)+' · '+n+' — '+themes[i]+'</summary><p>'+questions[i]+(reference?' <a href="'+reference.url+'#a'+(i+1)+'">'+reference.label+' →</a>':'')+'</p></details>').join('')+'</div>';
   const story=[
    '<h2>'+h[0]+'</h2><p>'+h[1]+'</p><p>'+h[2]+'</p><h3>'+u[9]+' · '+date+'</h3>'+example+'<h2>'+h[3]+'</h2><p>'+h[4]+'</p><h3>'+l[3]+' · '+l[4]+'</h3>'+view.lines(sample)+'<p>'+h[5]+'</p>'+exercise,
    '<h2>'+r[0]+'</h2><p>'+date+' · '+r[1]+'</p>'+example+'<div class="worked"><strong>'+l[2]+' · 15 → 20 → 5</strong><p>10 + 5 = 15 · 15 + 5 = 20</p><p>'+r[2]+'</p></div><h2>'+r[3]+'</h2><p>'+r[4]+'</p>'+view.lines(sample)+exercise,
@@ -41,9 +43,9 @@ export function buildEditions(){
 <script type="application/ld+json">${JSON.stringify(markup)}</script><script defer src="/core.js"></script><script defer src="/chart-paths.js"></script><script type="module" src="/i18n/edition.mjs"></script></head>
 <body class="night br edition"><a class="skip" href="#main">${nav[4]}</a><header>${brand.replace('/pt-br/',paths[0])}<nav>${links.join('')}</nav></header>
 <main id="main"><div class="opening"><div><span class="eyebrow">Matrix of Me · ${nav[i]}</span><h1>${titles[i]}</h1><p class="lead">${leads[i]}</p></div>
-<form id="localForm" data-guide="${paths[1]}" novalidate autocomplete="off">${(pair?[' A',' B']:['']).map(s=>'<label>'+u[0]+s+'<input type="date" required aria-describedby="error"></label>').join('')}
+<form id="localForm" data-guide="${reference?.url || paths[1]}" novalidate autocomplete="off">${(pair?[' A',' B']:['']).map(s=>'<label>'+u[0]+s+'<input type="date" required aria-describedby="error"></label>').join('')}
 <p>${u[7]}</p><p role="alert" id="error"></p><button disabled class="primary">${u[pair?2:1]}</button><button disabled type="button" data-demo>${u[3]}</button><button disabled type="reset">${u[4]}</button></form></div>
-<section id="localResult" hidden></section><article>${story[i]}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
+<section id="localResult" hidden></section><article>${reference?.links || ''}${story[i]}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
 <footer><div>Matrix of Me</div><div>${links.join(' ')}</div><div><a href="/privacy/" hreflang="en">Privacy (English)</a> · <a href="/contact/" hreflang="en">Contact (English)</a></div></footer>
 <script type="application/json" id="edition">${JSON.stringify(copy.map((v,j)=>[4,5,9,10,11,13].includes(j)?v:null))}</script></body></html>`;
    mkdirSync('.'+path,{recursive:true});writeFileSync('.'+path+'index.html',out);

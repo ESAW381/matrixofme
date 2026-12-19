@@ -71,7 +71,7 @@ export const prefixes = Object.freeze({
   ru: '/ru/', tr: '/tr/', fr: '/fr/', de: '/de/'
 });
 
-export function createRoutes(translations = {}) {
+export function createRoutes(translations = {}, localGroups = []) {
   const pages = new Map();
   const paths = new Map();
   function register(key, locale, path) {
@@ -97,6 +97,17 @@ export function createRoutes(translations = {}) {
       register(key, locale, path);
     }
   }
+  // References available only in local languages have no English fallback URL.
+  for (const group of localGroups) {
+    const key=Object.values(group)[0];
+    if (!key || pages.has(key)) throw Error('Invalid local group');
+    pages.set(key,new Map());
+    for (const [locale,path] of Object.entries(group)) {
+      if (locale==='en' || !translations[locale]) throw Error('Missing local edition');
+      register(key,locale,path);
+    }
+  }
+  const roots=Object.freeze([...pages.keys()]);
   // Accept site-relative paths only. Never propagate calculator inputs across links.
   function resolve(input) {
     if (typeof input !== 'string') return null;
@@ -112,7 +123,7 @@ export function createRoutes(translations = {}) {
     const page = resolve(input);
     return page ? pages.get(page.key).get(locale) ?? null : null;
   }
-  return Object.freeze({resolve, alternates, switchTo});
+  return Object.freeze({resolve, alternates, switchTo, roots});
 }
 
 export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-br/como-ler/","/compatibility/":"/pt-br/compatibilidade/","/love-line/":"/pt-br/linha-do-amor/"},es:{"/":"/es/","/how-to-read/":"/es/como-leer/","/compatibility/":"/es/compatibilidad/"},...{
@@ -133,6 +144,7 @@ export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-
   },
   "pl": {
     "/": "/pl/",
+    "/karmic-tail-calculator/": "/pl/ogon-karmiczny/",
     "/how-to-read/": "/pl/jak-czytac/",
     "/compatibility/": "/pl/zgodnosc/"
   },
@@ -146,4 +158,4 @@ export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-
     "/how-to-read/": "/tr/nasil-okunur/",
     "/compatibility/": "/tr/uyum/"
   }
-}});
+}} , [{pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/'}]);
