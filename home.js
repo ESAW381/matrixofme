@@ -104,7 +104,14 @@ document.addEventListener('click',e=>{
  if(pt||id){draw(pt||id);if(id)focusEl('panel');else document.querySelector('[data-pt="'+pt+'"]').focus({preventScroll:true})}
 })
 $('tailBtn').onclick=()=>{draw('D2');focusEl('panel')}
-$('demo').onclick=()=>{document.querySelector('form').reset();sample=true;data=chart('1994-07-29');$('err').textContent='';draw();focusEl('fig')}
+$('demo').onclick=()=>{
+ document.querySelector('form').reset()
+ $('err').textContent=''
+ // The first paint already includes the example. Keep that chart when it is current.
+ if(!sample){sample=true;data=chart('1994-07-29');draw()}
+ else if(selected!=='E')draw()
+ focusEl('fig')
+}
 document.querySelector('form').onsubmit=e=>{e.preventDefault();try{
 const d=$('dd').value,y=$('yy').value,m=$('mm').value
 if(!/^\d{1,2}$/.test(d)||!m||!/^\d{4}$/.test(y))throw Error()

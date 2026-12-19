@@ -465,3 +465,25 @@ body:has(#chartTour[open]){overflow:hidden}
 .siteLanguages a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .siteLanguages [aria-current]{font-weight:700}
 @media(max-width:480px){.siteLanguages{justify-content:center;font-size:13px}.siteLanguages>span:first-child{display:none}}
+
+/* Native disclosures work before calculator scripts load. */
+.siteLanguages .languagePicker,.siteLanguages .languagePicker[open],form .calculationNote,form .calculationNote[open]{border:0;padding:0;margin:0;background:none;width:100%}
+.siteLanguages .languagePicker summary,form .calculationNote summary{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:0 4px;color:var(--accent);font:500 14px/1.4 Arial,sans-serif;list-style:none;cursor:pointer}
+.siteLanguages .languagePicker summary{margin-left:auto;width:fit-content}
+.siteLanguages .languagePicker summary:after,form .calculationNote summary:after{display:block;position:static;content:"";width:7px;height:7px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);margin:-4px 4px 0}
+.siteLanguages .languagePicker[open] summary:after,form .calculationNote[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.languagePicker>div{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:flex-end;padding:4px 0 12px}
+form details.calculationNote{grid-column:1/-1;text-align:left}
+form details.calculationNote p,.br .opening form details.calculationNote p{font:15px/1.55 Arial,sans-serif;margin:6px 0 10px;color:var(--soft)}
+form details.calculationNote a{color:var(--accent);text-decoration:underline}
+@media(max-width:760px){
+ .siteLanguages .languagePicker summary{margin:auto}
+ .languagePicker>div{justify-content:center}
+ .br main .opening{margin-top:12px;row-gap:16px}
+ .br main .opening h1{margin:9px 0 12px}
+ .br main .opening .lead{margin:0;font-size:16px;line-height:1.5}
+ .br main .opening .eyebrow{letter-spacing:.09em}
+ .br main .opening form input{font-size:16px}
+}
+@media print{.languagePicker,.calculationNote{display:none!important}}
+.br .opening [data-pt-tool] form .calculationNote{padding:0;background:none;border:none;margin:6px 0 0}

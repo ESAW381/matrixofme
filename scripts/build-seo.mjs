@@ -1,3 +1,4 @@
+import {preloadImports,calculatorNote,languagePicker,homeScripts} from './mobile.mjs';
 import {buildEditions} from './editions.mjs';
 import {controls as spanishControls} from './es-form.mjs';
 import {controls} from './pt-form.mjs';
@@ -35,7 +36,7 @@ for (const [path,html] of pages) {
         : '<a href="'+href+'" lang="'+locale+'" hreflang="'+locale+'">'+label+'</a>').join('');
       if(!output.includes('</header>'))throw Error('Missing navigation header on '+path);
       const caption={en:'Language',it:'Lingua',pl:'Język',fr:'Langue',de:'Sprache',ru:'Язык',tr:'Dil'}[locale] || 'Idioma';
-      output=output.replace('</header>','</header><!-- switch:start --><nav class="siteLanguages" aria-label="'+caption+'"><span>'+caption+'</span>'+menu+'</nav><!-- switch:end -->');
+      output=output.replace('</header>','</header><!-- switch:start --><nav class="siteLanguages" aria-label="'+caption+'">'+languagePicker(caption,options.find(x=>x.current).label,menu)+'</nav><!-- switch:end -->');
     }
   }
   if (locale==='pt-BR' && tools[key]) {
@@ -57,6 +58,9 @@ for (const [path,html] of pages) {
     output=output.replace(/<!-- form:start -->[\s\S]*?<!-- form:end -->/g,'')
       .replace(marker,marker+'<!-- form:start -->'+spanishControls(tools[key])+'<!-- form:end -->');
   }
+  if(key==='/')output=calculatorNote(output,locale);
+  if(path==='/')output=homeScripts(output);
+  output=preloadImports(output);
   if (output!==read(path)) writeFileSync(file(path),output);
 }
 writeFileSync('sitemap.xml',sitemap);
