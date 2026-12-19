@@ -34,3 +34,17 @@ for(const lang of ['it','pl','fr','ru','de','tr'])test(lang+' personal, guide an
  assert.match(table,/18 \+ 10 = 28 → 10/);
  assert.doesNotMatch(table,/undefined|NaN/);
 });
+test('worked examples match chart centers and distinguish the two Moon positions',()=>{
+ const a=math.chart('1994-07-29'),b=math.chart('2000-02-29');
+ for(const lang of ['it','pl','fr','ru','de','tr']){
+  const doc=read(routes.switchTo('/compatibility/',lang).slice(1)+'index.html');
+  const data=JSON.parse(doc.split('id="edition">')[1].split('</script>')[0]);
+  const view=matrixView(data,'/');
+  assert.ok(view.centerExample(a,b,math.reduce).startsWith('10 + 3 = 13 · '));
+  assert.ok(doc.includes('<strong>'+view.centerExample(a,b,math.reduce)+'</strong>'));
+  assert.equal(new Set(data[16]).size,2);
+  for(const prompt of data[16])assert.ok(view.lines(a).includes(prompt));
+  const pair=view.pair(a,b,math.reduce);
+  assert.equal(pair.split(data[11][7]).length,2);
+ }
+});

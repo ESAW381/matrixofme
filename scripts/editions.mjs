@@ -5,6 +5,14 @@ import {matrixView} from '../i18n/matrix-view.mjs';
 import {symbols as es} from '../i18n/es-results.mjs';
 import {symbols as br} from '../i18n/pt-symbols.mjs';
 import {specialists} from './specialists.mjs';
+const moonPrompts={
+ pl:['Bliska osoba nie odpisuje. Co wiesz na pewno, a o co możesz ją zapytać, zanim uznasz, że się złości?', 'Która kwota w budżecie jest tylko szacunkiem? Porównaj ją z ostatnim rachunkiem.'],
+ tr:['Mesajınıza henüz yanıt gelmedi. Karşınızdakinin kırıldığını varsaymadan önce ona ne sorabilirsiniz?', 'Bütçenizde hangi tutarı tahmini olarak yazdınız? Son faturayla karşılaştırın.'],
+ fr:['Un message reste sans réponse. Avant de conclure que l’autre vous en veut, quelle question pourriez-vous lui poser ?', 'Quelle dépense avez-vous estimée de mémoire ? Comparez ce montant à celui de votre dernière facture.'],
+ it:['Un messaggio resta senza risposta. Prima di pensare che l’altra persona ce l’abbia con te, che cosa potresti chiederle?', 'Quale spesa hai stimato a memoria? Confronta la cifra con quella dell’ultima bolletta.'],
+ de:['Eine Nachricht bleibt unbeantwortet. Was könntest du fragen, bevor du annimmst, dass die andere Person verärgert ist?', 'Welchen Betrag hast du im Haushaltsplan nur geschätzt? Vergleiche ihn mit der letzten Rechnung.'],
+ ru:['На сообщение пока нет ответа. Что можно спросить у близкого человека, прежде чем решить, что он обиделся?', 'Какую сумму расходов вы записали по памяти? Сравните её с суммой в последнем счёте.']
+};
 export function buildEditions(){
  const {chart,reduce}=runInNewContext(readFileSync('core.js','utf8')+';({chart,reduce})',{document:{getElementById:()=>null}});
  const sample=chart('1994-07-29'),other=chart('2000-02-29');
@@ -29,6 +37,7 @@ export function buildEditions(){
   const [[g,c],nav,titles,leads,u,l,h,r,p,end,names,questions,extra,,themes,lesson]=copy;
   const paths=['/'+locale+'/','/'+locale+'/'+g+'/','/'+locale+'/'+c+'/'];
   const reference=specialists(locale,copy,paths,brand,samples);
+  copy[16]=moonPrompts[locale];
   const view=matrixView(copy,reference?.url || paths[1]);
   const [date,second]=['1994-07-29','2000-02-29'].map(d=>new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(d)));
   const example='<div class="matrixSplit">'+view.diagram(sample)+view.personal(sample)+'</div>';
@@ -39,7 +48,7 @@ export function buildEditions(){
   const story=[
    '<h2>'+h[0]+'</h2><p>'+h[1]+'</p><p>'+h[2]+'</p><h3>'+u[9]+' · '+date+'</h3>'+example+'<h2>'+h[3]+'</h2><p>'+h[4]+'</p><h3>'+l[3]+' · '+l[4]+'</h3>'+view.lines(sample)+'<p>'+h[5]+'</p>'+exercise,
    '<h2>'+r[0]+'</h2><p>'+date+' · '+r[1]+'</p>'+example+'<div class="worked"><strong>'+l[2]+' · 15 → 20 → 5</strong><p>10 + 5 = 15 · 15 + 5 = 20</p><p>'+r[2]+'</p></div><h2>'+r[3]+'</h2><p>'+r[4]+'</p>'+view.lines(sample)+exercise,
-   '<h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>'+l[17]+'</p><h3>'+date+' + '+second+'</h3>'+view.pair(sample,other,reduce)+'<div class="worked"><strong>11 + 3 = 13 · '+names[12]+'</strong><p>'+p[2]+'</p></div><h2>'+p[3]+'</h2><p>'+p[4]+'</p><p>'+p[5]+' <a href="'+paths[0]+'">'+nav[0]+' →</a></p>'
+   '<h2>'+p[0]+'</h2><p>'+p[1]+'</p><p>'+l[17]+'</p><h3>'+date+' + '+second+'</h3>'+view.pair(sample,other,reduce)+'<div class="worked"><strong>'+view.centerExample(sample,other,reduce)+'</strong><p>'+p[2]+'</p></div><h2>'+p[3]+'</h2><p>'+p[4]+'</p><p>'+p[5]+' <a href="'+paths[0]+'">'+nav[0]+' →</a></p>'
   ];
   paths.forEach((path,i)=>{
    if(routes.resolve(path)?.key!==['/','/how-to-read/','/compatibility/'][i])throw Error(path);
@@ -61,7 +70,7 @@ export function buildEditions(){
 <p>${u[7]}</p><p role="alert" id="error"></p><button disabled class="primary">${u[pair?2:1]}</button><button disabled type="button" data-demo>${u[3]}</button><button disabled type="reset">${u[4]}</button></form></div>
 <section id="localResult" hidden></section><article>${reference?.links || ''}${story[i]}${i===2?reference?.pair || "":""}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
 <footer><div>Matrix of Me</div><div>${links.join(' ')}</div><div><a href="/privacy/" hreflang="en">Privacy (English)</a> · <a href="/contact/" hreflang="en">Contact (English)</a></div></footer>
-<script type="application/json" id="edition">${JSON.stringify(copy.map((v,j)=>[4,5,9,10,11,13].includes(j)?v:null))}</script></body></html>`;
+<script type="application/json" id="edition">${JSON.stringify(copy.map((v,j)=>[4,5,9,10,11,13,14,16].includes(j)?v:null))}</script></body></html>`;
    mkdirSync('.'+path,{recursive:true});writeFileSync('.'+path+'index.html',out);
   });
  }
