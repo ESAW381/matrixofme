@@ -139,6 +139,7 @@ export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-
   },
   "it": {
     "/": "/it/",
+    "/karmic-tail-calculator/": "/it/coda-karmica/",
     "/how-to-read/": "/it/come-leggere/",
     "/compatibility/": "/it/compatibilita/"
   },
@@ -150,6 +151,7 @@ export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-
   },
   "ru": {
     "/": "/ru/",
+    "/karmic-tail-calculator/": "/ru/karmicheskiy-hvost/",
     "/how-to-read/": "/ru/kak-chitat/",
     "/compatibility/": "/ru/sovmestimost/"
   },
@@ -158,4 +160,4 @@ export const routes = createRoutes({'pt-BR':{"/":"/pt-br/","/how-to-read/":"/pt-
     "/how-to-read/": "/tr/nasil-okunur/",
     "/compatibility/": "/tr/uyum/"
   }
-}} , [{pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/'}]);
+}} , [{pl:'/pl/znaczenie-liczb/',tr:'/tr/sayilarin-anlamlari/',it:'/it/significato-numeri/',ru:'/ru/znachenie-chisel/'}]);

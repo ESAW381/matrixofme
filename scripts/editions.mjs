@@ -45,7 +45,7 @@ export function buildEditions(){
 <main id="main"><div class="opening"><div><span class="eyebrow">Matrix of Me · ${nav[i]}</span><h1>${titles[i]}</h1><p class="lead">${leads[i]}</p></div>
 <form id="localForm" data-guide="${reference?.url || paths[1]}" novalidate autocomplete="off">${(pair?[' A',' B']:['']).map(s=>'<label>'+u[0]+s+'<input type="date" required aria-describedby="error"></label>').join('')}
 <p>${u[7]}</p><p role="alert" id="error"></p><button disabled class="primary">${u[pair?2:1]}</button><button disabled type="button" data-demo>${u[3]}</button><button disabled type="reset">${u[4]}</button></form></div>
-<section id="localResult" hidden></section><article>${reference?.links || ''}${story[i]}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
+<section id="localResult" hidden></section><article>${reference?.links || ''}${story[i]}${i===2?reference?.pair || "":""}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
 <footer><div>Matrix of Me</div><div>${links.join(' ')}</div><div><a href="/privacy/" hreflang="en">Privacy (English)</a> · <a href="/contact/" hreflang="en">Contact (English)</a></div></footer>
 <script type="application/json" id="edition">${JSON.stringify(copy.map((v,j)=>[4,5,9,10,11,13].includes(j)?v:null))}</script></body></html>`;
    mkdirSync('.'+path,{recursive:true});writeFileSync('.'+path+'index.html',out);
