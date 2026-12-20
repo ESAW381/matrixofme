@@ -119,7 +119,7 @@ function mount(root){
     field.setAttribute('aria-invalid','true');field.focus();return;
    }
   }
-  show(charts,false);
+  show(charts,false);window.momComplete?.(form,pairMode?'compatibility_complete':'personal_complete');
  };
  form.querySelector('[data-demo]').onclick=()=>{
   form.reset();show(['1992-07-09','1990-05-14'].slice(0,fields.length).map(d=>math.chart(d)),true);

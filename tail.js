@@ -71,7 +71,7 @@ $('result').addEventListener('click',e=>{
 $('bycode').onsubmit=e=>{
  e.preventDefault()
  document.querySelector('form').reset()
- try{check($('code').value)}catch{show('Enter three numbers from 1 to 22, like 15-20-5.')}
+ try{check($('code').value);if($('result').querySelector('.tailPoint'))window.momComplete?.(e.currentTarget,'karmic_tail_complete')}catch{show('Enter three numbers from 1 to 22, like 15-20-5.')}
 }
 document.querySelector('form').onsubmit=e=>{
  e.preventDefault()
@@ -79,7 +79,7 @@ document.querySelector('form').onsubmit=e=>{
  const d=$('dd').value,y=$('yy').value,m=$('mm').value
  try{
  if(!/^\d{1,2}$/.test(d)||!m||!/^\d{4}$/.test(y))throw Error()
- const c=chart([y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'));check(c.tail.join('-'),c.p.E)
+ const c=chart([y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'));check(c.tail.join('-'),c.p.E);window.momComplete?.(e.currentTarget,'karmic_tail_complete')
  }catch{show('Enter a valid birth date on or before today.')}
 }
 $('demo').onclick=()=>{document.querySelector('form').reset();$('code').value='15-20-5';check('15-20-5')}

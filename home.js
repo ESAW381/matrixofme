@@ -115,7 +115,7 @@ $('demo').onclick=()=>{
 document.querySelector('form').onsubmit=e=>{e.preventDefault();try{
 const d=$('dd').value,y=$('yy').value,m=$('mm').value
 if(!/^\d{1,2}$/.test(d)||!m||!/^\d{4}$/.test(y))throw Error()
-data=chart([y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'));sample=false;$('err').textContent='';draw();focusEl('fig')
+data=chart([y,m.padStart(2,'0'),d.padStart(2,'0')].join('-'));sample=false;$('err').textContent='';draw();focusEl('fig');window.momComplete?.(e.currentTarget,'personal_complete')
 }catch{$('err').textContent='Enter a valid birth date on or before today.'}}
 draw()
 

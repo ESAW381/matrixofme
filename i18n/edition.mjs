@@ -104,7 +104,7 @@ form.onsubmit=e=>{
   try{values.push(window.chart(f.value,{today}))}
   catch{error.textContent=u[6];f.setAttribute('aria-invalid','true');f.focus();return}
  }
- show(values,false);
+ show(values,false);window.momComplete?.(form,values.length===2?'compatibility_complete':'personal_complete');
 };
 form.querySelector('[data-demo]').onclick=()=>{
  form.reset();

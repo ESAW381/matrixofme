@@ -71,9 +71,13 @@
  }
  form.oninput=e=>{clear();(e.target===code?date:code).value=''};
  form.onreset=clear;
- form.onsubmit=e=>{e.preventDefault();if(code.value.trim()&&!date.value)check();else calculate()};
+ function submit(useCode){
+  if(useCode)check();else calculate();
+  if(!output.hidden)window.momComplete?.(form,'karmic_tail_complete');
+ }
+ form.onsubmit=e=>{e.preventDefault();submit(code.value.trim()&&!date.value)};
  form.querySelector('#demo').onclick=()=>{form.reset();date.value=demo;calculate()};
- form.querySelector('#check').onclick=check;
+ form.querySelector('#check').onclick=()=>submit(true);
  buttons.forEach(b=>b.onclick=()=>{form.reset();code.value=b.textContent;check()});
  for(const button of [...buttons,...form.querySelectorAll('button')])button.disabled=false;
 })();

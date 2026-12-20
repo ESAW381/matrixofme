@@ -4,12 +4,21 @@
  const panel=document.getElementById('analytics-choice'),settings=document.getElementById('analytics-settings');
  const allow=panel.querySelector('[data-allow]'),decline=panel.querySelector('[data-decline]');
  let started=false;
+ // Count one successful result per edited form. Never read field values.
+ const edited=new WeakSet();
+ addEventListener('input',e=>{if(e.target.form)edited.add(e.target.form)},true);
+ addEventListener('reset',e=>edited.delete(e.target),true);
+ function gtag(){window.dataLayer.push(arguments)}
+ window.momComplete=(form,type)=>{
+  if(!edited.delete(form)||!started||window[off])return;
+  if(!['personal_complete','compatibility_complete','karmic_tail_complete'].includes(type))return;
+  try{gtag('event',type,{send_to:id})}catch{} // Never interrupt the calculator.
+ };
  function start(){
   if(started)return;
   started=true;
   window[off]=false;
   window.dataLayer=window.dataLayer||[];
-  function gtag(){window.dataLayer.push(arguments)}
   const access={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'};
   gtag('consent','default',access);
   gtag('js',new Date());

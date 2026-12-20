@@ -109,7 +109,7 @@ form.onsubmit=e=>{
    $(id).focus();return
   }
  }
- renderPair(...charts,false)
+ renderPair(...charts,false);window.momComplete?.(form,'compatibility_complete')
 }
 $('demo').onclick=()=>{form.reset();clearPair();renderPair(chart('1994-07-29'),chart('2000-02-29'),true)}
 $('clearData').onclick=()=>{form.reset();clearPair();$('first').focus()}
