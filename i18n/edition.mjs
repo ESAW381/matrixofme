@@ -15,6 +15,14 @@ function show(values,sample){
  const heading=sample?u[9]:u[8];
  result.innerHTML='<h2 tabindex="-1">'+heading+'</h2><button type="button" class="print">'+u[5]+'</button>'+
  (b?view.pair(a,b,window.reduce):'<div class="matrixSplit">'+view.diagram(a)+'<div><h3>'+l[5]+' · '+a.p.E+' · '+names[a.p.E-1]+'</h3><p>'+questions[a.p.E-1]+'</p>'+view.personal(a)+'</div></div><div data-lines></div>'+view.lines(a))+'<p>'+text[9][0]+'</p>';
+ if(!b && document.documentElement.lang==='ru'){
+  const steps=document.createElement('details');
+  const arc=n=>'<a href="'+form.dataset.guide+'#a'+n+'">'+n+' · '+names[n-1]+'</a>';
+  steps.innerHTML='<summary>Как получились мои числа</summary><p>Кармический хвост сверху вниз</p><ol>'+
+   a.tail.map(n=>'<li>'+arc(n)+'</li>').join('')+'</ol><p>Первое число хвоста служит началом линии любви. Последнее число — основание схемы. Его расчёт показан выше.</p>'+
+   view.lineSteps(a)+'<p>Под сердцем — '+arc(a.p.Love)+'<br>На линии денег — '+arc(a.p.Money)+'</p><a href="/ru/kak-chitat/#razbor">Разобрать пример по шагам</a>';
+  result.querySelector('[data-lines]').before(steps);
+ }
  if(document.documentElement.lang==='fr'){
   const box=document.createElement('section');
   box.className='worked';

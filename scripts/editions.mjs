@@ -1,3 +1,4 @@
+import {russianQuestions,russianPages} from './russian.mjs';
 import {frenchQuestions,frenchPages} from './french.mjs';
 import {germanQuestions,home as deHome,guide as deGuide} from './german.mjs';
 import {italianQuestions,home as itHome,guide as itGuide} from './italian.mjs';
@@ -44,6 +45,7 @@ export function buildEditions(){
   const reference=specialists(locale,copy,paths,brand,samples,undefined,chart);
   copy[16]=moonPrompts[locale];
   if(locale==='tr')copy[17]=lineQuestions(copy[16]);
+  if(locale==='ru')copy[17]=russianQuestions(copy[16]);
   if(locale==='fr')copy[17]=frenchQuestions(copy[16]);
   if(locale==='de')copy[17]=germanQuestions(copy[16]);
   if(locale==='it')copy[17]=italianQuestions(copy[16]);
@@ -77,7 +79,7 @@ export function buildEditions(){
 <main id="main"><div class="opening"><div><span class="eyebrow">Matrix of Me · ${nav[i]}</span><h1>${titles[i]}</h1><p class="lead">${leads[i]}</p></div>
 <form id="localForm" data-guide="${reference?.url || paths[1]}" novalidate autocomplete="off">${(pair?[' A',' B']:['']).map(s=>'<label>'+u[0]+s+'<input type="date" required aria-describedby="error"></label>').join('')}
 <p>${u[7]}</p><p role="alert" id="error"></p><button disabled class="primary">${u[pair?2:1]}</button><button disabled type="button" data-demo>${u[3]}</button><button disabled type="reset">${u[4]}</button></form></div>
-<section id="localResult" hidden></section><article>${reference?.links || ''}${locale==='pl'&&i===0?start:''}${locale==='tr'?[trHome,trGuide,''][i]:locale==='it'?[itHome,itGuide,''][i]:locale==='de'?[deHome,deGuide,''][i]:locale==='fr'?frenchPages[i]:''}${story[i]}${i===2?reference?.pair || "":""}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
+<section id="localResult" hidden></section><article>${reference?.links || ''}${locale==='pl'&&i===0?start:''}${locale==='tr'?[trHome,trGuide,''][i]:locale==='it'?[itHome,itGuide,''][i]:locale==='de'?[deHome,deGuide,''][i]:locale==='fr'?frenchPages[i]:locale==='ru'?russianPages[i]:''}${story[i]}${i===2?reference?.pair || "":""}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
 <footer><div>Matrix of Me</div><div>${links.join(' ')}</div><div><a href="/privacy/" hreflang="en">Privacy (English)</a> · <a href="/contact/" hreflang="en">Contact (English)</a></div></footer>
 <script type="application/json" id="edition">${JSON.stringify(copy.map((v,j)=>[4,5,9,10,11,13,14,16,17].includes(j)?v:null))}</script></body></html>`;
    mkdirSync('.'+path,{recursive:true});writeFileSync('.'+path+'index.html',out);
