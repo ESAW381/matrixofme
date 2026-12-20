@@ -15,6 +15,19 @@ function show(values,sample){
  const heading=sample?u[9]:u[8];
  result.innerHTML='<h2 tabindex="-1">'+heading+'</h2><button type="button" class="print">'+u[5]+'</button>'+
  (b?view.pair(a,b,window.reduce):'<div class="matrixSplit">'+view.diagram(a)+'<div><h3>'+l[5]+' · '+a.p.E+' · '+names[a.p.E-1]+'</h3><p>'+questions[a.p.E-1]+'</p>'+view.personal(a)+'</div></div><div data-lines></div>'+view.lines(a))+'<p>'+text[9][0]+'</p>';
+ if(!b && document.documentElement.lang==='de'){
+  const other=window.chart(dates[0].value,{rule:'subtract',today});
+  const steps=document.createElement('details');
+  const labels={A:u[13],B:u[14],C:l[6],D:l[7],E:l[5]};
+  const keys=Object.keys(labels);
+  const first=keys.find(k=>a.p[k]!==other.p[k]);
+  const rows=keys.map(k=>'<tr><th scope="row">'+labels[k]+'</th><td>'+a.p[k]+'</td><td>'+other.p[k]+'</td></tr>').join('');
+  steps.innerHTML='<summary>Rechenwege vergleichen</summary><p>Bei Zahlen über 22 addiert dieser Rechner die Ziffern. Die Vergleichsspalte zieht stattdessen so oft 22 ab, bis der Wert zwischen 1 und 22 liegt.</p>'+
+   '<table class="sums"><thead><tr><th>Position</th><th>Quersumme</th><th>22 abziehen</th></tr></thead><tbody>'+rows+'</tbody></table><p>'+
+   (first?'Erster Unterschied bei „'+labels[first]+'“. Aus '+a.trace[first].total+' wird hier '+a.p[first]+', beim Abziehen ergibt sich '+other.p[first]+'.':'Bei diesen fünf Positionen stimmen beide Rechenwege überein.')+
+   '</p><a href="/de/lesen/#linien">Liebeslinie und Geldlinie vergleichen</a>';
+  result.querySelector('[data-lines]').before(steps);
+ }
  if(!b && document.documentElement.lang==='it'){
   const steps=document.createElement('details');
   steps.innerHTML='<summary>Verifica le somme delle linee</summary><p>Parti dal centro. Per l’amore aggiungi la base, per il denaro aggiungi il valore dell’anno. Somma i due risultati per trovare il punto di equilibrio.</p>'+view.lineSteps(a)+'<a href="/it/come-leggere/#linee">Come interpretare i numeri ripetuti</a>';
