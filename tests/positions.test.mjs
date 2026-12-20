@@ -21,7 +21,7 @@ for(const [lang,path] of Object.entries(routes.alternates('/pl/znaczenie-liczb/'
   for(const [,id,html] of cards){
    const n=Number(id);
    const rows=[...html.matchAll(/data-position="(\w+)"><strong>[^<]+<\/strong> · <time datetime="([\d-]+)"/g)];
-   assert.deepEqual(rows.map(row=>row[1]),[centers.has(n)?'E':'A',hearts.has(n)?'Love':'B']);
+   assert.deepEqual(rows.map(row=>row[1]),[centers.has(n)?'E':'A',hearts.has(n)?'Love':'B',...(lang==='pl'&&n>2?['Money']:[])]);
    for(const [,key,date] of rows)assert.equal(chart(date).p[key],n);
   }
  });
@@ -39,4 +39,25 @@ test('English day and month swaps preserve the center and line values',()=>{
    assert.equal(c.p.E,center);assert.equal(c.love.join('-'),love);assert.equal(c.money.join('-'),money);
   }
  }
+});
+test('Polish money examples cover exactly the reachable values',()=>{
+ const possible=new Set();
+ for(let y=1;y<=22;y++)for(let s=2;s<=34;s++){
+  const base=reduce(s+y),center=reduce(s+y+base),right=reduce(center+y);
+  possible.add(reduce(right+reduce(right+reduce(base+center))));
+ }
+ const html=read('pl/znaczenie-liczb/index.html');
+ const values=[...html.matchAll(/data-position="Money".*?datetime="([0-9-]+)"/g)].map(m=>chart(m[1]).p.Money);
+ assert.equal(values.length,20);
+ assert.deepEqual(new Set(values),possible);
+});
+test('Polish reversed tails have different bases and the same center',()=>{
+ for(const [date,code] of [['1999-01-07','9-9-18'],['1999-01-16','18-9-9']]){
+  const c=chart(date);
+  assert.equal(c.p.E,9);
+  assert.equal(c.tail.join('-'),code);
+ }
+ const c=chart('1994-07-29');
+ assert.equal(c.love.join(), '15,18,3');
+ assert.equal(c.money.join(),c.love.join());
 });

@@ -1,10 +1,12 @@
+import {polishExamples,compare} from './polish.mjs';
 import {brazilGuides} from './brazil.mjs';
 import {readings,regional} from './readings.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {routes,english} from '../i18n/routes.mjs';
 
 const references=JSON.parse(readFileSync('i18n/editions/references.json','utf8'));
-export function specialists(locale,copy,paths,brand,samples,symbols){
+export function specialists(locale,copy,paths,brand,samples,symbols,chart){
+ const pl=locale==='pl'?polishExamples(chart):null;
  const ref=references[locale];if(!ref)return;
  const t=ref.tail;
  const [nav,end,names,themes,questions]=symbols
@@ -55,17 +57,17 @@ export function specialists(locale,copy,paths,brand,samples,symbols){
  function position(key,n,question){
   const date=samples[key][n];
   if(!date)throw Error('Missing date for '+key+n);
-  return '<p data-position="'+key+'"><strong>'+labels[key]+'</strong> · '+time(date)+'<br>'+question+'</p>';
+  return '<p data-position="'+key+'"><strong>'+labels[key]+'</strong> · '+time(date)+'<br>'+(pl?pl.formula(key,date)+'<br>':'')+question+'</p>';
  }
  const readMore=n=>{
   const detail=details.find(([path])=>path===url+n+'/');
   return detail?'<p><a href="'+detail[0]+'">'+detail[1]+' →</a></p>':'';
  };
- const cards=examples.map(([center,heart],i)=>`<details id="a${i+1}"><summary>${i+1} · ${names[i]} — ${themes[i]}</summary>${position(samples.E[i+1]?'E':'A',i+1,center)}${position(samples.Love[i+1]?'Love':'B',i+1,heart)}${readMore(i+1)}<p><a href="#numbers">${ref.again} ↑</a></p></details>`).join('');
+ const cards=examples.map(([center,heart],i)=>`<details id="a${i+1}"><summary>${i+1} · ${names[i]} — ${themes[i]}</summary>${position(samples.E[i+1]?'E':'A',i+1,center)}${position(samples.Love[i+1]?'Love':'B',i+1,heart)}${pl?pl.money(i+1,time):""}${readMore(i+1)}<p><a href="#numbers">${ref.again} ↑</a></p></details>`).join('');
  page(url,ref.title,
- ref.desc,
+ pl?'Sprawdź znaczenie liczb od 1 do 22 w matrycy losu. Wybierz liczbę, porównaj jej położenie i sprawdź obliczenia na przykładach z datami urodzenia.':ref.desc,
  grid+'</div><article class="reference"><h2>'+ref.example+'</h2><p>'+
- ref.text+
+ ref.text+(pl?'</p><p>Na przykład 29 lipca 1994 r. obie linie mają układ 15 → 18 → 3. Dodaj skrajne liczby, aby sprawdzić środkową. Wybierz liczbę poniżej i porównaj pytania dotyczące relacji i pieniędzy. Każda podana data jest osobnym przykładem.':'')+
  '</p><p>'+ref.note+' <a href="'+paths[0]+'">'+nav[0]+' →</a></p><h2>'+ref.heading+'</h2>'+detailLinks(url)+'<div class="arcList">'+cards+'</div><h2>'+ref.faq+'</h2><p>'+ref.answer+'</p>');
  if(tail){
  const codes=english.filter(k=>k.startsWith('/karmic-tail/')).map(k=>k.split('/')[2]).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
@@ -73,9 +75,9 @@ export function specialists(locale,copy,paths,brand,samples,symbols){
   const {date,center}=samples.tail[code], [first,second,base]=code.split('-');
   return '<p hidden data-code="'+code+'"><strong>'+ref.exampleLabel+' · '+time(date)+'</strong><br>'+t.verify+'<br>'+t.center+' · '+center+' · '+t.base+' · '+base+'<br>'+center+' + '+base+' → '+first+'<br>'+first+' + '+base+' → '+second+'</p>';
  }).join('');
- page(tail,t.title,t.desc,
+ page(tail,t.title,pl?'Oblicz ogon karmiczny z daty urodzenia lub wpisz trzy liczby. Sprawdź 26 kodów i zobacz, dlaczego 9-9-18 i 18-9-9 dają różne odczyty.':t.desc,
  `<form id="tail" novalidate autocomplete="off"><label>${dateLabel}<input type="date" required></label><button disabled class="primary">${t.calculate}</button><button type="button" disabled id="demo">${demoLabel}</button><p>${t.orText}</p><label>${t.code}<input type="text" maxlength="24" placeholder="${locale==='es'?'21-4-10':'15-20-5'}"></label><button disabled id="check" type="button">${t.check}</button><button disabled type="reset">${resetLabel}</button><p role="alert"></p><small>${privacy}</small></form></div>
- <section id="localResult" hidden></section><template id="checks">${checks}</template><article>${t.article}
+ <section id="localResult" hidden></section><template id="checks">${checks}</template><article>${t.article}${pl?compare:""}
  <h2>${t.list}</h2>${detailLinks(tail)}<div id="codes" class="nextPages">${codes.map(c=>'<button type="button" disabled>'+c+'</button>').join(' ')}</div>
  <script type="application/json" id="prompts">${JSON.stringify({prompts:names.map((n,i)=>[n,questions[i]]),url,invalidDate,demo:locale==="es"?"1992-07-09":locale==="ru"?"2000-02-29":"1994-07-29",messages:{...t,article:undefined}})}</script>`,true);
  }

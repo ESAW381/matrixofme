@@ -15,6 +15,22 @@ function show(values,sample){
  const heading=sample?u[9]:u[8];
  result.innerHTML='<h2 tabindex="-1">'+heading+'</h2><button type="button" class="print">'+u[5]+'</button>'+
  (b?view.pair(a,b,window.reduce):'<div class="matrixSplit">'+view.diagram(a)+'<div><h3>'+l[5]+' · '+a.p.E+' · '+names[a.p.E-1]+'</h3><p>'+questions[a.p.E-1]+'</p>'+view.personal(a)+'</div></div><div data-lines></div>'+view.lines(a))+'<p>'+text[9][0]+'</p>';
+ if(!b && document.documentElement.lang==='pl'){
+  const nav=document.createElement('nav');
+  nav.className='nextPages';
+  nav.setAttribute('aria-label','Znaczenie liczb w twojej matrycy');
+  for(const [key,label] of [['E','Środek'],['Love','Serce'],['Money','Finanse']]){
+   const link=document.createElement('a');
+   link.href=form.dataset.guide+'#a'+a.p[key];
+   link.textContent=label+' · '+a.p[key]+' · '+names[a.p[key]-1];
+   nav.append(link);
+  }
+  const tail=document.createElement('a');
+  tail.href='/pl/ogon-karmiczny/';
+  tail.textContent='Sprawdź ogon karmiczny · '+a.tail.join('-');
+  nav.append(tail);
+  result.querySelector('[data-lines]').before(nav);
+ }
  if(!b)window.mountChartPaths(result.querySelector('[data-lines]'),a,l);
  result.querySelector('.print').onclick=()=>window.print();
  result.hidden=false;

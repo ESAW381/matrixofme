@@ -31,6 +31,25 @@
   output.innerHTML='<h2 tabindex="-1">'+t.name+' · '+values.join(' → ')+'</h2><p>'+explanation+'</p><ol>'+
    values.map((n,i)=>'<li><strong>'+steps[i]+'</strong> <a href="'+url+'#a'+n+'">'+n+' · '+prompts[n-1][0]+'</a><p>'+prompts[n-1][1]+'</p></li>').join('')+'</ol><p>'+t.disclaimer+'</p>';
   const check=document.querySelector('#checks').content.querySelector('[data-code="'+values.join('-')+'"]').cloneNode(true);
+  if(document.documentElement.lang==='pl'){
+   const [first,middle,base]=values;
+   const examples=catalog.filter(item=>item.startsWith(first+'-')&&item!==values.join('-'));
+   const alternative=examples.find(item=>item.split('-')[1]===String(middle))||examples[0];
+   if(alternative){
+    const line=document.createElement('p');
+    line.textContent='Podobny kod: '+alternative+'. '+(alternative.split('-')[1]===String(middle)?
+      'Pierwsze dwie liczby są takie same. Sprawdź podstawę wykresu. W wybranym kodzie to '+base+'.':
+      'Oba kody zaczynają się od '+first+'. Porównaj drugi punkt. W wybranym kodzie to '+middle+'.');
+
+    output.querySelector('ol').before(line);
+   }
+  }
+  if(document.documentElement.lang==='pl' && ['9-9-18','18-9-9'].includes(values.join('-'))){
+   const compare=document.createElement('a');
+   compare.href='#kolejnosc';
+   compare.textContent='Porównaj 9-9-18 i 18-9-9. Oba kody są poprawne.';
+   check.append(document.createElement('br'),compare);
+  }
   check.hidden=false;
   output.querySelector('ol').before(check);
   const link=document.querySelector('article a[href$="/'+values.join('-')+'/"]');
