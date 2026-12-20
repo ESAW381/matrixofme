@@ -15,7 +15,12 @@ function show(values,sample){
  const heading=sample?u[9]:u[8];
  result.innerHTML='<h2 tabindex="-1">'+heading+'</h2><button type="button" class="print">'+u[5]+'</button>'+
  (b?view.pair(a,b,window.reduce):'<div class="matrixSplit">'+view.diagram(a)+'<div><h3>'+l[5]+' · '+a.p.E+' · '+names[a.p.E-1]+'</h3><p>'+questions[a.p.E-1]+'</p>'+view.personal(a)+'</div></div><div data-lines></div>'+view.lines(a))+'<p>'+text[9][0]+'</p>';
- if(!b && text[17]){
+ if(!b && document.documentElement.lang==='it'){
+  const steps=document.createElement('details');
+  steps.innerHTML='<summary>Verifica le somme delle linee</summary><p>Parti dal centro. Per l’amore aggiungi la base, per il denaro aggiungi il valore dell’anno. Somma i due risultati per trovare il punto di equilibrio.</p>'+view.lineSteps(a)+'<a href="/it/come-leggere/#linee">Come interpretare i numeri ripetuti</a>';
+  result.querySelector('[data-lines]').before(steps);
+ }
+ if(!b && document.documentElement.lang==='tr'){
   const nav=document.createElement('nav');
   nav.className='nextPages';
   nav.setAttribute('aria-label','Matrisinizdeki sayıların anlamları');

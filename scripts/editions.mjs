@@ -1,3 +1,4 @@
+import {italianQuestions,home as itHome,guide as itGuide} from './italian.mjs';
 import {lineQuestions,home as trHome,guide as trGuide} from './turkish.mjs';
 import {start} from './polish.mjs';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
@@ -41,13 +42,14 @@ export function buildEditions(){
   const reference=specialists(locale,copy,paths,brand,samples,undefined,chart);
   copy[16]=moonPrompts[locale];
   if(locale==='tr')copy[17]=lineQuestions(copy[16]);
+  if(locale==='it')copy[17]=italianQuestions(copy[16]);
   const view=matrixView(copy,reference?.url || paths[1]);
   const [date,second]=['1994-07-29','2000-02-29'].map(d=>new Intl.DateTimeFormat(locale,{dateStyle:'long',timeZone:'UTC'}).format(new Date(d)));
   const example='<div class="matrixSplit">'+view.diagram(sample)+view.personal(sample)+'</div>';
   const exercise='<h2>'+end[1]+' · '+second+'</h2><p>'+end[2]+'</p><details><summary>'+end[3]+'</summary>'+view.personal(other)+view.lines(other)+'</details>';
   const third=chart('1992-06-23');
   const check='<details><summary>'+end[3]+'</summary>'+view.personal(third)+view.lines(third)+'<p>'+lesson[5]+'</p></details>';
-  const marks='<h2 id="arcana">'+r[5]+'</h2><p>'+r[6]+'</p><div class="arcList">'+names.map((n,i)=>'<details id="a'+(i+1)+'"><summary>'+(i+1)+' · '+n+' — '+themes[i]+'</summary><p>'+questions[i]+(locale==='tr'&&copy[17][i+1]?'</p><p><strong>Kalp</strong> · '+copy[17][i+1][0]+'</p><p><strong>Para</strong> · '+copy[17][i+1][1]:'')+(reference?' <a href="'+reference.url+'#a'+(i+1)+'">'+reference.label+' →</a>':'')+'</p></details>').join('')+'</div>';
+  const marks='<h2 id="arcana">'+r[5]+'</h2><p>'+r[6]+'</p><div class="arcList">'+names.map((n,i)=>'<details id="a'+(i+1)+'"><summary>'+(i+1)+' · '+n+' — '+themes[i]+'</summary><p>'+questions[i]+(copy[17]?.[i+1]?'</p><p><strong>'+(locale==='it'?'Cuore':'Kalp')+'</strong> · '+copy[17][i+1][0]+'</p><p><strong>'+(locale==='it'?'Denaro':'Para')+'</strong> · '+copy[17][i+1][1]:'')+(reference?' <a href="'+reference.url+'#a'+(i+1)+'">'+reference.label+' →</a>':'')+'</p></details>').join('')+'</div>';
   const story=[
    '<h2>'+h[0]+'</h2><p>'+h[1]+'</p><p>'+h[2]+'</p><h3>'+u[9]+' · '+date+'</h3>'+example+'<h2>'+h[3]+'</h2><p>'+h[4]+'</p><h3>'+l[3]+' · '+l[4]+'</h3>'+view.lines(sample)+'<p>'+h[5]+'</p>'+exercise,
    '<h2>'+r[0]+'</h2><p>'+date+' · '+r[1]+'</p>'+example+'<div class="worked"><strong>'+l[2]+' · 15 → 20 → 5</strong><p>10 + 5 = 15 · 15 + 5 = 20</p><p>'+r[2]+'</p></div><h2>'+r[3]+'</h2><p>'+r[4]+'</p>'+view.lines(sample)+exercise,
@@ -71,7 +73,7 @@ export function buildEditions(){
 <main id="main"><div class="opening"><div><span class="eyebrow">Matrix of Me · ${nav[i]}</span><h1>${titles[i]}</h1><p class="lead">${leads[i]}</p></div>
 <form id="localForm" data-guide="${reference?.url || paths[1]}" novalidate autocomplete="off">${(pair?[' A',' B']:['']).map(s=>'<label>'+u[0]+s+'<input type="date" required aria-describedby="error"></label>').join('')}
 <p>${u[7]}</p><p role="alert" id="error"></p><button disabled class="primary">${u[pair?2:1]}</button><button disabled type="button" data-demo>${u[3]}</button><button disabled type="reset">${u[4]}</button></form></div>
-<section id="localResult" hidden></section><article>${reference?.links || ''}${locale==='pl'&&i===0?start:''}${locale==='tr'?[trHome,trGuide,''][i]:''}${story[i]}${i===2?reference?.pair || "":""}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
+<section id="localResult" hidden></section><article>${reference?.links || ''}${locale==='pl'&&i===0?start:''}${locale==='tr'?[trHome,trGuide,''][i]:locale==='it'?[itHome,itGuide,''][i]:''}${story[i]}${i===2?reference?.pair || "":""}${supplement}${practice}${i===1?marks:''}<p>${end[0]}</p><nav class="nextPages">${links.filter((_,j)=>i!==j).join('')}</nav></article></main>
 <footer><div>Matrix of Me</div><div>${links.join(' ')}</div><div><a href="/privacy/" hreflang="en">Privacy (English)</a> · <a href="/contact/" hreflang="en">Contact (English)</a></div></footer>
 <script type="application/json" id="edition">${JSON.stringify(copy.map((v,j)=>[4,5,9,10,11,13,14,16,17].includes(j)?v:null))}</script></body></html>`;
    mkdirSync('.'+path,{recursive:true});writeFileSync('.'+path+'index.html',out);
