@@ -159,6 +159,7 @@ export const routes = createRoutes({'pt-BR':{'/arcana-3/':'/pt-br/arcanos/3/','/
   },
   "tr": {
     "/": "/tr/",
+    "/karmic-tail-calculator/": "/tr/karmik-kuyruk/",
     "/how-to-read/": "/tr/nasil-okunur/",
     "/compatibility/": "/tr/uyum/"
   }

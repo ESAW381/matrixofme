@@ -27,3 +27,20 @@ test('Turkish chart selects each question from the correct line',()=>{
   assert.ok(moneyLine.includes(strings[17][money][1]));
  }
 });
+
+test('Turkish tail lookup has local links, 26 distinct examples and reciprocal language links',()=>{
+ const path='/tr/karmik-kuyruk/';
+ const page=read(path.slice(1)+'index.html');
+ for(const dir of ['','uyum/','nasil-okunur/','sayilarin-anlamlari/']){
+  assert.ok(read('tr/'+dir+'index.html').includes('href="'+path+'"'));
+ }
+ const examples=[...page.matchAll(/Günlük hayattan bir örnek<\/strong><br>([^<]+)/g)];
+ assert.equal(new Set(examples.map(m=>m[1])).size,26);
+ const settings=JSON.parse(page.split('id="prompts">')[1].split('</script>')[0]);
+ assert.equal(settings.url,'/tr/sayilarin-anlamlari/');
+ assert.equal(chart(settings.demo).tail.join('-'),'15-20-5');
+ const locales=[...page.matchAll(/hreflang="(?!x-default)[^"]+" href="https:\/\/matrixofme.com\/([^"]+)"/g)];
+ assert.equal(locales.length,9);
+ for(const [,route] of locales)assert.ok(read(route+'index.html').includes('hreflang="tr" href="https://matrixofme.com'+path+'"'));
+ assert.doesNotMatch(page,/undefined|Ogon karmiczny/);
+});

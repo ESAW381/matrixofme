@@ -1,3 +1,4 @@
+import {tail as turkishTail,situations} from './turkish-tail.mjs';
 import {polishExamples,compare} from './polish.mjs';
 import {brazilGuides} from './brazil.mjs';
 import {readings,regional} from './readings.mjs';
@@ -8,7 +9,7 @@ const references=JSON.parse(readFileSync('i18n/editions/references.json','utf8')
 export function specialists(locale,copy,paths,brand,samples,symbols,chart){
  const pl=locale==='pl'?polishExamples(chart):null;
  const ref=references[locale];if(!ref)return;
- const t=ref.tail;
+ const t=locale==='tr'?turkishTail:ref.tail;
  const [nav,end,names,themes,questions]=symbols
   ? [ref.nav,[ref.end],...[0,1,2].map(col=>symbols.map(row=>row[col]))]
   : [copy[1],copy[9],copy[10],copy[14],copy[11]];
@@ -71,9 +72,10 @@ export function specialists(locale,copy,paths,brand,samples,symbols,chart){
  '</p><p>'+ref.note+' <a href="'+paths[0]+'">'+nav[0]+' →</a></p><h2>'+ref.heading+'</h2>'+detailLinks(url)+'<div class="arcList">'+cards+'</div><h2>'+ref.faq+'</h2><p>'+ref.answer+'</p>');
  if(tail){
  const codes=english.filter(k=>k.startsWith('/karmic-tail/')).map(k=>k.split('/')[2]).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ if(locale==='tr' && codes.some(code=>!situations[code]))throw Error('Missing Turkish code example');
  const checks=codes.map(code=>{
   const {date,center}=samples.tail[code], [first,second,base]=code.split('-');
-  return '<p hidden data-code="'+code+'"><strong>'+ref.exampleLabel+' · '+time(date)+'</strong><br>'+t.verify+'<br>'+t.center+' · '+center+' · '+t.base+' · '+base+'<br>'+center+' + '+base+' → '+first+'<br>'+first+' + '+base+' → '+second+'</p>';
+  return '<p hidden data-code="'+code+'"><strong>'+ref.exampleLabel+' · '+time(date)+'</strong><br>'+t.verify+'<br>'+t.center+' · '+center+' · '+t.base+' · '+base+'<br>'+center+' + '+base+' → '+first+'<br>'+first+' + '+base+' → '+second+(locale==='tr'?'<br><strong>Günlük hayattan bir örnek</strong><br>'+situations[code]:'')+'</p>';
  }).join('');
  page(tail,t.title,pl?'Oblicz ogon karmiczny z daty urodzenia lub wpisz trzy liczby. Sprawdź 26 kodów i zobacz, dlaczego 9-9-18 i 18-9-9 dają różne odczyty.':t.desc,
  `<form id="tail" novalidate autocomplete="off"><label>${dateLabel}<input type="date" required></label><button disabled class="primary">${t.calculate}</button><button type="button" disabled id="demo">${demoLabel}</button><p>${t.orText}</p><label>${t.code}<input type="text" maxlength="24" placeholder="${locale==='es'?'21-4-10':'15-20-5'}"></label><button disabled id="check" type="button">${t.check}</button><button disabled type="reset">${resetLabel}</button><p role="alert"></p><small>${privacy}</small></form></div>
