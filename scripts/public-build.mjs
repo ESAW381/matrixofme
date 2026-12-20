@@ -18,7 +18,7 @@ export function publicFiles() {
   if(!pages.includes('index.html')) throw Error('Missing home page');
   pages.push('404.html','widget/index.html');
   const files = new Set([...pages, ...`
-    analytics.js robots.txt sitemap.xml favicon.svg dial.svg stars.svg style.css
+    analytics.js e7b2512ff1759f44b59b3de93bc87302.txt robots.txt sitemap.xml favicon.svg dial.svg stars.svg style.css
     calculator.js cards.js chart-paths.css chart-paths.js compare.js core.js
     frequency.js guide.js heart-prompts.js line.js pair.js paths.js questions.js
     report.js tail.js ui.js year.js
@@ -52,7 +52,9 @@ if(process.argv[1] === fileURLToPath(import.meta.url)) {
     const dest = root+'dist/'+file;
     mkdirSync(dirname(dest),{recursive:true});
     if(file.endsWith('index.html') && file!=='widget/index.html'){
-      writeFileSync(dest,withAnalytics(read(file),'/'+file.slice(0,-10)));
+      const html=withAnalytics(read(file),'/'+file.slice(0,-10));
+      const bing='<meta name="msvalidate.01" content="5F5FBCF961850A23F4653A6BB07B44ED" />';
+      writeFileSync(dest,file==='index.html'?html.replace('</head>',bing+'</head>'):html);
     }else copyFileSync(root+file,dest);
   }
   console.log('Published',files.size,'files to dist');

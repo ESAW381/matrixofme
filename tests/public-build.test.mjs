@@ -8,7 +8,9 @@ test('deployment includes registered pages and browser dependencies only',()=>{
   assert.equal(config.outputDirectory,'dist');
   assert.match(config.buildCommand,/build-seo\.mjs && node scripts\/public-build\.mjs$/);
   const files=publicFiles();
-  for(const f of files) if(f!=='robots.txt') assert.doesNotMatch(f,/^(?:scripts\/|tests\/|i18n\/editions\/)|\.(?:txt|json|dat)$/);
+  assert.ok(files.has('e7b2512ff1759f44b59b3de93bc87302.txt'));
+  assert.equal(readFileSync(new URL('../e7b2512ff1759f44b59b3de93bc87302.txt',import.meta.url),'utf8'),'e7b2512ff1759f44b59b3de93bc87302');
+  for(const f of files) if(f!=='robots.txt'&&f!=='e7b2512ff1759f44b59b3de93bc87302.txt') assert.doesNotMatch(f,/^(?:scripts\/|tests\/|i18n\/editions\/)|\.(?:txt|json|dat)$/);
   for(const f of ['widget/index.html','report.js','i18n/pt-pdf.mjs','404.html','sitemap.xml','robots.txt','downloads/destiny-matrix-reading-workbook.pdf'])
     assert.ok(files.has(f),f);
 });
