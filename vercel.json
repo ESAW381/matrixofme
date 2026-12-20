@@ -30,6 +30,18 @@
       ]
     }
   ],
-  "buildCommand": "node scripts/build-seo.mjs",
-  "outputDirectory": "."
+  "buildCommand": "node scripts/build-seo.mjs && node scripts/public-build.mjs",
+  "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
+      "permanent": true
+    }
+  ]
 }
