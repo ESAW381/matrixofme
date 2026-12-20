@@ -15,6 +15,24 @@ function show(values,sample){
  const heading=sample?u[9]:u[8];
  result.innerHTML='<h2 tabindex="-1">'+heading+'</h2><button type="button" class="print">'+u[5]+'</button>'+
  (b?view.pair(a,b,window.reduce):'<div class="matrixSplit">'+view.diagram(a)+'<div><h3>'+l[5]+' · '+a.p.E+' · '+names[a.p.E-1]+'</h3><p>'+questions[a.p.E-1]+'</p>'+view.personal(a)+'</div></div><div data-lines></div>'+view.lines(a))+'<p>'+text[9][0]+'</p>';
+ if(document.documentElement.lang==='fr'){
+  const box=document.createElement('section');
+  box.className='worked';
+  box.innerHTML='<h3>'+(b?'Vos deux matrices et celle du couple':'Lire une position')+'</h3><label>Position <select id="positionFr"><option value="E">Centre</option><option value="Love">Cœur</option><option value="Money">Argent</option></select></label><div aria-live="polite"></div>';
+  const select=box.querySelector('select');
+  function explain(){
+   const key=select.value;
+   const n=b?window.reduce(a.p[key]+b.p[key]):a.p[key];
+   const prompt=key==='E'?questions[n-1]:text[17][n][key==='Love'?0:1];
+   const arc=v=>'<a href="'+form.dataset.guide+'#a'+v+'">'+v+' · '+names[v-1]+'</a>';
+   box.querySelector('div').innerHTML=(b?'<p>A · '+arc(a.p[key])+'<br>B · '+arc(b.p[key])+'</p>':'')+
+    '<p><strong>'+(b?'Couple · ':'')+select.selectedOptions[0].textContent+'</strong> · '+arc(n)+'</p><p>'+prompt+'</p>';
+  }
+  select.onchange=explain;
+  explain();
+  if(b)result.querySelector('table').before(box);
+  else result.querySelector('[data-lines]').before(box);
+ }
  if(!b && document.documentElement.lang==='de'){
   const other=window.chart(dates[0].value,{rule:'subtract',today});
   const steps=document.createElement('details');

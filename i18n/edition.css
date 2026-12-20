@@ -23,6 +23,6 @@
  .edition a{color:#161633;text-decoration:none}
 }
 
-.edition #yorum select{display:block;margin-top:6px;min-height:46px;width:100%;min-width:0;padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:9px;font:inherit}
+.edition :is(#yorum select,#positionFr){display:block;margin-top:6px;min-height:46px;width:100%;min-width:0;padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:9px;font:inherit}
 .edition #yorum label{min-width:0}
-.edition #yorum select:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+.edition :is(#yorum select,#positionFr):focus-visible{outline:3px solid var(--hot);outline-offset:3px}
