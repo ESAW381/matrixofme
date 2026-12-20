@@ -1,4 +1,5 @@
-import {copyFileSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
+import {withAnalytics} from './analytics.mjs';
+import {writeFileSync, copyFileSync, mkdirSync, readFileSync, rmSync} from 'node:fs';
 import {dirname, posix} from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -17,7 +18,7 @@ export function publicFiles() {
   if(!pages.includes('index.html')) throw Error('Missing home page');
   pages.push('404.html','widget/index.html');
   const files = new Set([...pages, ...`
-    robots.txt sitemap.xml favicon.svg dial.svg stars.svg style.css
+    analytics.js robots.txt sitemap.xml favicon.svg dial.svg stars.svg style.css
     calculator.js cards.js chart-paths.css chart-paths.js compare.js core.js
     frequency.js guide.js heart-prompts.js line.js pair.js paths.js questions.js
     report.js tail.js ui.js year.js
@@ -50,7 +51,9 @@ if(process.argv[1] === fileURLToPath(import.meta.url)) {
   for(const file of files) {
     const dest = root+'dist/'+file;
     mkdirSync(dirname(dest),{recursive:true});
-    copyFileSync(root+file,dest);
+    if(file.endsWith('index.html') && file!=='widget/index.html'){
+      writeFileSync(dest,withAnalytics(read(file),'/'+file.slice(0,-10)));
+    }else copyFileSync(root+file,dest);
   }
   console.log('Published',files.size,'files to dist');
 }
