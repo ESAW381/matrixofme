@@ -22,3 +22,9 @@
 .br .arcList details:target{border-left:3px solid var(--hot);padding-left:12px}
 .br .sums td{line-height:1.45}
 .br .sums td:last-child{min-width:74px}
+
+.br #practica{background:var(--paper);border-left:3px solid var(--hot);padding:16px;overflow-wrap:anywhere}
+.br #practica select{display:block;width:100%;min-height:44px;margin-top:6px;padding:6px;background:var(--bg);color:var(--ink);border:1px solid var(--accent);border-radius:8px;font:inherit}
+.br #practica label{min-width:0}
+.br #practica select:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+@media(max-width:620px){.br #practica .esGrid{grid-template-columns:1fr}}

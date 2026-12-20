@@ -71,3 +71,22 @@ test('Spanish examples match the downloadable calculation rows',()=>{
  for(const sequence of [a.tail,a.love,a.money])assert.ok(readPage('').includes(sequence.join(' → ')));
  for(let n=1;n<=22;n++)assert.ok(readPage('como-leer/').includes('id="arcano-'+n+'"'));
 });
+
+import {practiceDates} from '../i18n/es-results.mjs';
+test('Spanish practice covers every reachable position with a real date',()=>{
+ const sets={A:new Set(),E:new Set(),Love:new Set(),Money:new Set()};
+ const r=math.reduce;
+ for(let a=1;a<=22;a++)for(let b=1;b<=12;b++)for(let c=1;c<=22;c++){
+  const d=r(a+b+c),e=r(a+b+c+d),l=r(d+e),m=r(c+e),x=r(l+m);
+  sets.A.add(a);sets.E.add(e);sets.Love.add(r(l+x));sets.Money.add(r(m+x));
+ }
+ for(const [key,values] of Object.entries(sets))for(let n=1;n<=22;n++){
+  const date=practiceDates[key][n];
+  assert.equal(Boolean(date),values.has(n),key+n);
+  if(date)assert.equal(math.chart(date).p[key],n);
+ }
+});
+test('July and September dates share the center but swap day and month',()=>{
+ const x=math.chart('1992-07-09').p,y=math.chart('1992-09-07').p;
+ assert.deepEqual([x.A,x.B,x.E,y.A,y.B,y.E],[9,7,11,7,9,11]);
+});

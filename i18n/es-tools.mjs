@@ -1,4 +1,4 @@
-import {symbols,points,contexts,workbook,formatDateInput,parseDate,personal,comparison,title,equation} from './es-results.mjs';
+import {practiceDates,symbols,points,contexts,workbook,formatDateInput,parseDate,personal,comparison,title,equation} from './es-results.mjs';
 
 
 // core.js is the same classic script used by the English calculators.
@@ -87,11 +87,15 @@ function mount(root){
   result.innerHTML='<h2 tabindex="-1">'+(sample?'Ejemplo · '+(pairMode?'09/07/1992 y 14/05/1990':'09/07/1992'):pairMode?'Matriz de la pareja':'Tu matriz del destino')+'</h2>'+
    (pairMode?'':'<div class="ptChart"><svg viewBox="0 0 1000 1000" aria-hidden="true"></svg><div><div data-controls></div><div aria-live="polite" data-note></div></div></div>')+
    '<button type="button" class="primary" data-pdf>Descargar PDF '+(sample?'de ejemplo':'de la lectura')+'</button><p role="status">'+pages.length+' páginas · Generado en este dispositivo</p>'+
-   (pairMode?'<p><a href="#sumas">Comprobar las ocho sumas del ejemplo</a></p>':'<p><a href="#recorrido">Ubicar los puntos del ejemplo</a> · <a href="/es/como-leer/#linea-del-amor">Leer mi línea del amor</a> · <a href="/es/como-leer/#arcano-'+a.p.Love+'">Mi arcano del amor · '+a.p.Love+'</a></p>')+
+   (pairMode?'<p><a href="#sumas">Comprobar las ocho sumas del ejemplo</a></p>':'<p><a href="#recorrido">Ubicar los puntos del ejemplo</a> · <a href="/es/como-leer/#mi-numero">Cómo leer mi matriz</a> · <a href="/es/como-leer/#linea-del-dinero">Leer mi línea del dinero</a> · <a href="/es/como-leer/#linea-del-amor">Leer mi línea del amor</a> · <a href="/es/como-leer/#arcano-'+a.p.Love+'">Mi arcano del amor · '+a.p.Love+'</a></p>')+
    pages.map(([heading,sub,rows],i)=>'<details '+(!i?'open':'')+'><summary>'+heading+'</summary><p>'+sub+'</p>'+rows.map(([label,body])=>'<p><strong>'+label+'</strong><br>'+body+'</p>').join('')+'</details>').join('')+
    '<p>La numerología es una práctica simbólica. No predice el futuro ni determina el rumbo de una relación.</p>';
   if(!pairMode){
    draw(result,a);
+   const shortcuts=document.createElement('p');
+   shortcuts.innerHTML=[['Centro',a.p.E],['Corazón',a.p.Love],['Dinero',a.p.Money]].map(([label,n])=>
+    '<a href="/es/como-leer/#arcano-'+n+'">'+label+' · '+title(n)+'</a>').join(' · ');
+   result.querySelector('[data-pdf]').before(shortcuts);
    if(window.mountChartPaths){
     const walk=document.createElement('section');
     result.querySelector('details').before(walk);
@@ -150,3 +154,36 @@ function openArcana(){
 }
 window.addEventListener('hashchange',openArcana);
 openArcana();
+
+const practice=document.querySelector('#practica');
+if(practice){
+ const field=id=>practice.querySelector('#'+id);
+ const number=field('numero'),position=field('posicion');
+ const questions={
+  E:'Piensa en una costumbre de tu día a día.',
+  Love:'Piensa en la última conversación que tuviste con alguien cercano.',
+  Money:'Toma como referencia un gasto de la última quincena.',
+  A:'Recuerda cómo empezaste una tarea nueva.'
+ };
+ for(let n=1;n<=22;n++)number.add(new Option(title(n),String(n)));
+ number.value='11';
+ function update(){
+  const n=Number(number.value),key=position.value,date=practiceDates[key][n];
+  const label=position.selectedOptions[0].textContent;
+  field('lectura').textContent=label+' · '+title(n)+' · '+symbols[n][1];
+  field('consulta').href='#arcano-'+n;
+  field('consulta').textContent='Consultar '+title(n);
+  if(!date){
+   field('cuenta').textContent='Con esta fórmula, el '+n+' no aparece en esa posición de una matriz personal. Revisa la etiqueta del punto o elige Día para ver un ejemplo.';
+   field('pregunta').textContent='';
+   return;
+  }
+  const c=math.chart(date);
+  const line=key==='Love'?c.love:key==='Money'?c.money:null;
+  field('cuenta').textContent='Ejemplo del '+date.split('-').reverse().join('/')+'. '+(line?'Línea '+line.join(' → ')+'. ':'')+label+' · '+equation(c,key)+'.';
+  field('pregunta').textContent=questions[key]+' '+symbols[n][2];
+ }
+ position.onchange=number.onchange=update;
+ update();
+ practice.hidden=false;
+}
