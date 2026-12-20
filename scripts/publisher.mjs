@@ -1,5 +1,6 @@
+import {routes} from '../i18n/routes.mjs';
 // Keep the English policy destinations explicit in each edition.
-const labels={
+export const labels={
  es:['Información en inglés','Quién publica el sitio','Método de cálculo','Política editorial y correcciones','Privacidad','Ayuda con los cálculos','Matrix of Me utiliza inteligencia artificial para redactar las guías y desarrollar las calculadoras. Los ejemplos son ilustrativos.'],
  'pt-BR':['Informações em inglês','Quem publica o site','Método de cálculo','Política editorial e correções','Privacidade','Ajuda com os cálculos','A Matrix of Me usa inteligência artificial na redação dos guias e no desenvolvimento das calculadoras. Os exemplos são ilustrativos.'],
  pl:['Informacje po angielsku','O wydawcy','Metoda obliczeń','Zasady redakcyjne i poprawki','Prywatność','Pomoc w obliczeniach','Matrix of Me korzysta ze sztucznej inteligencji przy pisaniu poradników i tworzeniu kalkulatorów. Przykłady służą do nauki.'],
@@ -13,13 +14,15 @@ export function publisherFooter(html,locale){
  if(locale==='en')return html;
  const [heading,...items]=labels[locale];
  const disclosure=items.pop();
- const links=['about','method','editorial-policy','privacy','contact'].map((path,i)=>
+ const privacy=items.splice(3,1)[0];
+ const local='<a href="'+routes.switchTo('/privacy/',locale)+'">'+privacy+'</a>';
+ const links=['about','method','editorial-policy','contact'].map((path,i)=>
   '<a href="/'+path+'/" hreflang="en">'+items[i]+'</a>').join('');
  const start=html.indexOf('<footer>');
  const end=html.indexOf('</footer>',start);
  const footer=html.slice(start,end);
  const split=footer.lastIndexOf('<div');
  if(start<0||end<0||split<0||!footer.slice(split).includes('/contact/'))throw Error('Check localized footer '+locale);
- return html.slice(0,start)+footer.slice(0,split).replace(/<p class="publisherNote">.*?<\/p>/,'').replace('</div>','<p class="publisherNote">'+disclosure+'</p></div>')+
+ return html.slice(0,start)+footer.slice(0,split).replace(/<p class="publisherNote">.*?<\/p>/,'').replace('</div>','<p class="publisherNote">'+disclosure+' <br>'+local+'</p></div>')+
   '<div class="publisherLinks"><strong>'+heading+'</strong>'+links+'</div>'+html.slice(end);
 }

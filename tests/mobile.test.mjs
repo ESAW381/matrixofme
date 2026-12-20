@@ -24,7 +24,7 @@ test('all nine personal tools explain the method and privacy without a script',(
   const html=local(path.slice(1)+'index.html');
   assert.equal(html.match(/class="calculationNote"/g)?.length,1);
   assert.match(html,/<details class="calculationNote"><summary>[^<]+<\/summary><p>[^<]+<\/p>/);
-  assert.ok(html.includes('href="/privacy/"'));
+  assert.ok(html.split('class="calculationNote"')[1].split('</details>')[0].includes('href="'+routes.switchTo('/privacy/',lang)+'"'));
   assert.ok(html.includes('href="/method/"'));
   assert.equal(calculatorNote(html,lang),html);
   assert.equal(preloadImports(html),html);

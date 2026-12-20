@@ -1,3 +1,5 @@
+import {labels} from './publisher.mjs';
+import {routes} from '../i18n/routes.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 
 const trust={
@@ -18,7 +20,9 @@ export function languagePicker(caption,current,menu){
 
 export function calculatorNote(html,locale){
  const [title,body]=trust[locale];
- const note='<details class="calculationNote"><summary>'+title+'</summary><p>'+body+'</p><p'+(locale==='en'?'':' lang="en"')+'><a href="/method/">Calculation method</a> · <a href="/privacy/">Privacy</a>'+(locale==='en'?'':' (English)')+'</p></details>';
+ const method=locale==='en'?'Calculation method':labels[locale][2]+' (English)';
+ const privacy=locale==='en'?'Privacy':labels[locale][4];
+ const note='<details class="calculationNote"><summary>'+title+'</summary><p>'+body+'</p><p><a href="/method/" hreflang="en">'+method+'</a> · <a href="'+routes.switchTo('/privacy/',locale)+'">'+privacy+'</a></p></details>';
  return html.replace(/<details class="calculationNote">[\s\S]*?<\/details>/g,'').replace('</form>',note+'</form>');
 }
 

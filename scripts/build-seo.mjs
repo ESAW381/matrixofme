@@ -1,3 +1,4 @@
+import {buildPrivacy} from './privacy.mjs';
 import {schema} from './schema.mjs';
 import {publisherFooter} from './publisher.mjs';
 import {preloadImports,calculatorNote,languagePicker,homeScripts} from './mobile.mjs';
@@ -12,6 +13,7 @@ import {routes,prefixes} from '../i18n/routes.mjs';
 const file = path => path.slice(1) + 'index.html';
 const read = path => readFileSync(file(path),'utf8');
 buildEditions();
+buildPrivacy();
 const {pages,sitemap} = generate(read);
 for (const [locale,prefix] of Object.entries(prefixes)) {
   if (locale === 'en' || !existsSync(prefix.slice(1))) continue;
