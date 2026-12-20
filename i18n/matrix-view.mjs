@@ -29,7 +29,7 @@ export function matrixView(strings,guide) {
   return table(rows,true)+'<h3>'+u[15]+'</h3><ul>'+rows.map(([k,,n],i)=>'<li><strong>'+position(k,true)+' · '+names[n-1]+(strings[14]?' · '+strings[14][n-1]:'')+'</strong><br>'+strings[13][i]+(rows.slice(0,i).some(row=>row[2]===n) ? '' : ' '+questions[n-1])+'</li>').join('')+'</ul>';
  }
  function lines(c){
-  return [c.tail,c.love,c.money].map((v,i)=>'<p><strong>'+l[i+2]+' · '+v.join(' → ')+'</strong><br>'+names[v[1]-1]+' · '+(i && v[1]===18 && strings[16] ? strings[16][i-1] : questions[v[1]-1])+'</p>').join('');
+  return [c.tail,c.love,c.money].map((v,i)=>'<p><strong>'+l[i+2]+' · '+v.join(' → ')+'</strong><br>'+names[v[1]-1]+' · '+(i && strings[17]?.[v[1]] ? strings[17][v[1]][i-1] : i && v[1]===18 && strings[16] ? strings[16][i-1] : questions[v[1]-1])+'</p>').join('');
  }
  function diagram(c){
   const coords={A:[34,167],B:[167,34],C:[300,167],D:[167,300],E:[167,167],F:[73,73],G:[261,73],H:[261,261],I:[73,261],D2:[167,222],D1:[167,261]};
